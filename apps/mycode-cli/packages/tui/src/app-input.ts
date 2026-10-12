@@ -208,6 +208,8 @@ export function selectedEffortOption(
   effortSelection: EffortCommandSelectionState | undefined,
   efforts: readonly TuiEffortOption[],
 ): TuiEffortOption | undefined {
+  // 空命令交给 command center 打开选择器，不能被补全默认项提前改成实际等级。
+  if (EFFORT_COMMAND_NAMES.some((name) => submittedValue.trim() === name)) return undefined;
   if (
     !effortSelection ||
     effortCommandQuery(submittedValue) === undefined ||

@@ -38,7 +38,22 @@ export async function handleEffortCommand(
     return {
       effortOptions,
       mode: deps.getMode?.(),
-      response: formatEffortList(current, levels),
+      response: "",
+      selection: {
+        layout: "slider",
+        filterable: false,
+        emptyMessage: "No available reasoning efforts.",
+        help: "←/→ Select effort · Enter Confirm · Esc Cancel",
+        items: (effortOptions ?? []).map((option) => ({
+          id: option.id,
+          command: `/effort ${option.id}`,
+          primary: option.label,
+          meta: option.id === current ? "(current)" : undefined,
+        })),
+        selectedIndex: Math.max(0, levels.indexOf(current ?? "")),
+        prompt: "Select reasoning effort.",
+        title: "Set Effort",
+      },
       thoughtLevel: current,
     };
   }

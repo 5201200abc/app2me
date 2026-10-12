@@ -115,6 +115,7 @@ export type TuiSelectionPending = {
 };
 
 export type TuiSelection = {
+  layout?: "slider";
   emptyMessage: string;
   filterable?: boolean;
   help?: string;

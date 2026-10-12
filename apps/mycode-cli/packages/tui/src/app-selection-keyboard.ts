@@ -107,7 +107,7 @@ export function handleSelectionKey(
   }
 
   const visible = filterSelectionItems(selection);
-  if (key.name === "up") {
+  if (key.name === "up" || (selection.layout === "slider" && key.name === "left")) {
     setSelection((current) =>
       current
         ? { ...current, selectedIndex: clampIndex(current.selectedIndex - 1, visible.length) }
@@ -115,7 +115,7 @@ export function handleSelectionKey(
     );
     return;
   }
-  if (key.name === "down") {
+  if (key.name === "down" || (selection.layout === "slider" && key.name === "right")) {
     setSelection((current) =>
       current
         ? { ...current, selectedIndex: clampIndex(current.selectedIndex + 1, visible.length) }

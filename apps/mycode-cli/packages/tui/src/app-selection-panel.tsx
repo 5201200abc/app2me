@@ -9,6 +9,7 @@ import {
 } from "./app-selection-keyboard.js";
 import { DEFAULT_TUI_COPY } from "./app-locale.js";
 import { displayWidth, truncateDisplay } from "./app-terminal-width.js";
+import { EffortSliderPanel } from "./app-effort-slider-panel.js";
 
 const h = React.createElement as (
   type: React.ElementType | string,
@@ -42,6 +43,7 @@ export function SelectionPanel({
   copy?: TuiCopy;
   selection: SelectionState;
 }): React.ReactElement {
+  if (selection.layout === "slider") return h(EffortSliderPanel, { contentWidth, selection });
   const visible = filterSelectionItems(selection);
   const visibleWindow = visibleSelectionItemWindow(
     visible,
