@@ -27,8 +27,7 @@ import { SettingsGroupCard, SettingsRow } from "@/settings/SettingsPageParts.js"
 import { usePluginManagementStore } from "@/store/pluginManagementStore.js";
 import { useSkillStore } from "@/store/skillStore.js";
 import { formatImportSummary } from "./browserImportSummary.js";
-
-const OFFICIAL_BROWSER_USE_PLUGIN_ID = "browser-use@mycode-plugins-official";
+import { OFFICIAL_BROWSER_USE_PLUGIN_ID } from "@/lib/controlCapabilityIdentity.js";
 
 interface BrowserSettingsSectionProps {
   isDesktop: boolean;

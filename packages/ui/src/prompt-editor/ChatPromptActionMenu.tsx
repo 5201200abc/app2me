@@ -19,6 +19,10 @@ import { useMyCodeIntl } from "@/i18n/IntlProvider.js";
 import { MentionPanel, type MentionPanelSection } from "@/mentions/components/MentionPanel.js";
 import { PluginMentionOptionContent } from "@/mentions/components/PluginMentionOptionContent.js";
 import { usePluginsMentionProvider } from "@/mentions/providers/pluginsMentionProvider.js";
+import {
+  isControlCapability,
+  OFFICIAL_BROWSER_USE_PLUGIN_ID,
+} from "@/lib/controlCapabilityIdentity.js";
 
 /**
  * 「添加」分区里紧随附件之后的命令快捷项，选中即插入与 `/` 面板相同的命令标签。
@@ -65,7 +69,7 @@ export function ChatPromptActionMenu({
   const { intl } = useMyCodeIntl();
   const [open, setOpen] = useState(false);
   const [quickCommands, setQuickCommands] = useState<QuickCommand[]>([]);
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(-1);
   const selectionStateRef = useRef<EditorState | undefined>(undefined);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const restoreEditorFocusRef = useRef(false);
@@ -85,9 +89,23 @@ export function ChatPromptActionMenu({
     open && !disabled && showPlugins,
     intl.formatMessage({ id: "chat.mention.plugins.empty" }),
     intl.formatMessage({ id: "chat.mention.plugins.title" }),
+    true,
   );
   const slashCommands = useSlashCommands(workspacePath, workspaceIdentity);
-  const mentionItems = plugins.items;
+  // catalog 含关闭的运行能力；+ 菜单独立展示且禁选，@ 候选保持 enabled-only。
+  const controlItems = plugins.items
+    .filter((item) => isControlCapability(item.value))
+    .map((item) => ({
+      ...item,
+      displayLabel: intl.formatMessage({
+        id:
+          item.value === OFFICIAL_BROWSER_USE_PLUGIN_ID
+            ? "settings.browser.title"
+            : "settings.computerUse.title",
+      }),
+    }));
+  const pluginItems = plugins.items.filter((item) => !isControlCapability(item.value));
+  const mentionItems = [...pluginItems, ...controlItems];
   const attachmentCount = attachmentAction ? 1 : 0;
   const planCount = planAction ? 1 : 0;
   const options = [
@@ -162,19 +180,26 @@ export function ChatPromptActionMenu({
         }),
       ],
     },
-    {
-      id: "plugins",
-      title: plugins.title,
+    ...[
+      { id: "plugins", title: plugins.title, items: pluginItems },
+      {
+        id: "controls",
+        title: intl.formatMessage({ id: "chat.composer.controlSection" }),
+        items: controlItems,
+      },
+    ].map(({ id, title, items }) => ({
+      id,
+      title,
       emptyText: plugins.emptyText,
       loading: plugins.loading,
       loadingText: intl.formatMessage({ id: "chat.mention.category.loading" }),
       errorText: plugins.error?.message,
-      options: plugins.items.map((item) => ({
+      options: items.map((item) => ({
         ...item,
         label: item.displayLabel ?? item.label,
         content: <PluginMentionOptionContent item={item} />,
       })),
-    },
+    })),
   ].filter((section) => section.id !== "add" || section.options.length > 0);
 
   const selectOption = (index: number) => {
@@ -227,7 +252,8 @@ export function ChatPromptActionMenu({
               : []),
           ]);
           selectionStateRef.current = inputApiRef.current?.getEditorState();
-          setSelectedIndex(0);
+          // 加号菜单之前自动高亮附件；未进行键盘导航时不预选任何动作。
+          setSelectedIndex(-1);
         }
         setOpen(nextOpen);
       }}
@@ -259,7 +285,7 @@ export function ChatPromptActionMenu({
         side="top"
         sideOffset={0}
         // 添加菜单独立收窄；保留确定宽度供虚拟列表测量，并限制手机视口。
-        className="composer-action-menu w-68 max-w-[calc(100vw-1rem)] gap-0 overflow-visible border-0 bg-transparent p-0 shadow-none"
+        className="composer-action-menu w-96 max-w-[calc(100vw-1rem)] gap-0 overflow-visible border-0 bg-transparent p-0 shadow-none"
         tabIndex={-1}
         onOpenAutoFocus={(event) => {
           event.preventDefault();
@@ -277,8 +303,9 @@ export function ChatPromptActionMenu({
             event.preventDefault();
             event.stopPropagation();
             const delta = event.key === "ArrowDown" ? 1 : -1;
+            const start = selectedIndex < 0 ? (delta > 0 ? -1 : 0) : selectedIndex;
             for (let step = 1; step <= options.length; step++) {
-              const next = (selectedIndex + delta * step + options.length) % options.length;
+              const next = (start + delta * step + options.length) % options.length;
               if (!options[next]?.disabled) {
                 setSelectedIndex(next);
                 break;

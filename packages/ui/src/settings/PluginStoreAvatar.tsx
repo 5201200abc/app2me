@@ -22,6 +22,7 @@ export function PluginStoreAvatar({
 }) {
   return (
     <PluginIcon
+      insetArtwork
       src={item.listing?.icon}
       pluginId={item.id}
       className={className}

@@ -1,6 +1,6 @@
 /* eslint-disable max-lines -- 共享能力外壳聚合 Scope，并承载 Plugin tabs 与独立 Commands 入口。 */
 import { PluginAddMenu } from "@/settings/PluginAddMenu.js";
-import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   Loader2,
   MoreHorizontal,
@@ -19,8 +19,11 @@ import {
 } from "@/components/ui/dropdown-menu.js";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.js";
 import { Switch } from "@/components/ui/switch.js";
+import { PluginIcon } from "@/components/PluginIcon.js";
+import { isControlCapability } from "@/lib/controlCapabilityIdentity.js";
+import "./settings-capability.css";
 import { ControlHintTooltip } from "@/ControlHintTooltip.js";
-import { TID_PLUGIN_STORE_BROWSE } from "@mycode/shared";
+import { TID_PLUGIN_STORE_BROWSE, MYCODE_NODE_REPL_HOST_PLUGIN_ID } from "@mycode/shared";
 import type {
   MyCodePluginInfo,
   MyCodePluginScope,
@@ -262,13 +265,20 @@ function PluginList({
     () => partitionPluginsForSettings(visiblePlugins, builtInPluginIds),
     [builtInPluginIds, visiblePlugins],
   );
-  const visibleInstalledPlugins = visiblePluginGroups.installed;
+  // 旧列表只渲染 installed 分组，只有官方内置插件的 Host 因此整页空白。
+  // 合并已物化的两组，保留同一 Scope 的服务端启用事实；内部运行宿主不进入用户列表。
+  const visibleManagedPlugins = [
+    ...visiblePluginGroups.builtIn,
+    ...visiblePluginGroups.installed,
+  ].filter(
+    (plugin) => plugin.id !== MYCODE_NODE_REPL_HOST_PLUGIN_ID && !isControlCapability(plugin.id),
+  );
   const hasEmptySearchResult = Boolean(
-    target && !loading && searchQuery.trim() && visibleInstalledPlugins.length === 0,
+    target && !loading && searchQuery.trim() && visibleManagedPlugins.length === 0,
   );
   useEffect(() => {
-    onVisibleCountChange?.(visibleInstalledPlugins.length);
-  }, [onVisibleCountChange, visibleInstalledPlugins.length]);
+    onVisibleCountChange?.(visibleManagedPlugins.length);
+  }, [onVisibleCountChange, visibleManagedPlugins.length]);
   const refreshAfterPluginChange = useCallback(async () => {
     if (!target || !targetServiceResolution.rpcReady) return;
     await initialize({
@@ -444,40 +454,45 @@ function PluginList({
   }, [initialize, pluginManagementService, configScope, target, targetServiceResolution.rpcReady]);
 
   const renderPluginRows = (items: MyCodePluginInfo[]) => (
-    <div className="overflow-hidden rounded-lg bg-surface/60">
-      {items.map((plugin, index) => (
-        <Fragment key={plugin.id}>
-          {index > 0 ? <div className="h-px bg-border/50" aria-hidden="true" /> : null}
-          <div
-            className="group/plugin-row flex min-w-0 items-center gap-2 px-3 py-2 transition-colors hover:bg-hover"
-            data-testid="plugin-settings-plugin-row"
-            data-plugin-id={plugin.id}
+    <div className="space-y-0.5">
+      {items.map((plugin) => (
+        <div
+          key={plugin.id}
+          className="plugin-settings-row group/plugin-row flex min-w-0 items-center gap-2 rounded-lg px-1 py-2 transition-colors hover:bg-hover"
+          data-testid="plugin-settings-plugin-row"
+          data-plugin-id={plugin.id}
+        >
+          <button
+            type="button"
+            className="flex min-w-0 flex-1 items-center gap-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-input-border-focused"
+            onClick={() => actions.onOpenDetail(plugin.id)}
           >
-            <button
-              type="button"
-              className="flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-input-border-focused"
-              onClick={() => actions.onOpenDetail(plugin.id)}
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex min-w-0 items-center gap-1.5">
-                  <span className="min-w-0 truncate text-ui-caption font-medium text-foreground">
-                    {resolveManagedPluginDisplay(plugin, storeItemById.get(plugin.id), locale).name}
-                  </span>
-                  <PluginStoreUpdateBadge item={storeItemById.get(plugin.id)} />
+            <PluginIcon
+              pluginId={plugin.id}
+              src={storeItemById.get(plugin.id)?.listing?.icon}
+              className="size-8 rounded-lg"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="flex min-w-0 items-center gap-1.5">
+                <span className="min-w-0 truncate text-ui-caption font-medium text-foreground">
+                  {resolveManagedPluginDisplay(plugin, storeItemById.get(plugin.id), locale).name}
+                </span>
+                <PluginStoreUpdateBadge item={storeItemById.get(plugin.id)} />
+              </div>
+              {resolveManagedPluginDisplay(plugin, storeItemById.get(plugin.id), locale)
+                .description ? (
+                <div className="mt-0.5 line-clamp-2 text-ui-xs text-foreground-subtle">
+                  {
+                    resolveManagedPluginDisplay(plugin, storeItemById.get(plugin.id), locale)
+                      .description
+                  }
                 </div>
-                {resolveManagedPluginDisplay(plugin, storeItemById.get(plugin.id), locale)
-                  .description ? (
-                  <div className="mt-0.5 line-clamp-1 text-ui-sm text-foreground-subtle">
-                    {
-                      resolveManagedPluginDisplay(plugin, storeItemById.get(plugin.id), locale)
-                        .description
-                    }
-                  </div>
-                ) : null}
+              ) : null}
+              {plugin.enabledSource ? (
                 <div className="mt-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <SettingsScopeBadge
-                      scope={plugin.enabledSource ?? "default"}
+                      scope={plugin.enabledSource}
                       label={
                         configScope === "user" && plugin.enabledSource === "user"
                           ? intl.formatMessage({
@@ -496,87 +511,66 @@ function PluginList({
                     />
                   </div>
                 </div>
-              </div>
-            </button>
-            <PluginStoreUpdateButton item={storeItemById.get(plugin.id)} actions={actions} />
-            {plugin.packageStatus === "missing" ? null : (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label={intl.formatMessage({ id: "common.more" })}
-                    className="text-foreground-subtle opacity-0 group-hover/plugin-row:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
-                  >
-                    <MoreHorizontal className="size-4" aria-hidden="true" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  {canUpdatePluginItem(storeItemById.get(plugin.id)) ? (
-                    <DropdownMenuItem
-                      disabled={operationId !== null}
-                      onSelect={() => void handleUpdatePlugin(plugin.id)}
-                    >
-                      <RefreshCw className="size-4" aria-hidden="true" />
-                      {intl.formatMessage({
-                        id: "settings.plugins.detail.update",
-                      })}
-                    </DropdownMenuItem>
-                  ) : null}
-                  {configScope === "workspace" && plugin.enabledSource === "workspace" ? (
-                    <DropdownMenuItem
-                      disabled={operationId !== null || togglingPluginId === plugin.id}
-                      onSelect={() => void handleResetPluginConfig(plugin.id)}
-                    >
-                      <RotateCcw className="size-4" aria-hidden="true" />
-                      {intl.formatMessage({
-                        id: "settings.plugins.scope.restoreUserDefault",
-                      })}
-                    </DropdownMenuItem>
-                  ) : null}
+              ) : null}
+            </div>
+          </button>
+          <PluginStoreUpdateButton item={storeItemById.get(plugin.id)} actions={actions} />
+          {plugin.packageStatus === "missing" ? null : (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={intl.formatMessage({ id: "common.more" })}
+                  className="text-foreground-subtle opacity-0 group-hover/plugin-row:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+                >
+                  <MoreHorizontal className="size-4" aria-hidden="true" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {canUpdatePluginItem(storeItemById.get(plugin.id)) ? (
                   <DropdownMenuItem
-                    variant="destructive"
                     disabled={operationId !== null}
-                    onSelect={() => uninstall.requestUninstall(plugin.id)}
+                    onSelect={() => void handleUpdatePlugin(plugin.id)}
                   >
-                    <Trash2 className="size-4" aria-hidden="true" />
+                    <RefreshCw className="size-4" aria-hidden="true" />
                     {intl.formatMessage({
-                      id: "settings.plugins.detail.uninstall",
+                      id: "settings.plugins.detail.update",
                     })}
                   </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
-            <div className="flex shrink-0 items-center gap-2">
-              {togglingPluginId === plugin.id ? (
-                <Loader2
-                  className="size-4 animate-spin text-foreground-subtle"
-                  data-testid="plugin-settings-enabled-pending"
-                  aria-label={intl.formatMessage(
-                    { id: "settings.plugins.toggle.pending" },
-                    {
-                      plugin: resolveManagedPluginDisplay(
-                        plugin,
-                        storeItemById.get(plugin.id),
-                        locale,
-                      ).name,
-                    },
-                  )}
-                />
-              ) : null}
-              <Switch
-                data-testid="plugin-settings-enabled-switch"
-                data-plugin-id={plugin.id}
-                checked={plugin.enabled}
-                disabled={togglingPluginId === plugin.id}
-                aria-busy={togglingPluginId === plugin.id}
+                ) : null}
+                {configScope === "workspace" && plugin.enabledSource === "workspace" ? (
+                  <DropdownMenuItem
+                    disabled={operationId !== null || togglingPluginId === plugin.id}
+                    onSelect={() => void handleResetPluginConfig(plugin.id)}
+                  >
+                    <RotateCcw className="size-4" aria-hidden="true" />
+                    {intl.formatMessage({
+                      id: "settings.plugins.scope.restoreUserDefault",
+                    })}
+                  </DropdownMenuItem>
+                ) : null}
+                <DropdownMenuItem
+                  variant="destructive"
+                  disabled={operationId !== null}
+                  onSelect={() => uninstall.requestUninstall(plugin.id)}
+                >
+                  <Trash2 className="size-4" aria-hidden="true" />
+                  {intl.formatMessage({
+                    id: "settings.plugins.detail.uninstall",
+                  })}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          <div className="flex shrink-0 items-center gap-2">
+            {togglingPluginId === plugin.id ? (
+              <Loader2
+                className="size-4 animate-spin text-foreground-subtle"
+                data-testid="plugin-settings-enabled-pending"
                 aria-label={intl.formatMessage(
-                  {
-                    id: plugin.enabled
-                      ? "settings.plugins.toggle.disable"
-                      : "settings.plugins.toggle.enable",
-                  },
+                  { id: "settings.plugins.toggle.pending" },
                   {
                     plugin: resolveManagedPluginDisplay(
                       plugin,
@@ -585,13 +579,32 @@ function PluginList({
                     ).name,
                   },
                 )}
-                onCheckedChange={(enabled) => {
-                  actions.onSetEnabled?.(plugin.id, enabled);
-                }}
               />
-            </div>
+            ) : null}
+            <Switch
+              className="settings-capability-switch"
+              data-testid="plugin-settings-enabled-switch"
+              data-plugin-id={plugin.id}
+              checked={plugin.enabled}
+              disabled={togglingPluginId === plugin.id}
+              aria-busy={togglingPluginId === plugin.id}
+              aria-label={intl.formatMessage(
+                {
+                  id: plugin.enabled
+                    ? "settings.plugins.toggle.disable"
+                    : "settings.plugins.toggle.enable",
+                },
+                {
+                  plugin: resolveManagedPluginDisplay(plugin, storeItemById.get(plugin.id), locale)
+                    .name,
+                },
+              )}
+              onCheckedChange={(enabled) => {
+                actions.onSetEnabled?.(plugin.id, enabled);
+              }}
+            />
           </div>
-        </Fragment>
+        </div>
       ))}
     </div>
   );
@@ -776,8 +789,8 @@ function PluginList({
           <PluginLoadingState label={intl.formatMessage({ id: "common.connecting" })} />
         ) : loading && visiblePlugins.length === 0 ? (
           <PluginLoadingState label={intl.formatMessage({ id: "common.loading" })} />
-        ) : visibleInstalledPlugins.length > 0 ? (
-          renderPluginRows(visibleInstalledPlugins)
+        ) : visibleManagedPlugins.length > 0 ? (
+          renderPluginRows(visibleManagedPlugins)
         ) : null}
       </div>
       <PluginUninstallConfirmDialog

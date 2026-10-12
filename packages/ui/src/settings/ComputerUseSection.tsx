@@ -548,10 +548,10 @@ export function ComputerUseSection({
     // 保留入口并明确能力边界，且不渲染任何会触发本地 CUA 写操作的控件。
     return (
       <div className="rounded-lg border border-warning/40 bg-warning/10 p-4 text-ui-base text-warning">
-        <p className="font-medium">
+        <p className="[font-weight:inherit]">
           {intl.formatMessage({ id: "settings.computerUse.unsupported.title" })}
         </p>
-        <p className="mt-1 text-ui-sm text-foreground-subtle">
+        <p className="mt-1 [font-size:inherit] text-foreground-subtle">
           {intl.formatMessage({
             id: isComputerUseRemoteOrLinux(availability)
               ? availability.kind === "local-linux"
