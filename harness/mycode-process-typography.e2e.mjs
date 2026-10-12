@@ -17,6 +17,9 @@ import { verifyCollapsedToolbar } from "./mycode-collapsed-toolbar.mjs";
 import { verifyOperationIconsAndSidebarHeader } from "./mycode-operation-icons-and-sidebar-header.mjs";
 import { verifyProcessTypography } from "./mycode-process-typography.mjs";
 import { verifyInventoryChangeRow } from "./mycode-inventory-change-row.mjs";
+import { verifyInventoryActivity } from "./mycode-inventory-activity.mjs";
+import { verifySidePaneToggle } from "./mycode-side-pane-toggle.mjs";
+import { verifyMyChatComposerControls } from "./mychat-composer-controls.mjs";
 import { verifyReferenceToolTimeline } from "./mycode-reference-tool-timeline.mjs";
 
 const require = createRequire(new URL("../packages/desktop/package.json", import.meta.url));
@@ -32,33 +35,42 @@ const usagePolish = process.argv.includes("--usage-polish");
 const collapsedToolbar = process.argv.includes("--collapsed-toolbar");
 const sidebarIcons = process.argv.includes("--sidebar-icons");
 const inventoryOnly = process.argv.includes("--inventory-changes");
+const inventoryActivity = process.argv.includes("--inventory-activity");
+const sidePaneToggle = process.argv.includes("--side-pane-toggle");
+const mychatComposerControls = process.argv.includes("--mychat-composer-controls");
 const referenceTimeline = process.argv.includes("--reference-timeline");
 const output = resolve(
-  resourceControls
-    ? ".artifacts/resource-controls"
-    : capabilitySettings
-      ? ".artifacts/capability-settings"
-      : themePolish
-        ? `.artifacts/theme-polish/${process.argv.includes("--before") ? "before" : "after"}`
-        : interfaceTypography
-          ? ".artifacts/interface-typography"
-          : summaryAnchor
-            ? ".artifacts/summary-panel-anchor"
-            : chatControls
-              ? ".artifacts/mychat-controls-polish"
-              : footerBar
-                ? ".artifacts/footer-bar-alignment"
-                : usagePolish
-                  ? ".artifacts/usage-reading-polish"
-                  : collapsedToolbar
-                    ? ".artifacts/collapsed-toolbar"
-                    : sidebarIcons
-                      ? ".artifacts/operation-icons-sidebar-header"
-                      : referenceTimeline
-                        ? ".artifacts/reference-tool-timeline"
-                        : inventoryOnly
-                          ? ".artifacts/inventory-change-row"
-                          : ".artifacts/process-typography",
+  mychatComposerControls
+    ? ".artifacts/mychat-composer-controls"
+    : sidePaneToggle
+      ? ".artifacts/side-pane-toggle"
+      : inventoryActivity
+        ? ".artifacts/inventory-activity"
+        : resourceControls
+          ? ".artifacts/resource-controls"
+          : capabilitySettings
+            ? ".artifacts/capability-settings"
+            : themePolish
+              ? `.artifacts/theme-polish/${process.argv.includes("--before") ? "before" : "after"}`
+              : interfaceTypography
+                ? ".artifacts/interface-typography"
+                : summaryAnchor
+                  ? ".artifacts/summary-panel-anchor"
+                  : chatControls
+                    ? ".artifacts/mychat-controls-polish"
+                    : footerBar
+                      ? ".artifacts/footer-bar-alignment"
+                      : usagePolish
+                        ? ".artifacts/usage-reading-polish"
+                        : collapsedToolbar
+                          ? ".artifacts/collapsed-toolbar"
+                          : sidebarIcons
+                            ? ".artifacts/operation-icons-sidebar-header"
+                            : referenceTimeline
+                              ? ".artifacts/reference-tool-timeline"
+                              : inventoryOnly
+                                ? ".artifacts/inventory-change-row"
+                                : ".artifacts/process-typography",
 );
 await mkdir(output, { recursive: true });
 const server = await createServer({
@@ -126,31 +138,37 @@ try {
     document.getElementById("root").style.display = "none";
   });
   const result = await (
-    resourceControls
-      ? verifyResourceControls
-      : capabilitySettings
-        ? verifyCapabilitySettings
-        : themePolish
-          ? verifyThemePolish
-          : interfaceTypography
-            ? verifyInterfaceTypography
-            : summaryAnchor
-              ? verifySummaryPanelAnchor
-              : chatControls
-                ? verifyMyChatControlsPolish
-                : footerBar
-                  ? verifyFooterBarAlignment
-                  : usagePolish
-                    ? verifyUsageReadingPolish
-                    : collapsedToolbar
-                      ? verifyCollapsedToolbar
-                      : sidebarIcons
-                        ? verifyOperationIconsAndSidebarHeader
-                        : referenceTimeline
-                          ? verifyReferenceToolTimeline
-                          : inventoryOnly
-                            ? verifyInventoryChangeRow
-                            : verifyProcessTypography
+    mychatComposerControls
+      ? verifyMyChatComposerControls
+      : sidePaneToggle
+        ? verifySidePaneToggle
+        : inventoryActivity
+          ? verifyInventoryActivity
+          : resourceControls
+            ? verifyResourceControls
+            : capabilitySettings
+              ? verifyCapabilitySettings
+              : themePolish
+                ? verifyThemePolish
+                : interfaceTypography
+                  ? verifyInterfaceTypography
+                  : summaryAnchor
+                    ? verifySummaryPanelAnchor
+                    : chatControls
+                      ? verifyMyChatControlsPolish
+                      : footerBar
+                        ? verifyFooterBarAlignment
+                        : usagePolish
+                          ? verifyUsageReadingPolish
+                          : collapsedToolbar
+                            ? verifyCollapsedToolbar
+                            : sidebarIcons
+                              ? verifyOperationIconsAndSidebarHeader
+                              : referenceTimeline
+                                ? verifyReferenceToolTimeline
+                                : inventoryOnly
+                                  ? verifyInventoryChangeRow
+                                  : verifyProcessTypography
   )(page, output, app);
   if (errors.length) throw Error(errors.join("\n"));
   await writeFile(join(output, "result.json"), JSON.stringify({ ...result, errors }, null, 2));
@@ -158,31 +176,33 @@ try {
   await rm(join(output, "failure.png"), { force: true });
   await rm(join(output, "failure-layout.json"), { force: true });
   process.stdout.write(
-    resourceControls
-      ? "PASS: Resource controls alignment.\n"
-      : capabilitySettings
-        ? "PASS: Capability settings and permission-gated toggle.\n"
-        : themePolish
-          ? "PASS: Theme polish and typography.\n"
-          : interfaceTypography
-            ? "PASS: Interface typography at 1x and 2x.\n"
-            : summaryAnchor
-              ? "PASS: Summary panel toolbar anchor.\n"
-              : chatControls
-                ? "PASS: MyChat mode and controls polish.\n"
-                : footerBar
-                  ? "PASS: Footer, sources and composer bar alignment.\n"
-                  : usagePolish
-                    ? "PASS: Usage rendering and reading polish.\n"
-                    : collapsedToolbar
-                      ? "PASS: Collapsed toolbar: icon sizes, strokes, centers, themes, platforms and callbacks.\n"
-                      : sidebarIcons
-                        ? "PASS: Operation icon priority, book icon, sidebar header order, search alignment and preserved actions.\n"
-                        : referenceTimeline
-                          ? "PASS: Reference tool timeline: icons, type, spacing, cards, wrap, copy, scroll, locales and preserved interactions.\n"
-                          : inventoryOnly
-                            ? "PASS: Inventory changes: reference surface, icons, typography, number formatting, contrast, locales and preserved click.\n"
-                            : "PASS: Process typography and inventory changes: alignment, spacing, type hierarchy, icons, locales, themes and preserved interactions.\n",
+    inventoryActivity
+      ? "PASS: Inventory PR and background-process sections, callbacks, mobile and locales.\n"
+      : resourceControls
+        ? "PASS: Resource controls alignment.\n"
+        : capabilitySettings
+          ? "PASS: Capability settings and permission-gated toggle.\n"
+          : themePolish
+            ? "PASS: Theme polish and typography.\n"
+            : interfaceTypography
+              ? "PASS: Interface typography at 1x and 2x.\n"
+              : summaryAnchor
+                ? "PASS: Summary panel toolbar anchor.\n"
+                : chatControls
+                  ? "PASS: MyChat mode and controls polish.\n"
+                  : footerBar
+                    ? "PASS: Footer, sources and composer bar alignment.\n"
+                    : usagePolish
+                      ? "PASS: Usage rendering and reading polish.\n"
+                      : collapsedToolbar
+                        ? "PASS: Collapsed toolbar: icon sizes, strokes, centers, themes, platforms and callbacks.\n"
+                        : sidebarIcons
+                          ? "PASS: Operation icon priority, book icon, sidebar header order, search alignment and preserved actions.\n"
+                          : referenceTimeline
+                            ? "PASS: Reference tool timeline: icons, type, spacing, cards, wrap, copy, scroll, locales and preserved interactions.\n"
+                            : inventoryOnly
+                              ? "PASS: Inventory changes: reference surface, icons, typography, number formatting, contrast, locales and preserved click.\n"
+                              : "PASS: Process typography and inventory changes: alignment, spacing, type hierarchy, icons, locales, themes and preserved interactions.\n",
   );
 } catch (error) {
   await writeFile(join(output, "error.txt"), String(error.stack ?? error));

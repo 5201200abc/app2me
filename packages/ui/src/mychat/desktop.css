@@ -82,6 +82,8 @@
   display: flex;
   flex-direction: column;
   font-family: var(--font-sans);
+  padding: var(--composer-shell-top) var(--composer-shell-bottom) var(--composer-shell-bottom);
+  gap: var(--composer-shell-gap);
 }
 .mychat-surface .composer:focus-within {
   box-shadow: none;
@@ -92,16 +94,18 @@
   line-height: 1.5;
   color: var(--conversation-text);
   padding: 0;
-  min-height: 30px;
+  min-height: var(--composer-input-min-height);
+  max-height: var(--composer-input-max-height);
 }
 .mychat-surface .composer textarea::placeholder {
   color: var(--conversation-tertiary);
-  font-size: calc(var(--text-ui-base) + 1px);
+  font-size: var(--text-ui-base);
   opacity: 1;
 }
 .mychat-surface .composer-bar {
   padding: 0;
-  min-height: 32px;
+  min-height: var(--composer-toolbar-height);
+  height: var(--composer-toolbar-height);
 }
 .mychat-surface .left-tools,
 .mychat-surface .right-tools {
@@ -109,8 +113,8 @@
   min-width: 0;
 }
 .mychat-surface .send {
-  width: 32px;
-  height: 32px;
+  width: var(--composer-toolbar-height);
+  height: var(--composer-toolbar-height);
   background: var(--conversation-send);
   color: var(--color-conversation-send-foreground);
 }
@@ -147,7 +151,7 @@
 .mychat-surface .md {
   font-family: var(--font-sans);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: inherit;
 }
 .mychat-surface .md :is(strong, b) {
   font-weight: 400;
@@ -218,7 +222,7 @@
 .mychat-surface [data-mychat-empty] .composer {
   max-width: none;
 }
-.mychat-surface .left-tools .picker {
+.mychat-surface .right-tools .picker {
   min-width: 0;
 }
 .mychat-surface .mychat-workspace-header > .ml-auto {
@@ -227,9 +231,13 @@
 }
 
 .mychat-surface .left-tools {
-  flex: 1;
+  flex-shrink: 0;
 }
-.mychat-surface .left-tools .picker {
+.mychat-surface .right-tools {
+  flex: 1;
+  justify-content: flex-end;
+}
+.mychat-surface .right-tools .picker {
   max-width: 100%;
 }
 .mychat-surface .picker-trigger {
@@ -242,7 +250,7 @@
   text-overflow: ellipsis;
 }
 .mychat-surface .picker-effort-tag,
-.mychat-surface .right-tools {
+.mychat-surface .send {
   flex-shrink: 0;
 }
 

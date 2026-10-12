@@ -11,11 +11,11 @@
   --user-fg: var(--color-foreground);
   --sidebar: 280px;
   --radius: 7px;
-  --font-display: var(--font-sans);
-  --content-font: var(--font-sans);
-  --code-font: var(--font-mono);
-  --ui-font: var(--font-sans);
-  --font: var(--font-sans);
+  --font-display: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "PingFang SC", sans-serif;
+  --content-font: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "PingFang SC", sans-serif;
+  --code-font: ui-monospace, "SF Mono", Menlo, "PingFang SC", monospace;
+  --ui-font: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "PingFang SC", sans-serif;
+  --font: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "PingFang SC", sans-serif;
   --base-font-size: var(--ui-font-size);
   position: relative;
   width: 100%;
@@ -36,7 +36,7 @@
 .mychat-surface {
   font-family: var(--font);
   font-size: var(--base-font-size);
-  line-height: 1.55;
+  line-height: inherit;
   color: var(--fg);
   background: transparent;
   letter-spacing: -0.012em;
@@ -1350,7 +1350,7 @@
 
 :where(.mychat-surface) .md {
   font-size: var(--base-font-size);
-  line-height: 1.65;
+  line-height: inherit;
   letter-spacing: -0.008em;
   user-select: text;
 }
@@ -1407,7 +1407,7 @@
 
 :where(.mychat-surface) .md p {
   font-size: var(--base-font-size);
-  line-height: 1.65;
+  line-height: inherit;
   margin: 0 0 0.8em;
 }
 
@@ -1424,7 +1424,7 @@
 :where(.mychat-surface) .md ul,
 :where(.mychat-surface) .md ol {
   font-size: var(--base-font-size);
-  line-height: 1.65;
+  line-height: inherit;
   margin: 0 0 0.8em;
   padding-left: 1.3em;
 }
@@ -1449,13 +1449,14 @@
 
 :where(.mychat-surface) .md strong,
 :where(.mychat-surface) .md b {
-  font-weight: 600;
+  font-weight: inherit;
   color: var(--fg);
 }
 
 :where(.mychat-surface) .md code {
   font-family: var(--code-font);
-  font-size: 0.88em;
+  font-size: 0.9em;
+  font-weight: 400;
   background: color-mix(in srgb, var(--fill-strong) 85%, var(--line));
   padding: 2px 5px;
   border-radius: 4.5px;
@@ -1489,7 +1490,8 @@
   padding: 10px 14px;
   overflow: auto;
   font-family: var(--code-font);
-  font-size: calc(var(--base-font-size) - 1px);
+  font-size: 0.9em;
+  font-weight: 400;
   line-height: 1.6;
   letter-spacing: -0.01em;
 }
@@ -1499,6 +1501,7 @@
   font-family: var(--code-font);
   padding: 0;
   font-size: inherit;
+  font-weight: 400;
 }
 
 :where(.mychat-surface) .turn-actions {
@@ -2913,7 +2916,7 @@
 }
 
 :where(.mychat-surface) .code-info-desc {
-  font-size: var(--text-ui-sm);
+  font-size: inherit;
   color: var(--muted);
   line-height: 1.4;
   margin-bottom: 8px;
@@ -2969,7 +2972,7 @@
 
 :where(.mychat-surface) .code-val {
   color: var(--muted);
-  font-size: var(--text-ui-sm);
+  font-size: inherit;
 }
 
 /* Stable mode panes keep active streams, listeners, and elapsed timers mounted. */
@@ -3094,7 +3097,7 @@
 :where(.mychat-surface) .settings-section-heading p {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: var(--text-ui-sm);
+  font-size: inherit;
   line-height: 1.45;
 }
 
@@ -3149,7 +3152,7 @@
   border-radius: 7px;
   background: color-mix(in srgb, #d65454 10%, transparent);
   color: #d65454;
-  font-size: var(--text-ui-sm);
+  font-size: inherit;
 }
 
 :where(.mychat-surface) .settings-grid {
@@ -3241,7 +3244,7 @@
 :where(.mychat-surface) .data-note {
   margin: 14px 0 0;
   color: var(--muted);
-  font-size: var(--text-ui-sm);
+  font-size: inherit;
   line-height: 1.5;
 }
 
@@ -3484,7 +3487,7 @@
 :where(.mychat-surface) .settings-list-head p {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: var(--text-ui-sm);
+  font-size: inherit;
 }
 
 :where(.mychat-surface) .page-intro {
@@ -3501,7 +3504,7 @@
 :where(.mychat-surface) .page-intro p {
   margin: 3px 0 0;
   color: var(--muted);
-  font-size: var(--text-ui-xs);
+  font-size: inherit;
   line-height: 1.4;
 }
 
@@ -3848,7 +3851,7 @@
 :where(.mychat-surface) .model-benchmark-error {
   padding: 6px 0 2px;
   color: #e77a42;
-  font-size: var(--text-ui-xs);
+  font-size: inherit;
   line-height: 1.45;
 }
 

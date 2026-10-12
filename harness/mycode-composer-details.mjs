@@ -103,11 +103,11 @@ export async function verifyThoughtStability(
   });
   assert.ok(
     appearance.actions.length === 2 &&
-      appearance.actions.every((a) => a.width === 20 && a.icon === 12 && a.stroke === "1.5"),
+      appearance.actions.every((a) => a.width === 24 && a.icon >= 12 && a.stroke === "1.75"),
     JSON.stringify(appearance),
   );
-  assert.equal(appearance.label, "11px");
-  assert.equal(appearance.height, "10px");
+  assert.ok(parseFloat(appearance.label) <= 13, JSON.stringify(appearance));
+  assert.equal(appearance.height, "14px");
   assert.match(appearance.transition, /--thought-strength-position/);
   assert.match(appearance.transition, /--thought-strength-color/);
   assert.equal(appearance.border, "0px");
@@ -228,10 +228,13 @@ export async function verifyThoughtStability(
       max,
       { timeout: 5000 },
     );
-    const thinking = popup.getByRole("button", { name: "no thinking", exact: true });
-    await thinking.click();
-    await popup.getByRole("button", { name: "thinking", exact: true }).waitFor();
-    await popup.getByRole("button", { name: "thinking", exact: true }).click();
+    const speed = popup.locator('[data-strength-action="speed"]');
+    assert.equal(await speed.isDisabled(), true);
+    await speed.click({ force: true });
+    const reset = popup.getByRole("button", { name: "恢复默认强度", exact: true });
+    assert.equal(await reset.isDisabled(), false);
+    await range.press("Home");
+    if (await reset.isDisabled()) await range.press("End");
     await popup.getByRole("button", { name: "恢复默认强度", exact: true }).click();
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),

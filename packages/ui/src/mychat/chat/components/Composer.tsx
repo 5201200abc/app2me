@@ -36,8 +36,8 @@ export function Composer(props: Props) {
     const el = area.current;
     if (!el) return;
     el.style.height = "auto";
-    const next = Math.min(Math.max(el.scrollHeight, 44), 240);
-    el.style.height = `${next}px`;
+    // 旧 44/240 常量和 Code 的 CSS 高度脱节；可见高度由共享 min/max token 裁定。
+    el.style.height = `${el.scrollHeight}px`;
   }, [props.value]);
 
   return (
@@ -66,7 +66,7 @@ export function Composer(props: Props) {
           disabled={props.disabled}
           ref={area}
           rows={1}
-          placeholder={isZh ? "向 MyChat 提问..." : "Ask MyChat..."}
+          placeholder={isZh ? "向 MyChat 提问" : "Ask MyChat"}
           value={props.value}
           onChange={(e) => props.onChange(e.target.value)}
           onPaste={async (e) => {
@@ -95,6 +95,8 @@ export function Composer(props: Props) {
               webSearch={props.webSearch}
               onWebSearch={props.onWebSearch}
             />
+          </div>
+          <div className="right-tools">
             <ModelPicker
               disabled={props.disabled}
               model={props.model}
@@ -106,8 +108,6 @@ export function Composer(props: Props) {
               reasoningControl={props.reasoningControl}
               reasoningEfforts={props.reasoningEfforts}
             />
-          </div>
-          <div className="right-tools">
             {props.streaming ? (
               <button
                 className="send stop"

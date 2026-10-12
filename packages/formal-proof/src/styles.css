@@ -104,7 +104,7 @@ h1 {
 .subtitle {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: inherit;
   line-height: 1.6;
 }
 
@@ -197,7 +197,7 @@ h1 {
 
 .hint {
   color: var(--muted);
-  font-size: 12px;
+  font-size: inherit;
   line-height: 1.65;
 }
 
@@ -515,7 +515,7 @@ h1 {
 .detail-row code,
 .path-list li {
   color: var(--muted);
-  font-size: 12px;
+  font-size: inherit;
   line-height: 1.55;
 }
 
@@ -574,4 +574,9 @@ h1 {
     height: 72dvh;
     min-height: 560px;
   }
+}
+
+.detail-row code {
+  font-size: 0.9em;
+  font-weight: 400;
 }

@@ -8,6 +8,10 @@ const enUS: Record<string, string> = {
     "Current request average output tokens per second, including reasoning; excludes time to first content and tool execution.",
   "chat.toolbar.strength.choose": "Effort Level",
   "chat.toolbar.strength.reset": "Reset to default strength",
+  "chat.toolbar.strength.atDefault": "Already at default strength",
+  "chat.toolbar.strength.speed": "1.5× generation acceleration",
+  "chat.toolbar.strength.speedUnavailable":
+    "This connection does not provide generation acceleration",
 
   "settings.localModels.title": "HuggingFace",
   "settings.localModels.description":
@@ -23,7 +27,11 @@ const enUS: Record<string, string> = {
     "Model directory not found. Place GGUF files in ~/models and refresh.",
   "settings.localModels.empty": "No complete GGUF models found.",
   "settings.localModels.vision": "Vision projector found",
+  "settings.localModels.visionBadge": "Vision",
   "settings.localModels.refresh": "Refresh models",
+  "settings.localModels.upload": "Upload local GGUF files",
+  "settings.localModels.uploadProjector": "Upload vision projector",
+  "settings.localModels.importing": "Importing…",
 
   "chat.plugins.browseMarketplace": "Browse plugins",
   "chat.plugins.loadError": "Could not load plugins. Reopen the menu to try again.",
@@ -2349,7 +2357,16 @@ const enUS: Record<string, string> = {
     "Unclassified files and stale copies left after changing the data directory.",
   "resourceManager.storage.confirmDescription.backups":
     "These copies allow recovery if an upgrade or migration goes wrong; deleting them cannot be undone.",
+  "settings.connections.title": "Connections",
+  "settings.connections.workspaceRequired": "Select a project to configure mobile remote control.",
+  "settings.connections.add": "Add connection",
+  "settings.connections.mobileDescription": "Add a chat bot to access this workspace from mobile.",
+  "settings.connections.remoteDescription":
+    "Connect a remote workspace with SSH, Docker or another available method.",
+  "chat.composer.controlSection": "Control",
+  "chat.composer.controlDisabled": "Enable in settings first. Applies to new sessions only.",
   "settings.browser.title": "Browser",
+  "settings.control.title": "Control",
   "settings.browser.control.title": "Browser",
   "settings.browser.control.description":
     "Let AI control the built-in browser. Applies to new sessions only.",
@@ -4023,6 +4040,12 @@ const enUS: Record<string, string> = {
   "chat.statusPanel.environment": "Git tools",
   "chat.statusPanel.changes": "Changes",
   "chat.inventory.changesLabel": "Changes",
+  "chat.inventory.backgroundProcesses": "Background processes",
+  "chat.inventory.pullRequests": "Pull requests",
+  "chat.inventory.process.running": "Running",
+  "chat.inventory.process.resultPending": "Completed",
+  "chat.inventory.process.failed": "Failed",
+  "chat.inventory.process.cancelled": "Cancelled",
   "chat.statusPanel.branch": "Branch",
   "chat.statusPanel.commitPush": "Commit / Push",
   "chat.statusPanel.clean": "Clean",
@@ -6013,7 +6036,7 @@ const enUS: Record<string, string> = {
   "cuaPermission.ready": "Permissions ready",
   "cuaPermission.ready.sessionValidationHint":
     "MyCode will verify the Computer Use tools against the exact session when your first session starts.",
-  "settings.computerUse.title": "Control",
+  "settings.computerUse.title": "Computer Use",
   "settings.computerUse.toggleLabel": "Computer Use",
   "settings.computerUse.toggleDescription":
     "Let AI control your computer. Complete system permissions when first enabled.",

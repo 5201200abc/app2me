@@ -347,7 +347,7 @@ export const CodeBlock = ({
               focusRequestId={focusRequestId}
               markedLines={markedLines}
               className="bg-transparent"
-              fontSizePx={toolDisplayStatus ? 12 : fontSizePx}
+              fontSizePx={fontSizePx}
               // markdown 代码块外层是 bg-card，但 CodeViewer 默认把 @pierre/diffs 背景设成 background。
               // 这里仅覆盖 markdown CodeBlock 入口，避免侧边栏文件预览的背景层级被一起改掉。
               style={
@@ -356,9 +356,10 @@ export const CodeBlock = ({
                   "--diffs-light-bg": "var(--color-card)",
                   "--diffs-dark-bg": "var(--color-card)",
                   "--diffs-gap-block": "0px",
+                  "--diffs-font-size": "0.9em",
+                  fontWeight: 400,
                   ...(toolDisplayStatus
                     ? {
-                        "--diffs-font-size": "var(--row-font)",
                         "--diffs-line-height": "calc(var(--row-font) * 1.5)",
                       }
                     : {}),

@@ -1,0 +1,9 @@
+/* Code 的既有尺寸是共同基线；Chat 的 textarea 与工具栏复用，消除独立常量。 */
+:root {
+  --composer-input-min-height: calc(var(--spacing) * 10);
+  --composer-input-max-height: calc(var(--spacing) * 40);
+  --composer-shell-top: calc(var(--spacing) * 3);
+  --composer-shell-bottom: calc(var(--ui-space) * 3);
+  --composer-shell-gap: calc(var(--spacing) * 3);
+  --composer-toolbar-height: calc(var(--ui-space) * 7);
+}

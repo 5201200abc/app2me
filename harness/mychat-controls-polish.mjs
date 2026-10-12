@@ -153,7 +153,7 @@ export async function mountMyChatControlsFixture(page) {
 export async function verifyMyChatControlsPolish(page, output) {
   await mountMyChatControlsFixture(page);
   const chat = page.locator("[data-chat-polish]");
-  await chat.getByPlaceholder("向 MyChat 提问...").waitFor();
+  await chat.getByPlaceholder("向 MyChat 提问", { exact: true }).waitFor();
   assert.equal(await chat.locator(".loading-screen").count(), 0);
   assert.equal(await chat.getByText("正在载入 MyChat", { exact: true }).count(), 0);
   assert.equal(await chat.locator("textarea").isDisabled(), true);

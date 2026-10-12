@@ -179,7 +179,7 @@ function ConversationShareConfirmationDockImpl({
           <div className="min-w-0">
             <p
               className={cn(
-                "flex items-center gap-1.5 text-ui-base font-medium",
+                "flex items-center gap-1.5 text-ui-base [font-weight:inherit]",
                 error && "text-destructive",
               )}
             >
@@ -193,11 +193,11 @@ function ConversationShareConfirmationDockImpl({
               })}
             </p>
             {!publishView ? (
-              <p className="mt-1 text-ui-sm text-foreground-subtle">
+              <p className="mt-1 [font-size:inherit] text-foreground-subtle">
                 {intl.formatMessage({ id: "conversationShare.partial.selectionHint" })}
               </p>
             ) : error ? (
-              <p className="mt-1 text-ui-sm text-foreground-subtle">
+              <p className="mt-1 [font-size:inherit] text-foreground-subtle">
                 {intl.formatMessage({ id: "conversationShare.publish.failedDescription" })}
               </p>
             ) : null}
@@ -219,7 +219,7 @@ function ConversationShareConfirmationDockImpl({
         {publishView ? (
           <div data-testid="conversation-share-publish-progress" className="grid gap-3 p-3 pb-4">
             <div className="grid gap-2">
-              <p role="status" className="text-ui-base font-medium">
+              <p role="status" className="text-ui-base [font-weight:inherit]">
                 {error ? intl.formatMessage({ id: failedProgressMessageId }) : progressLabel}
               </p>
               <div
@@ -436,7 +436,7 @@ function ConversationShareConfirmationDockImpl({
                             </div>
                             <div className="grid gap-3 px-4 py-3">
                               <div className="grid gap-1.5">
-                                <p className="text-ui-xs font-medium text-foreground-subtle">
+                                <p className="[font-size:inherit] [font-weight:inherit] text-foreground-subtle">
                                   {intl.formatMessage({
                                     id: "conversationShare.disclosure.scope.reviewLabel",
                                   })}
@@ -460,7 +460,7 @@ function ConversationShareConfirmationDockImpl({
                                 </ul>
                               </div>
                               <div className="grid gap-1.5">
-                                <p className="text-ui-xs font-medium text-foreground-subtle">
+                                <p className="[font-size:inherit] [font-weight:inherit] text-foreground-subtle">
                                   {intl.formatMessage({
                                     id: "conversationShare.disclosure.scope.sensitiveLabel",
                                   })}
@@ -478,7 +478,7 @@ function ConversationShareConfirmationDockImpl({
                                 </p>
                               </div>
                             </div>
-                            <p className="border-t border-border bg-surface px-4 py-3 text-ui-xs text-foreground-subtle">
+                            <p className="border-t border-border bg-surface px-4 py-3 [font-size:inherit] text-foreground-subtle">
                               {intl.formatMessage({
                                 id: "conversationShare.disclosure.scope.note",
                               })}
@@ -512,7 +512,7 @@ function ConversationShareConfirmationDockImpl({
             >
               <p
                 data-testid="conversation-share-error-message"
-                className="flex min-w-0 flex-1 items-center gap-1.5 font-medium leading-6"
+                className="flex min-w-0 flex-1 items-center gap-1.5 [font-weight:inherit] leading-6"
               >
                 <span className="min-w-0 flex-1">
                   {error.messageId
@@ -550,11 +550,11 @@ function ConversationShareConfirmationDockImpl({
                     </PopoverTitle>
                     {error.requestId ? (
                       <div className="grid gap-2">
-                        <p className="text-ui-xs text-foreground-subtle">
+                        <p className="[font-size:inherit] text-foreground-subtle">
                           {intl.formatMessage({ id: "conversationShare.issue.requestIdLabel" })}
                         </p>
                         <div className="flex min-w-0 items-start gap-2">
-                          <code className="min-w-0 flex-1 break-all font-mono text-ui-xs text-foreground select-text">
+                          <code className="min-w-0 flex-1 break-all font-mono text-[0.9em] text-foreground select-text">
                             {error.requestId}
                           </code>
                           {onCopyRequestId ? (
@@ -574,7 +574,7 @@ function ConversationShareConfirmationDockImpl({
                         </div>
                       </div>
                     ) : (
-                      <p className="text-ui-xs text-foreground-subtle">
+                      <p className="[font-size:inherit] text-foreground-subtle">
                         {intl.formatMessage({ id: "conversationShare.issue.requestIdMissing" })}
                       </p>
                     )}
@@ -628,7 +628,7 @@ function ConversationShareConfirmationDockImpl({
               </ul>
             )}
             {error.omittedIssueCount ? (
-              <p className="mt-2 text-ui-xs text-foreground-subtle">
+              <p className="mt-2 [font-size:inherit] text-foreground-subtle">
                 {intl.formatMessage(
                   { id: "conversationShare.issue.more" },
                   { count: error.omittedIssueCount },
@@ -645,7 +645,7 @@ function ConversationShareConfirmationDockImpl({
             className="mx-4 mb-3 max-h-40 overflow-y-auto rounded-lg border border-warning/30 bg-warning/5 p-2.5 text-ui-sm text-foreground"
           >
             <div className="mb-2 flex items-start justify-between gap-3">
-              <p className="font-medium">
+              <p className="[font-weight:inherit]">
                 {intl.formatMessage(
                   { id: "conversationShare.warning.summary" },
                   { count: warnings.issueCount },
@@ -682,7 +682,7 @@ function ConversationShareConfirmationDockImpl({
               ))}
             </ul>
             {warnings.omittedIssueCount ? (
-              <p className="mt-2 text-ui-xs text-foreground-subtle">
+              <p className="mt-2 [font-size:inherit] text-foreground-subtle">
                 {intl.formatMessage(
                   { id: "conversationShare.issue.more" },
                   { count: warnings.omittedIssueCount },
@@ -696,7 +696,7 @@ function ConversationShareConfirmationDockImpl({
         data-testid="conversation-share-confirmation-actions"
         className="flex shrink-0 flex-wrap content-center items-center justify-between gap-2 border-t border-input-border px-3 pb-3 pt-2.5"
       >
-        <p role="status" className="min-w-0 text-ui-sm leading-4 tabular-nums">
+        <p role="status" className="min-w-0 [font-size:inherit] leading-4 tabular-nums">
           {intl.formatMessage({ id: footerMetaMessageId }, footerMetaValues)}
         </p>
         <div className="grid w-full min-w-0 grid-cols-2 gap-2 @min-[480px]/share:flex @min-[480px]/share:w-auto @min-[480px]/share:flex-1 @min-[480px]/share:flex-wrap @min-[480px]/share:justify-end">

@@ -5,6 +5,7 @@
 @import "@xterm/xterm/css/xterm.css";
 @import "katex/dist/katex.min.css";
 @import "./conversation-reference.css";
+@import "./components/composer-geometry.css";
 @source "../../../node_modules/streamdown/dist/*.js"; /* 显式扫描 streamdown 的运行时类名 */
 
 @plugin "@tailwindcss/typography";
@@ -56,6 +57,12 @@ body,
 }
 
 :root {
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   --ui-font-size: 1rem;
   --ui-space: calc(var(--ui-font-size) * 0.2666666667);
   --ui-body-line-height: 1.7;
@@ -73,9 +80,20 @@ body,
 }
 
 body {
-  font-size: var(--text-ui-base);
+  font-size: 15px;
   margin: 0;
   overflow: hidden;
+}
+
+/* 代码字号由正文派生；pre 内的 code 继承，避免两次缩小。 */
+code,
+pre {
+  font-size: 0.9em;
+  font-weight: 400;
+}
+
+pre code {
+  font-size: inherit;
 }
 
 /* 回复行尾此前因自然分词与长内联代码形成参差或越界；统一正文两端对齐，
@@ -2097,9 +2115,13 @@ body {
 :root {
   --color-reasoning-accent: #f47d32;
 }
+.thought-strength-action {
+  width: 24px;
+  height: 24px;
+}
 .thought-strength-slider {
   appearance: none;
-  height: 0.625rem;
+  height: 14px;
   border-radius: 9999px;
   border: 0;
   cursor: pointer;
@@ -2120,8 +2142,8 @@ body {
 }
 .thought-strength-slider::-webkit-slider-thumb {
   appearance: none;
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--color-foreground);
   box-shadow: 0 1px 2px #0002;
@@ -2130,8 +2152,8 @@ body {
     box-shadow 120ms ease;
 }
 .thought-strength-slider::-moz-range-thumb {
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 20px;
+  height: 20px;
   border: 0;
   border-radius: 50%;
   background: var(--color-foreground);
@@ -2140,10 +2162,12 @@ body {
     transform 120ms ease,
     box-shadow 120ms ease;
 }
+.thought-strength-slider:hover:not(:disabled)::-webkit-slider-thumb,
 .thought-strength-slider:active::-webkit-slider-thumb {
   transform: scale(1.15);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--thought-strength-color) 20%, transparent);
 }
+.thought-strength-slider:hover:not(:disabled)::-moz-range-thumb,
 .thought-strength-slider:active::-moz-range-thumb {
   transform: scale(1.15);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--thought-strength-color) 20%, transparent);
@@ -2214,8 +2238,18 @@ body {
 .settings-compact [data-settings-resource-page-header] .text-ui-xl {
   font-size: var(--text-ui-xl);
 }
+/* 原来的分组 [class*="text-ui-"] 规则把 Browser 标题压到 caption，Appearance 却仍是 xl。
+ * 统一所有设置标题角色，且保留描述、输入与代码内容各自的字号。 */
+.settings-compact[data-settings-group]
+  :is(h1, h2, h3, h4, [data-settings-title], [data-slot="card-title"])[class] {
+  font-size: var(--text-ui-lg);
+}
 .settings-compact [data-settings-resource-page-header] input[type="search"] {
   border-radius: calc(infinity * 1px);
+}
+/* 插件共享页头使用 font-normal，而其他设置页头为 semibold；统一标题字重。 */
+.settings-compact[data-settings-group] :is(h1, h2, h3, h4)[class] {
+  font-weight: 600;
 }
 /* 字号步进共用一个输入框；通用按钮的 28px 高度会把两枚箭头撑出容器。 */
 .settings-compact .appearance-font-stepper [data-slot="button"] {
@@ -2328,7 +2362,10 @@ body {
   width: 1.125rem;
   height: 1.125rem;
 }
-.composer-action-menu [role="option"] svg {
+/* 菜单通用尺寸曾缩小品牌图形里的嵌套 SVG，导致计算机使用 logo 只剩角落小指针。 */
+.composer-action-menu
+  [role="option"]
+  svg:not(:where(.computer-use-icon svg, .browser-use-icon svg)) {
   width: 0.875rem;
   height: 0.875rem;
 }
@@ -2500,21 +2537,26 @@ body {
 .workspace-sidebar
   [data-sidebar-primary-actions]
   :is([data-size="lg"], [data-testid="task-new-button"]) {
-  height: calc(var(--ui-space) * 8);
+  height: calc(var(--ui-space) * 9);
   padding-inline: calc(var(--ui-space) * 2);
   border-width: 0;
   gap: calc(var(--ui-space) * 2);
   font-weight: 400;
-  font-size: var(--text-ui-base);
+  font-size: var(--text-ui-lg);
 }
 .workspace-sidebar [data-sidebar-primary-actions] [data-testid="task-new-button"] > div {
   gap: calc(var(--ui-space) * 2);
-  font-size: var(--text-ui-base);
+  font-size: var(--text-ui-lg);
 }
 .workspace-sidebar [data-sidebar-primary-actions] svg {
-  width: calc(var(--ui-space) * 4.5);
-  height: calc(var(--ui-space) * 4.5);
+  width: calc(var(--ui-space) * 5);
+  height: calc(var(--ui-space) * 5);
   flex: none;
+}
+/* 工具栏独立样式后加载且使用固定 rem；限定浮层按钮，提高优先级并随 UI 字号缩放。 */
+[data-testid="desktop-top-overlay"] [data-desktop-toolbar-action] svg {
+  width: calc(var(--ui-space) * 5);
+  height: calc(var(--ui-space) * 5);
 }
 
 /* 列表从 margin 留白改为统一 gap，减少单行高度且保留工作流额外内容的自然高度。 */
