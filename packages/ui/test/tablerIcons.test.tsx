@@ -11,6 +11,8 @@ import {
   IconLayoutDashboard,
   IconHelp,
   IconSettings,
+  IconRefresh,
+  IconGitFork,
   type TablerIcon,
 } from "@tabler/icons-react";
 import {
@@ -20,6 +22,11 @@ import {
   Waypoints,
   Help,
   Settings,
+  RefreshCcw,
+  RefreshCw,
+  RefreshCwIcon,
+  GitBranch,
+  GitBranchIcon,
   IconProvider,
   type UiIcon,
 } from "../src/components/icons/tabler.js";
@@ -31,6 +38,25 @@ import { GOAL_COMMAND_MENTION_ICON_NODE } from "../src/mentions/nodes/mentionIco
 function shapes(html: string): string[] {
   return html.match(/<(?:path|circle|rect|line|polyline|polygon|ellipse)\b[^>]*>/gu) ?? [];
 }
+
+test("刷新与分支按钮使用指定的 refresh 和 git-fork 官方图形", () => {
+  for (const [actual, official] of [
+    [RefreshCcw, IconRefresh],
+    [RefreshCw, IconRefresh],
+    [RefreshCwIcon, IconRefresh],
+    [GitBranch, IconGitFork],
+    [GitBranchIcon, IconGitFork],
+  ] as [UiIcon, TablerIcon][]) {
+    assert.deepEqual(
+      shapes(renderToStaticMarkup(createElement(actual))),
+      shapes(renderToStaticMarkup(createElement(official))),
+    );
+  }
+  const scene = renderToStaticMarkup(
+    createElement(ClientSceneLucideIcon, { name: "git-fork", fallback: "fallback" }),
+  );
+  assert.deepEqual(shapes(scene), shapes(renderToStaticMarkup(createElement(IconGitFork))));
+});
 
 test("六种操作图标保留 Tabler 官方 SVG 路径", () => {
   const pairs: [UiIcon, TablerIcon][] = [

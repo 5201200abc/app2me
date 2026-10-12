@@ -3,7 +3,7 @@ import test from "node:test";
 import { localModelReasoning } from "@mycode/provider";
 import { resolveThoughtSlider } from "../src/chat-input-toolbar/thoughtSliderOptions.js";
 
-test("DeepSeek reset and re-enable use official high while preserving an explicit low", () => {
+test("DeepSeek reset uses official high while preserving an explicit low", () => {
   const options = ["disabled", "low", "high", "max"].map((value) => ({ value, name: value }));
   const state = resolveThoughtSlider({ options, currentValue: "low", defaultValue: "high" });
   assert.equal(state.selectedIndex, 0);
@@ -49,6 +49,31 @@ test("other local models have only thinking/no thinking", () => {
     ["enabled"],
   );
   assert.equal(state.off?.value, "disabled");
+});
+
+test("slider uses the same off aliases as the shared thought-level labels", () => {
+  for (const value of ["off", "none", "false", "no", "nothink", "no-think", "no_think"]) {
+    const state = resolveThoughtSlider({
+      options: [{ value: "low" }, { value: "high" }, { value }],
+      currentValue: value,
+    });
+    assert.equal(state.off?.value, value);
+    assert.equal(state.enabled, false);
+    assert.deepEqual(
+      state.levels.map((entry) => entry.value),
+      ["low", "high"],
+    );
+    assert.equal(state.defaultValue, "high");
+  }
+});
+
+test("an explicitly declared off default remains valid for reset", () => {
+  const state = resolveThoughtSlider({
+    options: ["disabled", "low", "high"].map((value) => ({ value })),
+    currentValue: "disabled",
+    defaultValue: "disabled",
+  });
+  assert.equal(state.defaultValue, "disabled");
 });
 
 test("strength colors follow level semantics even when a provider omits intermediate levels", () => {

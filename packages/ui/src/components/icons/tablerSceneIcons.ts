@@ -139,6 +139,7 @@ export const sceneIconRegistry: Readonly<Record<string, UiIcon>> = {
   gauge: icons.GaugeIcon,
   gift: icons.GiftIcon,
   "git-branch": icons.GitBranch,
+  "git-fork": icons.GitForkIcon,
   "git-commit": icons.GitCommitVertical,
   "git-commit-vertical": icons.GitCommitVertical,
   "git-graph": icons.GitGraph,

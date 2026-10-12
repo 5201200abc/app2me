@@ -123,7 +123,7 @@ export function GitGraphPane({
         <div className="flex min-h-0 flex-1 items-center justify-center p-6">
           <div className="max-w-sm text-center">
             <GitGraph className="mx-auto size-8 text-foreground-subtlest" />
-            <p className="mt-3 text-ui-base font-medium text-foreground">
+            <p className="mt-3 text-ui-base [font-weight:inherit] text-foreground">
               {intl.formatMessage({ id: "gitGraph.empty.title" })}
             </p>
             <p className="mt-1 text-ui-base text-foreground-subtle">

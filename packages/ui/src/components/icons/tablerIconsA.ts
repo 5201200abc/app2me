@@ -22,6 +22,7 @@ import {
   IconBookmark,
   IconBrain,
   IconBriefcase,
+  IconBrowser,
   IconBug,
   IconCalendar,
   IconCalendarClock,
@@ -85,6 +86,7 @@ import {
   IconGift,
   IconGitBranch,
   IconGitCommit,
+  IconGitFork,
   IconGitMerge,
   IconGripHorizontal,
   IconGripVertical,
@@ -138,6 +140,7 @@ export const ArrowUpIcon = ArrowUp;
 export const ArrowUpRightIcon = /* @__PURE__ */ interfaceIcon(IconArrowUpRight);
 export const Ban = /* @__PURE__ */ interfaceIcon(IconBan);
 export const BanIcon = Ban;
+export const BrowserIcon = /* @__PURE__ */ interfaceIcon(IconBrowser);
 export const BarChart3 = /* @__PURE__ */ interfaceIcon(IconChartBar);
 export const BarChart3Icon = BarChart3;
 export const Blocks = /* @__PURE__ */ interfaceIcon(IconBlocks);
@@ -252,11 +255,13 @@ export const FolderSymlinkIcon = /* @__PURE__ */ interfaceIcon(IconFolderSymlink
 export const Gauge = /* @__PURE__ */ interfaceIcon(IconGauge);
 export const GaugeIcon = Gauge;
 export const GiftIcon = /* @__PURE__ */ interfaceIcon(IconGift);
-export const GitBranch = /* @__PURE__ */ interfaceIcon(IconGitBranch);
+// 分支按钮按产品指定使用官方 git-fork；图谱仍单独保留 git-branch 的图形。
+export const GitForkIcon = /* @__PURE__ */ interfaceIcon(IconGitFork);
+export const GitBranch = GitForkIcon;
 export const GitBranchIcon = GitBranch;
 export const GitCommitIcon = /* @__PURE__ */ interfaceIcon(IconGitCommit);
 export const GitCommitVertical = GitCommitIcon;
-export const GitGraph = GitBranch;
+export const GitGraph = /* @__PURE__ */ interfaceIcon(IconGitBranch);
 export const GitMergeIcon = /* @__PURE__ */ interfaceIcon(IconGitMerge);
 export const Globe = /* @__PURE__ */ interfaceIcon(IconWorld);
 export const Globe2 = Globe;

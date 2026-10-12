@@ -1,5 +1,5 @@
 import { useCallback, useState, type CSSProperties, type RefObject } from "react";
-import { ChevronDownIcon, RotateCcwIcon, ZapIcon } from "@/components/icons/tabler.js";
+import { ChevronDownIcon, RefreshCwIcon, ZapIcon } from "@/components/icons/tabler.js";
 import { TID_CHAT_THOUGHT_LEVEL_SELECT_TRIGGER, type MyCodeConfigOption } from "@mycode/shared";
 import { Button } from "@/components/ui/button.js";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.js";
@@ -71,18 +71,15 @@ export function ThoughtLevelSlider({
         <Button
           size="icon-sm"
           variant="ghost"
-          className="size-5 rounded-full text-foreground-subtle"
-          data-strength-action="toggle"
-          disabled={disabled || !state.off}
-          aria-label={state.enabled ? "no thinking" : "thinking"}
-          aria-pressed={!state.enabled}
-          title={state.enabled ? "no thinking" : "thinking"}
-          onClick={() => {
-            if (state.off && state.defaultValue)
-              onValueChange(state.enabled ? state.off.value : state.defaultValue);
-          }}
+          className="thought-strength-action rounded-full text-foreground-subtle disabled:pointer-events-auto"
+          data-strength-action="speed"
+          // 雷霆语义是实际生成加速。现有连接契约没有速度参数，不能误写 disabled 来冒充加速。
+          disabled
+          aria-label={t("speed")}
+          aria-pressed={false}
+          title={t("speedUnavailable")}
         >
-          <ZapIcon className="size-3" strokeWidth={1.5} aria-hidden="true" />
+          <ZapIcon className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
         </Button>
         <div className="min-w-0 flex-1 text-center">
           <p
@@ -103,15 +100,17 @@ export function ThoughtLevelSlider({
         <Button
           size="icon-sm"
           variant="ghost"
-          className="size-5 rounded-full text-foreground-subtle"
+          className="thought-strength-action rounded-full text-foreground-subtle disabled:pointer-events-auto"
           data-strength-action="reset"
-          disabled={disabled}
+          // 截图里的 High 已是默认值，旧按钮仍可点却重复写入 High，界面因此没有任何变化。
+          disabled={disabled || !state.defaultValue || option.currentValue === state.defaultValue}
           aria-label={t("reset")}
+          title={option.currentValue === state.defaultValue ? t("atDefault") : t("reset")}
           onClick={() => {
             if (state.defaultValue) onValueChange(state.defaultValue);
           }}
         >
-          <RotateCcwIcon className="size-3" strokeWidth={1.5} aria-hidden="true" />
+          <RefreshCwIcon className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
         </Button>
       </div>
       {state.isToggle ? (
