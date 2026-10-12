@@ -9,6 +9,10 @@ import {
 } from "@/lib/assistantFileReferences.js";
 import { getPathLeaf, isAbsoluteFilePath } from "@/lib/path.js";
 import { stripDisplayEmoji } from "@/lib/compactConversationDisplay.js";
+import {
+  conversationInventoryPullRequests,
+  type ConversationInventoryPullRequest,
+} from "./conversationInventoryPullRequests.js";
 
 import {
   getConversationSourceNameResolver,
@@ -33,6 +37,7 @@ export interface ConversationInventoryChange {
   summary: NonNullable<TurnHeaderRow["fileChanges"]>;
 }
 export interface ConversationInventoryModel {
+  pullRequests?: ConversationInventoryPullRequest[];
   outputs: ConversationInventoryItem[];
   sources: ConversationInventoryItem[];
   changes: ConversationInventoryChange[];
@@ -223,5 +228,11 @@ export function buildConversationInventory(
       }
     }
   }
-  return { outputs: [...outputs.values()], sources: [...sources.values()], changes, webActivity };
+  return {
+    outputs: [...outputs.values()],
+    sources: [...sources.values()],
+    changes,
+    webActivity,
+    pullRequests: conversationInventoryPullRequests(rows),
+  };
 }

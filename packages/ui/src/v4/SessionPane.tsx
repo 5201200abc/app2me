@@ -29,6 +29,7 @@ import type {
 } from "@mycode/shared";
 import type {
   AttachmentRef,
+  BackgroundWorkSummary,
   CommandAck,
   CommandEnvelope,
   CommandType,
@@ -3800,9 +3801,34 @@ export function SessionPane({
     const unitIndex = units.findIndex((unit) => unit.renderRows.some((row) => row.rowId === rowId));
     if (unitIndex >= 0) timelineScrollToQueryRef.current?.({ unitIndex, rowId });
   }, []);
+  const handleOpenBackgroundProcess = useCallback(
+    (work: BackgroundWorkSummary) => {
+      if (!onOpenBackgroundBash || !sessionId) return;
+      onOpenBackgroundBash({
+        workspacePath,
+        workspaceIdentity: workspaceIdentity ?? undefined,
+        remoteSessionId: remoteSessionId ?? undefined,
+        rootSessionId: rootSessionId ?? sessionId,
+        sessionId,
+        workId: work.workId,
+        title: work.title,
+      });
+    },
+    [
+      onOpenBackgroundBash,
+      sessionId,
+      workspacePath,
+      workspaceIdentity,
+      remoteSessionId,
+      rootSessionId,
+    ],
+  );
   const inventory = useMemo(
     () => ({
       model: inventoryModel,
+      backgroundWorks: snapshot?.backgroundWorks,
+      onOpenBackgroundProcess:
+        onOpenBackgroundBash && sessionId ? handleOpenBackgroundProcess : undefined,
       context: rowContext,
       onAddSource: handleAddInventorySource,
       rows: snapshot?.rows.window ?? [],
@@ -3812,6 +3838,9 @@ export function SessionPane({
     }),
     [
       inventoryModel,
+      onOpenBackgroundBash,
+      sessionId,
+      handleOpenBackgroundProcess,
       rowContext,
       snapshot,
       handleLoadAllOlder,
@@ -4588,18 +4617,7 @@ export function SessionPane({
             }
             onOpenPlanDetail={onOpenPlanDetail ? handleOpenPlanDetail : undefined}
             onOpenBackgroundBash={
-              onOpenBackgroundBash && sessionId
-                ? (work) =>
-                    onOpenBackgroundBash({
-                      workspacePath,
-                      workspaceIdentity: workspaceIdentity ?? undefined,
-                      remoteSessionId: remoteSessionId ?? undefined,
-                      rootSessionId: rootSessionId ?? sessionId,
-                      sessionId,
-                      workId: work.workId,
-                      title: work.title,
-                    })
-                : undefined
+              onOpenBackgroundBash && sessionId ? handleOpenBackgroundProcess : undefined
             }
             onCancelBackgroundWork={readOnly ? undefined : handleCancelBackgroundWork}
             onOpenSubagentSession={onOpenSubagentSession ? handleOpenSubagentSession : undefined}

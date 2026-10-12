@@ -30,8 +30,14 @@ import { GlmMonochromeIcon } from "@/components/ui/GlmMonochromeIcon.js";
 import { ConversationSourcesTab } from "@/v4/ConversationSourcesTab.js";
 import { ConversationWebSearchSource } from "@/v4/ConversationWebSearchSource.js";
 import type { ConversationTurnNavigatorHydrationResult } from "@/v4/conversationTurnNavigatorHelpers.js";
+import {
+  ConversationInventoryActivity,
+  type ConversationInventoryActivityProps,
+} from "./ConversationInventoryActivity.js";
 
 export interface ConversationInventoryProps {
+  backgroundWorks?: ConversationInventoryActivityProps["backgroundWorks"];
+  onOpenBackgroundProcess?: ConversationInventoryActivityProps["onOpenBackgroundProcess"];
   model: ConversationInventoryModel;
   context: ConversationRowRenderContext;
   hasOlder: boolean;
@@ -51,6 +57,8 @@ export function ConversationInventory(props: ConversationInventoryProps) {
 }
 
 function InventoryContent({
+  backgroundWorks,
+  onOpenBackgroundProcess,
   model,
   context,
   hasOlder,
@@ -60,6 +68,9 @@ function InventoryContent({
   rows,
 }: ConversationInventoryProps) {
   const platform = useOptionalPlatform();
+  const hasActivity = Boolean(
+    model.pullRequests?.length || backgroundWorks?.some((work) => work.kind === "bash"),
+  );
   const hasTools = Boolean(
     platform?.getDesktopToolEnvironment &&
     !context.workspaceIdentity &&
@@ -257,8 +268,16 @@ function InventoryContent({
           </p>
         ) : null}
       </section>
+      <ConversationInventoryActivity
+        backgroundWorks={backgroundWorks}
+        pullRequests={model.pullRequests}
+        onOpenBackgroundProcess={onOpenBackgroundProcess}
+        onOpenPullRequest={
+          context.onOpenBrowserUrl ?? (platform ? (url) => platform.openExternal(url) : undefined)
+        }
+      />
       {model.sources.length || hasWebSources || hasTools ? (
-        <section className="min-w-0">
+        <section className={hasActivity ? "min-w-0 border-t border-border pt-4" : "min-w-0"}>
           <div data-inventory-title-row className="flex h-7 items-center gap-2">
             <button
               type="button"
