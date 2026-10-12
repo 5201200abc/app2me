@@ -118,7 +118,7 @@ export function RemoteConnectionWizardSidebar({ currentStep }: { currentStep: Re
                   <div className="min-w-0">
                     <p
                       className={cn(
-                        "text-ui-base font-medium",
+                        "text-ui-base [font-weight:inherit]",
                         isCurrent || isCompleted ? "text-foreground" : "text-foreground-subtle",
                       )}
                     >
@@ -140,18 +140,22 @@ export function RemoteConnectionWizardHeader({
   description,
   onMinimize,
   onClose,
+  inline = false,
 }: {
   title: string;
   description: string;
   onMinimize?: () => void;
   onClose?: () => void;
+  inline?: boolean;
 }) {
   const { intl } = useMyCodeIntl();
+  const Title = inline ? "h3" : DialogTitle;
+  const Description = inline ? "p" : DialogDescription;
 
   return (
     <div className="space-y-2">
       <div className="flex items-start justify-between gap-4">
-        <DialogTitle className="text-lg font-medium">{title}</DialogTitle>
+        <Title className="text-ui-lg font-semibold">{title}</Title>
         <div className="flex shrink-0 items-center gap-1">
           {onMinimize ? (
             <Button
@@ -179,7 +183,7 @@ export function RemoteConnectionWizardHeader({
           ) : null}
         </div>
       </div>
-      <DialogDescription>{description}</DialogDescription>
+      <Description className="text-ui-sm text-foreground-subtle">{description}</Description>
     </div>
   );
 }

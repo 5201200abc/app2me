@@ -100,7 +100,7 @@ export function RemoteConnectionKindStep({
                 <Icon className="size-5" />
               </div>
               <div className="min-w-0 space-y-1">
-                <p className="text-ui-lg font-medium text-foreground">
+                <p className="text-ui-lg [font-weight:inherit] text-foreground">
                   {intl.formatMessage({ id: `remote.kind.${value}` })}
                 </p>
                 <p className="text-ui-base leading-5 text-foreground-subtle">
