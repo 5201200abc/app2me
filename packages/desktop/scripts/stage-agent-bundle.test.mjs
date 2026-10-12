@@ -6,6 +6,17 @@ import test from "node:test";
 import { stageAgentBundle } from "./stage-agent-bundle.mjs";
 
 const requiredAssets = [
+  ...[
+    ["documents", "docx"],
+    ["pdf", "pdf"],
+    ["spreadsheets", "xlsx"],
+    ["presentations", "pptx"],
+  ].flatMap(([name, skill]) => [
+    `apps/mycode-cli/packages/${name}-plugin/.mycode-plugin/plugin.json`,
+    `apps/mycode-cli/packages/${name}-plugin/skills/${skill}/SKILL.md`,
+    `apps/mycode-cli/packages/${name}-plugin/scripts/artifact.py`,
+    `apps/mycode-cli/packages/${name}-plugin/scripts/requirements.txt`,
+  ]),
   "packages/cua-driver-plugin/.mycode-plugin/plugin.json",
   "packages/cua-driver-plugin/docs/computer-use.md",
   "packages/cua-driver-plugin/skills/computer-use/SKILL.md",

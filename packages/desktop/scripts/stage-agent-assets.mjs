@@ -14,6 +14,22 @@ const browserUseRequiredRuntimePaths = [
   "skills/web-gui-tester/SKILL.md",
 ];
 export const officialPluginPackages = [
+  ...[
+    ["documents", "docx"],
+    ["pdf", "pdf"],
+    ["spreadsheets", "xlsx"],
+    ["presentations", "pptx"],
+  ].map(([name, skill]) => ({
+    packageName: `@mycode/${name}-plugin`,
+    relativePath: `apps/mycode-cli/packages/${name}-plugin`,
+    requiresRuntime: false,
+    requiredSeedPaths: [
+      `skills/${skill}/SKILL.md`,
+      "scripts/artifact.py",
+      "scripts/requirements.txt",
+    ],
+    stagedPath: `packages/${name}-plugin`,
+  })),
   {
     packageName: "@mycode/cua-driver-plugin",
     relativePath: "packages/cua-driver-plugin",

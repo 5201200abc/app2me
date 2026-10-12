@@ -18,6 +18,11 @@ const browserUseRequiredRuntimePaths = [
 ];
 
 export const officialSeaPlugins = [
+  ...[ ["documents", "docx"], ["pdf", "pdf"], ["spreadsheets", "xlsx"], ["presentations", "pptx"] ].map(([name, skill]) => ({
+    marketplace: "mycode-plugins-official", name, packageName: `@mycode/${name}-plugin`,
+    requiresRuntime: false, requiredSeedPaths: [`skills/${skill}/SKILL.md`, "scripts/artifact.py", "scripts/requirements.txt"],
+    rootPath: join("packages", `${name}-plugin`), version: "0.1.8",
+  })),
   {
     // node_repl 宿主：Browser Use 与 Computer Use 共用的运行时产物，自己不是面向用户的插件
     // （无 skill、无市场 listing）。它必须始终随发布物嵌入，否则任一能力启用时都没有宿主可跑。
