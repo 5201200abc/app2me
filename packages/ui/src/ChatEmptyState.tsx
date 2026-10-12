@@ -214,7 +214,7 @@ export function ChatEmptyWorkspacePreviewMenu({
   triggerClassName?: string;
   /** 调用方局部替换尾部 indicator；普通会话继续使用默认 Tabler chevron。 */
   triggerIndicator?: ReactNode;
-  /** 首页把唯一权限节点放在项目与远程入口之间；其他页面保留菜单入口。 */
+  /** 首页把唯一权限节点放在项目节点之后；其他页面保留菜单入口。 */
   afterTrigger?: ReactNode;
   remoteConnectionPlacement?: "menu" | "inline";
 }) {
@@ -344,22 +344,6 @@ export function ChatEmptyWorkspacePreviewMenu({
         </DropdownMenuTrigger>
       </div>
       {afterTrigger}
-      {canUseRemoteWorkspace && remoteConnectionPlacement === "inline" ? (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          data-testid={TID_COMPOSER_REMOTE_CONNECTION}
-          aria-label={intl.formatMessage({ id: "remote.trigger" })}
-          onClick={openRemoteDialog}
-          className="h-7 shrink-0 gap-1 rounded-lg px-1.5 text-ui-caption font-normal text-foreground-subtle"
-        >
-          <Cloud className="size-3.5" strokeWidth={1.5} />
-          <span className="hidden @sm/composer:inline">
-            {intl.formatMessage({ id: "remote.trigger" })}
-          </span>
-        </Button>
-      ) : null}
       <DropdownMenuContent
         align="start"
         side="top"

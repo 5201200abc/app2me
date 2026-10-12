@@ -11,11 +11,13 @@ export function WorkspaceWebRemoteControlTrigger({
   workspacePath,
   workspaceIdentity,
   compact = false,
+  settingsSidebar = false,
   className,
 }: {
   workspacePath: string;
   workspaceIdentity?: string;
   compact?: boolean;
+  settingsSidebar?: boolean;
   className?: string;
 }) {
   const { intl } = useMyCodeIntl();
@@ -24,7 +26,7 @@ export function WorkspaceWebRemoteControlTrigger({
     <>
       <ControlHintTooltip
         title={intl.formatMessage({ id: "webRemoteControl.trigger" })}
-        side="top"
+        side={settingsSidebar ? "right" : "top"}
         align="center"
         triggerClassName={compact ? undefined : "w-full"}
       >
@@ -38,12 +40,15 @@ export function WorkspaceWebRemoteControlTrigger({
             setWebRemoteControlOpen(true);
           }}
           size={compact ? "icon-lg" : "lg"}
+          data-testid={settingsSidebar ? "settings-remote-control" : undefined}
           aria-label={intl.formatMessage({ id: "webRemoteControl.trigger" })}
           className={cn(
             compact
               ? "text-foreground hover:bg-surface-hover hover:text-foreground"
               : "w-full justify-start gap-2 text-foreground hover:bg-surface-hover hover:text-foreground",
             className,
+            settingsSidebar &&
+              "h-8 rounded-lg border-0 px-2.5 text-ui-caption max-lg:mx-auto max-lg:size-10 max-lg:justify-center max-lg:px-0",
           )}
         >
           {/* 入口统一使用远程控制图标，具体 Bot 渠道在弹层内区分。 */}
@@ -53,7 +58,11 @@ export function WorkspaceWebRemoteControlTrigger({
               {intl.formatMessage({ id: "webRemoteControl.trigger" })}
             </span>
           ) : (
-            intl.formatMessage({ id: "webRemoteControl.trigger" })
+            <span
+              className={cn(settingsSidebar && "min-w-0 flex-1 truncate text-left max-lg:sr-only")}
+            >
+              {intl.formatMessage({ id: "webRemoteControl.trigger" })}
+            </span>
           )}
         </Button>
       </ControlHintTooltip>

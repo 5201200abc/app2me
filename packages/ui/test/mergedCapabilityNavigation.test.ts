@@ -130,7 +130,12 @@ test("设置分组与平台入口符合新的 Basic / Integrations / Coding / To
       settingsSectionGroups.map((group) => [group.id, group.sections.map(({ id }) => id)]),
     );
     assert.deepEqual(groups.get("basics"), ["general", "appearance", "modelProvider", "shortcuts"]);
-    assert.deepEqual(groups.get("coding"), ["hooks"]);
+    assert.deepEqual(
+      groups.get("coding"),
+      platform.isDesktop || platform.isMacDesktop || platform.isWindowsDesktop
+        ? ["connections", "hooks"]
+        : ["hooks"],
+    );
     assert.deepEqual(groups.get("tools"), ["commands"]);
     assert.deepEqual(
       groups.get("integrations"),

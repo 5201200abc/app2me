@@ -175,6 +175,18 @@ function RootInner({
         </Button>
       </div>
     ) : null;
+  const [connectionPresentation, setConnectionPresentation] = useState<{
+    kind: "dialog" | "inline";
+    container: HTMLDivElement | null;
+  }>({ kind: "dialog", container: null });
+  const handleConnectionPanelMount = useCallback((container: HTMLDivElement | null) => {
+    setConnectionPresentation((current) => ({
+      kind: container ? "inline" : current.kind,
+      container,
+    }));
+    // 设置页渲染目标切换只收起弹窗；不取消现有请求或创建第二个向导实例。
+    setRemoteConnectionDialogOpen(false);
+  }, []);
   const [remoteConnectionDialogOpen, setRemoteConnectionDialogOpen] = useState(false);
   const [remoteConnectionOpenPreference, setRemoteConnectionOpenPreference] =
     useState<RemoteConnectionOpenPreference | null>(null);
@@ -357,6 +369,7 @@ function RootInner({
   useBotBroadcastEffects(services, tabStoreApi);
 
   const handleOpenRemoteConnection = useCallback((preference?: RemoteConnectionOpenPreference) => {
+    setConnectionPresentation({ kind: "dialog", container: null });
     setRemoteConnectionOpenPreference(preference ?? null);
     setRemoteConnectionDialogOpen(true);
   }, []);
@@ -708,6 +721,8 @@ function RootInner({
 
   const remoteConnectionDialog = allowRemoteWorkspace ? (
     <SSHDialog
+      inlineContainer={connectionPresentation.container}
+      inlinePresentation={connectionPresentation.kind === "inline"}
       onConnect={handleConnectRemote}
       onSelectProject={handleSelectRemoteProject}
       onCancelSession={handleCancelRemoteProject}
@@ -753,6 +768,7 @@ function RootInner({
     isMacDesktop,
     isWindowsDesktop,
     captionWorkspacePath: activeWorkspacePath,
+    onConnectionPanelMount: allowRemoteWorkspace ? handleConnectionPanelMount : undefined,
     onBack: activeWorkspacePath ? handleBackFromSettings : undefined,
     onCreateTask: handleCreateTask,
     onOpenWorkspace: handleOpenWorkspace,
@@ -825,6 +841,7 @@ function RootInner({
           handleResolveConversationWorkspace={handleResolveConversationWorkspace}
           handleOpenWorkspace={handleOpenWorkspace}
           handleOpenFolderFromWorkspaceMenu={handleOpenFolderFromWorkspaceMenu}
+          onConnectionPanelMount={allowRemoteWorkspace ? handleConnectionPanelMount : undefined}
           handleOpenRemoteWorkspace={allowRemoteWorkspace ? handleOpenRemoteConnection : undefined}
           handleCreateScratchWorkspace={handleCreateScratchWorkspace}
           remoteConnectionInProgress={remoteConnectionInProgress}

@@ -125,7 +125,9 @@ export function SettingsRow({
         )}
       >
         <div className="min-w-0">
-          <div className="text-ui-caption font-medium text-foreground">{label}</div>
+          <div data-settings-title className="text-ui-lg font-medium text-foreground">
+            {label}
+          </div>
           {description ? (
             <div className="mt-0.5 text-ui-sm leading-relaxed text-foreground-subtle">
               {description}

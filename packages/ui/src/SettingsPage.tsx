@@ -1,13 +1,6 @@
 /* oxlint-disable eslint(max-lines) */
-import { ArrowLeft, type UiIcon } from "@/components/icons/tabler.js";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type ButtonHTMLAttributes,
-  type ReactNode,
-} from "react";
+import { ArrowLeft } from "@/components/icons/tabler.js";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type {
   AppSettings,
   IntegratedTerminalShellOption,
@@ -15,12 +8,7 @@ import type {
   Locale,
   MyCodeInteractionBehavior,
 } from "@mycode/shared";
-import {
-  TID_SETTINGS_BACK_BUTTON,
-  TID_SETTINGS_PAGE,
-  TID_SETTINGS_SECTION_NAV,
-  testId,
-} from "@mycode/shared";
+import { TID_SETTINGS_BACK_BUTTON, TID_SETTINGS_PAGE } from "@mycode/shared";
 import { Button } from "@/components/ui/button.js";
 import { toast } from "@/components/ui/toast.js";
 import { DesktopWindowFrame } from "@/DesktopWindowFrame.js";
@@ -51,6 +39,8 @@ import { BrowserSettingsSection } from "@/settings/BrowserSettingsSection.js";
 import { ComputerUseSection } from "@/settings/ComputerUseSection.js";
 import { ShortcutSettingsSection } from "@/settings/ShortcutSettingsSection.js";
 import { MigrationSection } from "@/settings/MigrationSection.js";
+import { ConnectionsSection } from "@/settings/ConnectionsSection.js";
+import { SettingsSidebarNavigation } from "@/settings/SettingsSidebarNavigation.js";
 import { SETTINGS_FRAME_CONTENT_CLASSNAME } from "@/settings/SettingsPageParts.js";
 import {
   SettingsBreadcrumbProvider,
@@ -109,46 +99,6 @@ function runSettingsActionAsync<T>(options: {
   });
 }
 
-function SettingsSidebarButton({
-  icon: Icon,
-  label,
-  active,
-  children,
-  className,
-  ...buttonProps
-}: {
-  icon: UiIcon;
-  label: string;
-  active?: boolean;
-  children?: ReactNode;
-  className?: string;
-} & ButtonHTMLAttributes<HTMLButtonElement>) {
-  return (
-    <ControlHintTooltip title={label} side="right" align="center">
-      <button
-        {...buttonProps}
-        type={buttonProps.type ?? "button"}
-        aria-label={label}
-        className={cn(
-          "flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left transition-colors",
-          "max-lg:mx-auto max-lg:size-10 max-lg:justify-center max-lg:px-0",
-          active
-            ? "bg-surface-hover text-foreground"
-            : "text-foreground-subtle hover:bg-surface-hover hover:text-foreground",
-          className,
-        )}
-      >
-        <span className="flex size-4 shrink-0 items-center justify-center text-current">
-          <Icon className="size-4 text-foreground" />
-        </span>
-        <span className="min-w-0 flex-1 max-lg:sr-only">
-          {children ?? <span className="truncate text-ui-caption text-foreground">{label}</span>}
-        </span>
-      </button>
-    </ControlHintTooltip>
-  );
-}
-
 export function SettingsPage({
   isDesktop,
   isWindowsDesktop,
@@ -157,6 +107,7 @@ export function SettingsPage({
   captionWorkspacePath,
   onBack,
   onCreateTask,
+  onConnectionPanelMount,
 }: {
   isDesktop?: boolean;
   isWindowsDesktop?: boolean;
@@ -165,6 +116,7 @@ export function SettingsPage({
   captionWorkspacePath?: string | null;
   onBack?: () => void;
   onCreateTask?: (request?: CreateTaskRequest) => void;
+  onConnectionPanelMount?: (container: HTMLDivElement | null) => void;
   onOpenWorkspace?: () => void;
   allowOpenWorkspace?: boolean;
 }) {
@@ -1009,73 +961,26 @@ export function SettingsPage({
                   </div> */}
               </div>
 
-              <nav
-                aria-label={intl.formatMessage({ id: "settings.navLabel" })}
-                className="flex-1 overflow-y-auto px-2 pb-3"
-              >
-                <div className="space-y-4">
-                  {settingsSectionGroups.map((group, groupIndex) => {
-                    const groupLabel = intl.formatMessage({
-                      id: group.titleId,
-                    });
-                    const groupLabelId = `settings-sidebar-group-${group.id}`;
-
-                    return (
-                      <div
-                        key={group.id}
-                        role="group"
-                        aria-labelledby={groupLabelId}
-                        className={cn(
-                          "space-y-1",
-                          groupIndex > 0 && "max-lg:border-t max-lg:border-border max-lg:pt-3",
-                        )}
-                      >
-                        <div
-                          id={groupLabelId}
-                          className="px-2.5 pb-1 text-ui-sm font-medium text-foreground-subtlest max-lg:sr-only"
-                        >
-                          {groupLabel}
-                        </div>
-                        {group.sections.map(({ id, icon: Icon, titleId }) => {
-                          const isActive = activeSection === id;
-                          const label = intl.formatMessage({ id: titleId });
-
-                          return (
-                            <SettingsSidebarButton
-                              key={id}
-                              icon={Icon}
-                              label={label}
-                              active={isActive}
-                              aria-current={isActive ? "page" : undefined}
-                              data-testid={testId(TID_SETTINGS_SECTION_NAV, id)}
-                              onClick={() => {
-                                runUserAction({
-                                  input: {
-                                    featureId: "settings.navigation",
-                                    action: "open_section",
-                                    trigger: "button",
-                                  },
-                                  operation: () => {
-                                    setPluginNavigationOrigin(undefined);
-                                    setSettingsSectionNavigationVersion((version) => version + 1);
-                                    setActiveSettingsSection(id);
-                                  },
-                                  completed: { resultSource: "local_commit", sectionId: id },
-                                  failureStage: "navigation_commit",
-                                });
-                              }}
-                            >
-                              <span className="truncate text-ui-caption text-foreground">
-                                {label}
-                              </span>
-                            </SettingsSidebarButton>
-                          );
-                        })}
-                      </div>
-                    );
-                  })}
-                </div>
-              </nav>
+              <SettingsSidebarNavigation
+                groups={settingsSectionGroups}
+                activeSection={activeSection}
+                onSectionChange={(id) => {
+                  runUserAction({
+                    input: {
+                      featureId: "settings.navigation",
+                      action: "open_section",
+                      trigger: "button",
+                    },
+                    operation: () => {
+                      setPluginNavigationOrigin(undefined);
+                      setSettingsSectionNavigationVersion((version) => version + 1);
+                      setActiveSettingsSection(id);
+                    },
+                    completed: { resultSource: "local_commit", sectionId: id },
+                    failureStage: "navigation_commit",
+                  });
+                }}
+              />
 
               <div className="max-lg:hidden">
                 <WorkspaceSidebarFooter
@@ -1143,6 +1048,7 @@ export function SettingsPage({
                   </div>
                   <main
                     data-settings-group={activeSectionMeta.groupId}
+                    data-settings-section={activeSection}
                     className="settings-compact min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]"
                   >
                     <div
@@ -1395,6 +1301,12 @@ export function SettingsPage({
                           <WorkspaceFileSearchSection
                             workspacePath={activeWorkspacePath}
                             workspaceIdentity={activeWorkspaceIdentity}
+                          />
+                        ) : activeSection === "connections" ? (
+                          <ConnectionsSection
+                            workspacePath={activeWorkspacePath ?? captionWorkspacePath ?? undefined}
+                            workspaceIdentity={activeWorkspaceIdentity}
+                            onConnectionPanelMount={onConnectionPanelMount}
                           />
                         ) : activeSection === "browser" ? (
                           <BrowserSettingsSection

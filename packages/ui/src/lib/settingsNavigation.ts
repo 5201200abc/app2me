@@ -6,6 +6,7 @@ export type SettingsSectionId =
   | "appearance"
   | "migration"
   | "browser"
+  | "connections"
   | "modelProvider"
   | "memory"
   | "plugin"
@@ -70,6 +71,7 @@ function isSettingsSectionId(value: string): value is SettingsSectionId {
     value === "appearance" ||
     value === "migration" ||
     value === "browser" ||
+    value === "connections" ||
     value === "modelProvider" ||
     value === "memory" ||
     value === "plugin" ||

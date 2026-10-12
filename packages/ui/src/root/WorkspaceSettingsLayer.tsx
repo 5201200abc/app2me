@@ -14,6 +14,7 @@ export function WorkspaceSettingsLayer({
   onBack,
   onCreateTask,
   onOpenWorkspace,
+  onConnectionPanelMount,
   allowOpenWorkspace,
 }: WorkspaceSettingsLayerProps) {
   useEffect(() => {
@@ -36,6 +37,7 @@ export function WorkspaceSettingsLayer({
             onBack={onBack}
             onCreateTask={onCreateTask}
             onOpenWorkspace={onOpenWorkspace}
+            onConnectionPanelMount={onConnectionPanelMount}
             allowOpenWorkspace={allowOpenWorkspace}
           />
         </ServiceProvider>
@@ -49,6 +51,7 @@ export function WorkspaceSettingsLayer({
           onBack={onBack}
           onCreateTask={onCreateTask}
           onOpenWorkspace={onOpenWorkspace}
+          onConnectionPanelMount={onConnectionPanelMount}
           allowOpenWorkspace={allowOpenWorkspace}
         />
       )}

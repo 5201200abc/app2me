@@ -50,5 +50,6 @@ export interface WorkspaceSettingsLayerProps {
   onBack?: () => void;
   onCreateTask?: (request?: CreateTaskRequest) => void;
   onOpenWorkspace?: () => void;
+  onConnectionPanelMount?: (container: HTMLDivElement | null) => void;
   allowOpenWorkspace?: RootProps["allowOpenWorkspace"];
 }

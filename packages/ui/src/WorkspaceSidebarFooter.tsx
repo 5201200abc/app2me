@@ -39,12 +39,9 @@ import { usePlatform } from "@/hooks/usePlatform.js";
 import { useMyCodeIntl } from "@/i18n/IntlProvider.js";
 import { useShortcutCommandLabel } from "@/shortcuts/useShortcutBindings.js";
 import type { Theme } from "@/useTheme.js";
-import { WorkspaceWebRemoteControlTrigger } from "@/WorkspaceWebRemoteControlTrigger.js";
 import { WorkspaceHelpMenuButton } from "@/WorkspaceHelpMenuButton.js";
 
 export const WorkspaceSidebarFooter = memo(function WorkspaceSidebarFooterComponent({
-  workspacePath,
-  workspaceIdentity,
   theme,
   localeMenuValue,
   onLocaleChange,
@@ -287,16 +284,6 @@ export const WorkspaceSidebarFooter = memo(function WorkspaceSidebarFooterCompon
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-        <div className="flex shrink-0 items-center gap-0.5 [&_button]:size-6.5 [&_svg]:size-4 [&_svg]:stroke-[1.5]">
-          {isDesktop && workspacePath ? (
-            <WorkspaceWebRemoteControlTrigger
-              workspacePath={workspacePath}
-              workspaceIdentity={workspaceIdentity}
-              compact
-              className="size-7 text-foreground-subtle"
-            />
-          ) : null}
-        </div>
       </div>
     </footer>
   );

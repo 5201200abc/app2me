@@ -104,12 +104,12 @@ export function ModelProviderSection({
           </div>
         </div>
         {(error || providers.loadError || local.error) && (
-          <p role="alert" className="break-words text-ui-sm text-destructive">
+          <p role="alert" className="break-words [font-size:inherit] text-destructive">
             {error ?? providers.loadError?.message ?? local.error}
           </p>
         )}
         {providers.loading && (
-          <p role="status" className="text-ui-sm">
+          <p role="status" className="[font-size:inherit]">
             {intl.formatMessage({ id: "common.loading" })}
           </p>
         )}
@@ -157,7 +157,7 @@ export function ModelProviderSection({
                     />
                     <span className="truncate">
                       {provider.providerId === LOCAL_MODEL_PROVIDER_ID
-                        ? t("title")
+                        ? provider.providerName || t("title")
                         : getProviderFormLabel(provider)}
                     </span>
                   </Button>
@@ -179,6 +179,7 @@ export function ModelProviderSection({
                       provider={selected}
                       scan={local.scan}
                       onSave={providers.saveProvider}
+                      onImport={local.importFiles}
                     />
                   ) : (
                     <InlineEditableProviderCard

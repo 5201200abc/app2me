@@ -12,6 +12,8 @@ import {
   Anchor,
   Blocks,
   Globe2,
+  Pointer2Icon,
+  BrowserIcon,
   Keyboard,
   FileSearch,
 } from "@/components/icons/tabler.js";
@@ -74,11 +76,24 @@ const BASE_SETTINGS_SECTIONS: SettingsSectionDefinition[] = [
   { id: "plugin", icon: Blocks, titleId: "settings.plugins.title", groupId: "integrations" },
   {
     id: "computerUse",
-    icon: Monitor,
+    icon: Pointer2Icon,
     titleId: "settings.computerUse.title",
+    contentTitleId: "settings.control.title",
     groupId: "integrations",
   },
-  { id: "browser", icon: Globe2, titleId: "settings.browser.title", groupId: "integrations" },
+  {
+    id: "browser",
+    icon: BrowserIcon,
+    titleId: "settings.browser.title",
+    contentTitleId: "settings.control.title",
+    groupId: "integrations",
+  },
+  {
+    id: "connections",
+    icon: Globe2,
+    titleId: "settings.connections.title",
+    groupId: "coding",
+  },
   {
     id: "commands",
     icon: Terminal,
@@ -123,7 +138,8 @@ const BASE_SETTINGS_SECTIONS: SettingsSectionDefinition[] = [
 // 兼容既有只读消费者：默认配置代表不带桌面平台能力的 Web 视图；
 // macOS/Windows/Linux 必须继续通过 createSettingsPageConfig 动态加入 Computer Use。
 export const SETTINGS_SECTIONS = BASE_SETTINGS_SECTIONS.filter(
-  (section) => section.id !== "computerUse" && isSettingsSectionEnabled(section.id),
+  (section) =>
+    !["computerUse", "connections"].includes(section.id) && isSettingsSectionEnabled(section.id),
 );
 
 interface SettingsPageConfigOptions {
@@ -139,7 +155,7 @@ export function createSettingsPageConfig({
 }: SettingsPageConfigOptions = {}) {
   const showComputerUse = isDesktop || isMacDesktop || isWindowsDesktop;
   const settingsSections = BASE_SETTINGS_SECTIONS.filter((section) => {
-    if (section.id === "computerUse" && !showComputerUse) return false;
+    if (["computerUse", "connections"].includes(section.id) && !showComputerUse) return false;
     return isSettingsSectionEnabled(section.id);
   });
   const settingsSectionGroups = BASE_SETTINGS_SECTION_GROUPS.map((group) => ({

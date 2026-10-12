@@ -32,7 +32,8 @@ export function WorkspaceHeaderActionSection({
         />
       ) : null}
       {/* 远程控制移动端只保留图标，避免 diff 数字把按钮撑宽导致标题拥挤。 */}
-      {!isSidePaneOpen ? (
+      {/* 草稿没有线程上下文；此前无条件显示工具栏开关，造成新会话也能操作右栏。 */}
+      {variant === "task" && !isSidePaneOpen ? (
         <WorkspaceSidePaneToggleButton
           isSidePaneOpen={isSidePaneOpen}
           onToggleSidePane={onToggleSidePane}
