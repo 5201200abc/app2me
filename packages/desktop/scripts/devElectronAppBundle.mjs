@@ -1,20 +1,47 @@
-import { access, copyFile, cp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { access, cp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { buildDesktopLocalNetworkUsageDescription } from "./desktop-local-network-privacy.mjs";
 
 export const DEV_ELECTRON_PROTOCOL_SCHEME = "mycode";
 export const DEV_ELECTRON_APP_NAME = "app2me Dev";
 export const DEV_ELECTRON_APP_BUNDLE_ID = "dev.mycode.app.development";
 // 副本布局版本，见 prepareDevElectronAppBundle 中的指纹说明。
-export const DEV_ELECTRON_BUNDLE_FORMAT = 2;
+export const DEV_ELECTRON_BUNDLE_FORMAT = 3;
+
+const execFileAsync = promisify(execFile);
+
+export async function signDevElectronAppBundle(appPath, runCodesign = execFileAsync) {
+  // 实测：仅改 plist 的副本仍签为 Electron，系统授权记录却是 Dev bundle ID，
+  // utility Host 的 TCP 连接因此返回 EHOSTUNREACH；为独立副本绑定同一签名 ID 后连接成功。
+  // 只签启动副本，保留原始 Electron 与发布包的签名策略。
+  await runCodesign("/usr/bin/codesign", [
+    "--force",
+    "--sign",
+    "-",
+    "--identifier",
+    DEV_ELECTRON_APP_BUNDLE_ID,
+    "--timestamp=none",
+    "--preserve-metadata=entitlements",
+    appPath,
+  ]);
+}
 
 function escapeXml(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 }
 
-function replacePlistString(plist, key, value) {
+function replacePlistString(plist, key, value, appendIfMissing = false) {
   const pattern = new RegExp(`(<key>${key}</key>\\s*<string>)[^<]*(</string>)`, "u");
   if (!pattern.test(plist)) {
+    if (appendIfMissing) {
+      const closingDictIndex = plist.lastIndexOf("</dict>");
+      if (closingDictIndex < 0) throw new Error("Dev Electron Info.plist is missing its root dict");
+      const entry = `\n\t<key>${key}</key>\n\t<string>${escapeXml(value)}</string>\n`;
+      return `${plist.slice(0, closingDictIndex)}${entry}${plist.slice(closingDictIndex)}`;
+    }
     throw new Error(`Dev Electron Info.plist is missing ${key}`);
   }
   return plist.replace(
@@ -47,6 +74,12 @@ export function patchDevElectronInfoPlist(plist) {
   patched = replacePlistString(patched, "CFBundleIdentifier", DEV_ELECTRON_APP_BUNDLE_ID);
   patched = replacePlistString(patched, "CFBundleName", DEV_ELECTRON_APP_NAME);
   patched = replacePlistString(patched, "CFBundleIconFile", "mycode.icns");
+  patched = replacePlistString(
+    patched,
+    "NSLocalNetworkUsageDescription",
+    buildDesktopLocalNetworkUsageDescription(DEV_ELECTRON_APP_NAME),
+    true,
+  );
   return appendProtocolDeclaration(patched);
 }
 
@@ -60,6 +93,7 @@ export async function prepareDevElectronAppBundle({
   electronVersion,
   arch,
   iconSourcePath = fileURLToPath(new URL("../build/icon.icns", import.meta.url)),
+  signAppBundle = signDevElectronAppBundle,
 }) {
   const appPath = resolveDevElectronAppBundlePath({ runtimeRoot, electronVersion, arch });
   const infoPlistPath = join(appPath, "Contents", "Info.plist");
@@ -109,20 +143,28 @@ export async function prepareDevElectronAppBundle({
     // 等 macOS 沙箱子进程只允许读本 bundle 目录，顺链接出去会被拦，表现为
     // "icudtl.dat not found in bundle" 然后 "GPU process isn't usable. Goodbye."。
     await cp(electronAppPath, appPath, { recursive: true, verbatimSymlinks: true });
-    const patchedInfoPlist = patchDevElectronInfoPlist(await readFile(infoPlistPath, "utf8"));
-    await writeFile(infoPlistPath, patchedInfoPlist, "utf8");
-    // 指纹最后写：中途失败时下次仍会判定为需要重拷，不会留下半成品缓存。
-    if (sourceStamp !== undefined) await writeFile(sourceStampPath, sourceStamp, "utf8");
   }
 
   // Electron 的二进制缓存与产品图标独立更新，不能因二进制未变就继续显示旧图标。
   // 只改开发副本，保留 node_modules 原始签名资源。
-  await copyFile(iconSourcePath, join(appPath, "Contents", "Resources", "mycode.icns"));
-  await writeFile(
-    infoPlistPath,
-    patchDevElectronInfoPlist(await readFile(infoPlistPath, "utf8")),
-    "utf8",
-  );
+  const iconPath = join(appPath, "Contents", "Resources", "mycode.icns");
+  const icon = await readFile(iconSourcePath);
+  const existingIcon = await readFile(iconPath).catch((error) => {
+    if (error.code !== "ENOENT") throw error;
+    return undefined;
+  });
+  const infoPlist = await readFile(infoPlistPath, "utf8");
+  const patchedInfoPlist = patchDevElectronInfoPlist(infoPlist);
+  const iconChanged = !existingIcon?.equals(icon);
+  const plistChanged = patchedInfoPlist !== infoPlist;
+  if (needsCopy || iconChanged || plistChanged) {
+    // 修改任何签名资源前撤销成功标记；签名失败时，下次准备必须重拷并重签。
+    await rm(sourceStampPath, { force: true });
+    if (iconChanged) await writeFile(iconPath, icon);
+    if (plistChanged) await writeFile(infoPlistPath, patchedInfoPlist, "utf8");
+    await signAppBundle(appPath);
+    if (sourceStamp !== undefined) await writeFile(sourceStampPath, sourceStamp, "utf8");
+  }
 
   return {
     appPath,

@@ -24,6 +24,7 @@ test("the macOS dev app applies and refreshes its product icon without changing 
       electronVersion: "test",
       arch: "arm64",
       iconSourcePath,
+      signAppBundle: async () => {},
     };
     const bundle = await prepareDevElectronAppBundle(options);
     const icon = join(bundle.appPath, "Contents", "Resources", "mycode.icns");
