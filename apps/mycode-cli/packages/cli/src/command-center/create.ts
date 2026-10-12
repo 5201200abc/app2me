@@ -63,6 +63,10 @@ export function createCommandCenter(deps: CommandCenterDeps): TuiSubmitPrompt {
       };
     }
 
+    if (command.name === "exit") {
+      return command.args ? { response: "Usage: /exit" } : { exitCode: 0, response: "" };
+    }
+
     const result = await (async () => {
       if (command.name === "help") {
         const customCommands = await listCustomCommandsForHelp(deps);

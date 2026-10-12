@@ -47,9 +47,13 @@ type TuiApplyResultInput = {
   workspaceDirectory?: string;
 };
 
-export function useTuiApplyResult(input: TuiApplyResultInput) {
+export function useTuiApplyResult(input: TuiApplyResultInput, onExit: (code: number) => void) {
   return React.useCallback(
     (result: TuiSubmitPromptResult, preserveTurnState = false) => {
+      if (result.exitCode !== undefined) {
+        onExit(result.exitCode);
+        return;
+      }
       const resultCopy = getMyCodeCopy(result.locale ?? input.fallback.locale).tui;
       input.setMode(result.mode ?? input.fallback.mode);
       input.setModel(result.model ?? input.fallback.model);
@@ -98,6 +102,6 @@ export function useTuiApplyResult(input: TuiApplyResultInput) {
       );
       input.setLastEvent(result.turnId ? `turn ${result.turnId}` : "complete");
     },
-    [input],
+    [input, onExit],
   );
 }

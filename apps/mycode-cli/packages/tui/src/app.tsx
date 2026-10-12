@@ -192,7 +192,7 @@ export function TuiApp({
     setTraceId,
     setUsage,
     workspaceDirectory: options.workspaceDirectory,
-  });
+  }, onExit);
 
   const applySessionEvent = useSessionEventApplier({
     subscribeSessionEvents: options.subscribeSessionEvents,

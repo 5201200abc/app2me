@@ -147,6 +147,7 @@ export type TuiRestoredTranscriptPart =
     };
 
 export type TuiSubmitPromptResult = {
+  exitCode?: number;
   effortOptions?: readonly TuiEffortOption[];
   modelOptions?: readonly TuiModelOption[];
   locale?: SupportedLocale;

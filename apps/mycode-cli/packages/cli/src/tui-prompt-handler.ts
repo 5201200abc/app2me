@@ -309,7 +309,8 @@ export function createTuiSubmitPrompt(
     try {
       // Model/effort changes configure subsequent requests, including during an active turn.
       const command = parseSlashCommand(typeof input === "string" ? input : input.text);
-      if (command?.type === "known" && (command.name === "model" || command.name === "effort")) {
+      // /exit 必须在 busy 输入进入 Agent 队列前本地处理，退出仍由 TUI 生命周期执行。
+      if (command?.type === "known" && (command.name === "model" || command.name === "effort" || command.name === "exit")) {
         return {
           kind: "command_result",
           result: await submitPrompt(input, {

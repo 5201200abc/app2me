@@ -24,6 +24,10 @@ export function parseSlashCommand(input: string): SlashCommand | null {
   ).toLowerCase();
   const args = commandEnd === -1 ? "" : trimmed.slice(commandEnd + 1).trim();
 
+  if (rawName === "exit") {
+    return { args, name: "exit", rawName, type: "known" };
+  }
+
   if (rawName === "compact") {
     return {
       args,
