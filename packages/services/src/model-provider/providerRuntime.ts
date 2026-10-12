@@ -1,4 +1,4 @@
-import { discoverLocalModels } from "@mycode/provider-node";
+import { discoverLocalModels, importLocalModels } from "@mycode/provider-node";
 import {
   NodeModelSelectionConfigRepository,
   createNodeModelSelectionFacade,
@@ -110,6 +110,7 @@ export class ProviderRuntime {
       ensureReady,
       dependencies.testConnectivity,
       discoverLocalModels,
+      importLocalModels,
     );
     this.#modelSelectionRuntime = createModelSelectionService(
       createNodeModelSelectionFacade(this.registryService),

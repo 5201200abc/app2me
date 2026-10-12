@@ -25,9 +25,11 @@ export function normalizePersonalCatalog(
   });
   const local = canonicalLocal ?? legacyLocal;
   if (local) {
-    // 本地成员、能力和思考档位只属于扫描结果；个人层只保留连接设置与启停。
+    // 本地成员、能力和思考档位只属于扫描结果；个人层保留名称、连接设置与启停。
+    // 原先迁移每次读写都会丢弃 providerName，导致重命名保存后立即回到默认名称。
     rules.push({
       providerId: LOCAL_MODEL_PROVIDER_ID,
+      providerName: local.providerName,
       enabled: local.enabled,
       config: new ProviderConfig({ api: local.config.api, access: local.config.access }),
     });

@@ -4,7 +4,12 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
-import { LOCAL_MODEL_PROVIDER_ID, ProviderConfigService, ModelConfig } from "@mycode/provider";
+import {
+  LOCAL_MODEL_PROVIDER_ID,
+  ProviderConfigService,
+  ModelConfig,
+  ProviderConfig,
+} from "@mycode/provider";
 import { NodeMyCodeBuiltinProviderConfigSource } from "../src/mycode-builtin-provider-config-source.js";
 import { NodePersonalProviderConfigRepository } from "../src/personal-provider-config-repository.js";
 import { decodeProviderConfigFile } from "../src/provider-config-file-codec.js";
@@ -54,7 +59,20 @@ test("source rejects retired LKG, publishes complete local models, refreshes mem
       "xhigh",
     ]);
     await assert.rejects(service.createPersonalProvider(), /仅支持/);
-    await assert.rejects(service.createPersonalProvider({ templateId: "retired-template" }), /仅支持/);
+    await service.savePersonalProviderOverlay(
+      LOCAL_MODEL_PROVIDER_ID,
+      new ProviderConfig({}),
+      undefined,
+      { providerName: "Fixture Local Models" },
+    );
+    assert.equal(
+      (await repo.read()).providers.getRule(LOCAL_MODEL_PROVIDER_ID)?.providerName,
+      "Fixture Local Models",
+    );
+    await assert.rejects(
+      service.createPersonalProvider({ templateId: "retired-template" }),
+      /仅支持/,
+    );
     const created = await service.createPersonalProvider({ templateId: "deepseek" });
     assert.equal((await repo.read()).providers.getRule(created.providerId)?.templateId, "deepseek");
     await assert.rejects(

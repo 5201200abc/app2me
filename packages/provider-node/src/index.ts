@@ -13,3 +13,4 @@ export * from "./provider-registry-runtime.js";
 export * from "./model-selection-facade.js";
 export * from "./runtime-paths.js";
 export { discoverLocalModels, getDefaultLocalModelsDirectory } from "./local-model-scanner.js";
+export { importLocalModels } from "./local-model-importer.js";

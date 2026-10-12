@@ -29,5 +29,26 @@ export function useLocalModels() {
       generation.current++;
     };
   }, [reload]);
-  return { scan, error, loading, reload };
+  const importFiles = useCallback(
+    async (paths: string[], modelId?: string) => {
+      const token = ++generation.current;
+      setLoading(true);
+      setError(null);
+      try {
+        const next = await providerSettingsService.importLocalModels({
+          paths,
+          ...(modelId ? { modelId } : {}),
+        });
+        if (token === generation.current) setScan(next);
+      } catch (cause) {
+        if (token === generation.current)
+          setError(cause instanceof Error ? cause.message : String(cause));
+        throw cause;
+      } finally {
+        if (token === generation.current) setLoading(false);
+      }
+    },
+    [providerSettingsService],
+  );
+  return { scan, error, loading, reload, importFiles };
 }

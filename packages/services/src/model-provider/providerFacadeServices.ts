@@ -16,6 +16,7 @@ import {
   type ResolveModelConfigInput,
   type SavePersonalModelDraftInput,
   type LocalModelScanResult,
+  type LocalModelImportRequest,
 } from "@mycode/provider";
 import { createServiceDescriptor } from "../descriptors.js";
 import type { ModelConnectivityResult } from "@mycode/shared";
@@ -32,6 +33,7 @@ export interface IProviderSettingsService {
   readonly onDidChange: Event<ProviderSettingsView>;
   getView(): Promise<ProviderSettingsView>;
   getLocalModels(): Promise<LocalModelScanResult>;
+  importLocalModels(request: LocalModelImportRequest): Promise<LocalModelScanResult>;
   refresh(reason: string): Promise<ProviderSettingsView>;
   createPersonalProvider(
     input?: Parameters<ProviderSettingsFacade["createPersonalProvider"]>[0],
@@ -113,8 +115,16 @@ export function createProviderSettingsService(
   ensureReady: () => Promise<void> = async () => {},
   testConnectivity?: ProviderSettingsConnectivityTester,
   scanLocalModels?: () => Promise<LocalModelScanResult>,
+  importModels?: (request: LocalModelImportRequest) => Promise<LocalModelScanResult>,
 ): IProviderSettingsService {
   return {
+    importLocalModels: async (request) => {
+      await ensureReady();
+      if (!importModels) throw new Error("当前宿主未装配本地模型导入");
+      const scan = await importModels(request);
+      await facade.refresh("local-model-import");
+      return scan;
+    },
     getLocalModels: async () => {
       await ensureReady();
       if (!scanLocalModels) throw new Error("当前宿主未装配本地模型扫描");

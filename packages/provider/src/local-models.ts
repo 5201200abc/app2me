@@ -23,6 +23,12 @@ export interface LocalModelScanResult {
   warnings: string[];
 }
 
+/** Paths are selected on the current Host; modelId attaches a vision projector to an existing model. */
+export interface LocalModelImportRequest {
+  paths: string[];
+  modelId?: string;
+}
+
 // 旧实现用 includes("qwen3")，把其他 Qwen 版本错误授予三档力度。
 // 只识别官方 Qwen3.8-27B 身份及路径/量化后缀，不能把 270B 或其他版本混入。
 export function isQwen38Model(name: string): boolean {

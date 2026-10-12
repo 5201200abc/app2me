@@ -84,6 +84,7 @@ export function ProviderCardHeader({
   onDelete,
   actionsVisible = true,
   providerToggle,
+  additionalActions,
   compact = false,
 }: {
   providerName: string;
@@ -101,11 +102,13 @@ export function ProviderCardHeader({
   onDelete?: () => void;
   actionsVisible?: boolean;
   providerToggle?: ReactNode;
+  additionalActions?: ReactNode;
   compact?: boolean;
 }) {
   const { intl } = useMyCodeIntl();
   const renameRequestedRef = useRef(false);
-  const secondaryActionsVisible = actionsVisible && (nameEditable || Boolean(onDelete));
+  const secondaryActionsVisible =
+    actionsVisible && (nameEditable || Boolean(onDelete) || Boolean(additionalActions));
 
   return (
     <div className="flex items-center justify-between gap-3" data-testid="model-provider-header">
@@ -181,6 +184,7 @@ export function ProviderCardHeader({
                   {intl.formatMessage({ id: "settings.modelProvider.renameProvider" })}
                 </DropdownMenuItem>
               ) : null}
+              {additionalActions}
               {nameEditable && onDelete ? <DropdownMenuSeparator /> : null}
               {onDelete ? (
                 <DropdownMenuItem variant="destructive" onSelect={onDelete}>
@@ -396,6 +400,7 @@ export function ProviderModelsSection({
   const { intl } = useMyCodeIntl();
   const { providerSettingsService } = useServices();
   const [addDialogOpen, setAddDialogOpen] = useState(false);
+  const [modelsExpanded, setModelsExpanded] = useState(true);
   const [addSaving, setAddSaving] = useState(false);
   const addSavingRef = useRef(false);
   const [addCommitError, setAddCommitError] = useState<string | null>(null);
@@ -486,9 +491,18 @@ export function ProviderModelsSection({
   return (
     <div>
       <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
-        <span className="text-ui-base text-foreground-subtle">
+        <button
+          type="button"
+          className="text-ui-base text-foreground-subtle"
+          aria-expanded={modelsExpanded}
+          aria-controls={`provider-model-list-${providerId}`}
+          onClick={() => setModelsExpanded((value) => !value)}
+        >
           {intl.formatMessage({ id: "settings.modelProvider.models" })}
-        </span>
+          <span aria-hidden="true" className="ml-2">
+            {modelsExpanded ? "▾" : "▸"}
+          </span>
+        </button>
         <Button
           type="button"
           variant="secondary"
@@ -501,72 +515,76 @@ export function ProviderModelsSection({
           {intl.formatMessage({ id: "settings.modelProvider.addModel" })}
         </Button>
       </div>
-      {models.length > 0 ? (
-        <div className="overflow-hidden rounded-lg border border-input-border bg-input">
-          <SortableProviderModelList
-            modelIds={models.map((model) => model.modelId)}
-            sortableModelIds={models.map((model) => model.modelId)}
-            onReorder={onReorderModelIds}
-            renderModel={(_modelId, index) => {
-              const model = models[index]!;
-              const inputFormat = model.config.properties?.inputFormat;
-              const outputFormat = model.config.properties?.outputFormat;
-              const completeProperties =
-                model.config.properties?.contextWindow != null &&
-                inputFormat?.supportsText != null &&
-                inputFormat.supportsImage != null &&
-                inputFormat.supportsVideo != null &&
-                inputFormat.supportsAudio != null &&
-                inputFormat.supportsPdf != null &&
-                outputFormat?.supportsText != null;
-              return (
-                <>
-                  <ModelRowInput
-                    key={`${providerId}/${model.modelId}`}
-                    providerId={providerId}
-                    providerName={providerName}
-                    providerEnabled={providerEnabled}
-                    providerAccess={providerAccess}
-                    inputTestId={testId(TID_MODEL_PROVIDER_MODEL_INPUT, String(index))}
-                    deleteTestId={testId(TID_MODEL_PROVIDER_MODEL_DELETE_BUTTON, String(index))}
-                    model={model}
-                    onCommit={(value, basedOnRevision) =>
-                      onModelCommit(model.modelId, value, basedOnRevision)
-                    }
-                    onResolveDraft={(nextModelId, personalConfig) =>
-                      providerSettingsService.resolveModelConfig({
-                        providerId,
-                        originalModelId: model.modelId,
-                        modelId: nextModelId,
-                        personalConfig: structuredClone(personalConfig),
-                      })
-                    }
-                    settingsRevision={settingsRevision}
-                    onDelete={!model.builtin ? () => onDeleteModel(model.modelId) : undefined}
-                    onEnabledChange={(enabled) => {
-                      void Promise.resolve(onModelEnabledChange?.(model.modelId, enabled)).catch(
-                        () => undefined,
-                      );
-                    }}
-                    onTest={onTestModel}
-                  />
-                  {!completeProperties && (
-                    <div className="px-3 pb-2 text-ui-sm text-destructive">
-                      {model.issues?.[0]?.message ??
-                        intl.formatMessage({ id: "settings.modelProvider.modelConfigIncomplete" })}
-                    </div>
-                  )}
-                </>
-              );
-            }}
-          />
-        </div>
-      ) : (
-        <div className="mt-1 flex h-12 items-center justify-start gap-2 rounded-lg border border-dashed border-border px-4 text-left text-ui-base text-foreground-subtle">
-          <InfoIcon className="size-4 shrink-0" aria-hidden="true" />
-          {intl.formatMessage({ id: "settings.modelProvider.modelsEmpty" })}
-        </div>
-      )}
+      <div id={`provider-model-list-${providerId}`} hidden={!modelsExpanded}>
+        {models.length > 0 ? (
+          <div className="overflow-hidden rounded-lg border border-input-border bg-input">
+            <SortableProviderModelList
+              modelIds={models.map((model) => model.modelId)}
+              sortableModelIds={models.map((model) => model.modelId)}
+              onReorder={onReorderModelIds}
+              renderModel={(_modelId, index) => {
+                const model = models[index]!;
+                const inputFormat = model.config.properties?.inputFormat;
+                const outputFormat = model.config.properties?.outputFormat;
+                const completeProperties =
+                  model.config.properties?.contextWindow != null &&
+                  inputFormat?.supportsText != null &&
+                  inputFormat.supportsImage != null &&
+                  inputFormat.supportsVideo != null &&
+                  inputFormat.supportsAudio != null &&
+                  inputFormat.supportsPdf != null &&
+                  outputFormat?.supportsText != null;
+                return (
+                  <>
+                    <ModelRowInput
+                      key={`${providerId}/${model.modelId}`}
+                      providerId={providerId}
+                      providerName={providerName}
+                      providerEnabled={providerEnabled}
+                      providerAccess={providerAccess}
+                      inputTestId={testId(TID_MODEL_PROVIDER_MODEL_INPUT, String(index))}
+                      deleteTestId={testId(TID_MODEL_PROVIDER_MODEL_DELETE_BUTTON, String(index))}
+                      model={model}
+                      onCommit={(value, basedOnRevision) =>
+                        onModelCommit(model.modelId, value, basedOnRevision)
+                      }
+                      onResolveDraft={(nextModelId, personalConfig) =>
+                        providerSettingsService.resolveModelConfig({
+                          providerId,
+                          originalModelId: model.modelId,
+                          modelId: nextModelId,
+                          personalConfig: structuredClone(personalConfig),
+                        })
+                      }
+                      settingsRevision={settingsRevision}
+                      onDelete={!model.builtin ? () => onDeleteModel(model.modelId) : undefined}
+                      onEnabledChange={(enabled) => {
+                        void Promise.resolve(onModelEnabledChange?.(model.modelId, enabled)).catch(
+                          () => undefined,
+                        );
+                      }}
+                      onTest={onTestModel}
+                    />
+                    {!completeProperties && (
+                      <div className="px-3 pb-2 text-ui-sm text-destructive">
+                        {model.issues?.[0]?.message ??
+                          intl.formatMessage({
+                            id: "settings.modelProvider.modelConfigIncomplete",
+                          })}
+                      </div>
+                    )}
+                  </>
+                );
+              }}
+            />
+          </div>
+        ) : (
+          <div className="mt-1 flex h-12 items-center justify-start gap-2 rounded-lg border border-dashed border-border px-4 text-left text-ui-base text-foreground-subtle">
+            <InfoIcon className="size-4 shrink-0" aria-hidden="true" />
+            {intl.formatMessage({ id: "settings.modelProvider.modelsEmpty" })}
+          </div>
+        )}
+      </div>
       <>
         <ProviderModelMetadataDialog
           onRestore={() => {
