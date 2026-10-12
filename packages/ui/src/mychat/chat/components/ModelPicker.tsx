@@ -370,6 +370,7 @@ export function ModelPicker(props: Props) {
                         setPage("root");
                       }}
                     >
+                      <ModelLogo logo={resolveModelFamilyLogo(id, undefined)} className="size-4" />
                       <span className="picker-model-name-text" title={id}>
                         {id}
                       </span>

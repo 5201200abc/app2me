@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "inputHashEncoding": "UTF-8 with CRLF normalized to LF; notice and source snapshot hashes remain byte-exact",
   "scope": "Production dependency union across current workspace projects, copied source/assets and native tools; not a per-installer SBOM or a certification of all licensing obligations.",
-  "noticesSha256": "a152aec6b952fa7075ef5d192fb99e9bca98e7cfb26b8d378f6d31ac8426c1cb",
+  "noticesSha256": "48288314e7cda95f28cad1de7d4605f015a35639f50d2c237d12e598ca1031ec",
   "inputs": {
     ".agents/skills/agent-browser/references/authentication.md": "e2488c6dfaa280e973ff46a5b1744dff08ebd394070de05cf955c3f46bd19814",
     ".agents/skills/agent-browser/references/commands.md": "0e2f2b26ca5a75c7dfd7d31c6bb592911747f988327db5b27ba042842d63f993",
@@ -152,11 +152,11 @@
     "apps/mycode-cli/packages/adapters/package.json": "1db1660b1f9d3109d56479e3a35a690f2ce7ec126758d4b7cf71ba60fa0afcea",
     "apps/mycode-cli/packages/bootstrap/package.json": "1da991a6e0b8500bdb5b510918cdbc40eab7a9a7f9e3015391c52e888c8cdcfc",
     "apps/mycode-cli/packages/browser-use-plugin/package.json": "7b198139c3392f365bb7dccbeb4f0a7fc36814696f50a4d6e634ecce0566c1af",
-    "apps/mycode-cli/packages/cli/package.json": "006980f21cc969a6d568e463b4b01f01f8bb53c74f3453a4a3f7701c01309bdd",
+    "apps/mycode-cli/packages/cli/package.json": "eaa93128514c5368f07f4690dbeca43e4a546f56961acb53c6025d7036e7e5b2",
     "apps/mycode-cli/packages/contracts/package.json": "5c078039e87fd7d94193a8ba6acf04f17d6e7bc9c5233a39d8b740d11cea4e05",
     "apps/mycode-cli/packages/core/package.json": "4ce53f2c7fa83f2edfb7e9952b90abf172d93722e09bc90863ffb2d108668554",
     "apps/mycode-cli/packages/core/src/tool/handlers/generated/bash-command-registry.ts": "60fa5acd9f5c357f4e51b1d1e944ee39da92680e4bc5e98dd708f1457fcf612b",
-    "apps/mycode-cli/packages/debug/package.json": "16e6a402d995d3a56ed6e97665cd81f0dd22f03280350d5e0a70c14a2cc4b2ca",
+    "apps/mycode-cli/packages/debug/package.json": "1024f9960c89196599287d7f103c2e363ea6fa008297b443d5e92424026a0f13",
     "apps/mycode-cli/packages/dynamic-workflow-runtime/package.json": "014b02373d8f443f2af9e123e8cc46afec8662fdaca9cf13d27202d282122368",
     "apps/mycode-cli/packages/dynamic-workflow/package.json": "e5f39f8e58f03d0f30cb93050778432f7d7cdf25af02324aa7176d1ac8d9e7f1",
     "apps/mycode-cli/packages/i18n/package.json": "f414688df15cf1852eaf3198b17acd0f0de28eb84b2e19954f3f58a833e1a4cb",
@@ -1349,17 +1349,19 @@
     "packages/shared/package.json": "8a1774c204d30480de58b51e6e8cc175c9ff7c15016179151a2cdc0d205316e9",
     "packages/shared/src/mycode-protocol-v4/wire-codec.ts": "abc12f4393fc0942723b6be26166455de3a57f1ac5ca61dc8d598d872a451f1a",
     "packages/ui/package.json": "28b64485fd661f46a53cf22e819e937896563493c6fc5e51c49e45257a7131ca",
+    "packages/ui/src/assets/model-icons/deepseek.svg": "d5567c62e9f665788852c4f5b94c8bc540a2ca378e9fba7005901b4b6e49d45e",
+    "packages/ui/src/assets/model-icons/qwen.svg": "9d9027b03e8ea2234325ab9d19097223d7d7e4135029a2ab65966243a69418ab",
     "packages/ui/src/components/ai-elements/agent.tsx": "9f9e5a274b61a4e2d7a4783480ccaee4c59e1880c9778d866de7d565ef1082f4",
-    "packages/ui/src/components/ai-elements/artifact.tsx": "077cbad43f151d25299cea100e3e23fcdc331be487ac57ec2f5370c5a234bc7c",
+    "packages/ui/src/components/ai-elements/artifact.tsx": "91cd108939a947057c4bd7bc5a17b46e3c1147547f2a561365ffd2b8722497d5",
     "packages/ui/src/components/ai-elements/attachments.tsx": "68900a162eb1052f1188511039902841b226a48445d3498f0a685856b8aeae35",
     "packages/ui/src/components/ai-elements/canvas.tsx": "7bc92905e97c182c9a2f52b421a4d70414c8700a66039af9a4466587f74d2687",
     "packages/ui/src/components/ai-elements/chat-loading.tsx": "5de67c72ac2bfe3d5ca09776ec2831ba5fa5ba91d263b698029d56cf5570ced7",
     "packages/ui/src/components/ai-elements/checkpoint.tsx": "f131286e899f96134c1c7db47496efdd45338dd869ebbbabfc1a1eb513d5c907",
-    "packages/ui/src/components/ai-elements/code-block.tsx": "cb43f5b5c867090b389b602e7d7829c7d72a12ef9dfb1ec2ce5c5a1df1f76669",
+    "packages/ui/src/components/ai-elements/code-block.tsx": "5ec2cded59af0e641e4854a9107a30a93311d7ac54381d19fe900cff1d324093",
     "packages/ui/src/components/ai-elements/commit.tsx": "b2d3e32bbf50ccdcf204dd72db8bd8343818e6f75ed50056100766988a82905f",
     "packages/ui/src/components/ai-elements/confirmation.tsx": "aa219b3e7dabbf44d449de424b0f40ed7b680454b2becce938f8137a3dc61166",
     "packages/ui/src/components/ai-elements/connection.tsx": "11892baace336b13bc4487f2614783ef914d2200deced9f057a1ab8532361efb",
-    "packages/ui/src/components/ai-elements/context.tsx": "49f11a282b371a8964f6ec75a781c015a909e02517dfe6fb77d05624b4d3fcd9",
+    "packages/ui/src/components/ai-elements/context.tsx": "784dbb6d6672bb1076a2c71bd9e866474719487ea0d97583569ad75521b1d6dc",
     "packages/ui/src/components/ai-elements/controls.tsx": "8e184e401ca6efba367b38bf50450af96faea9c15341a6a3fc35ad78d9b5562d",
     "packages/ui/src/components/ai-elements/conversation.tsx": "d4e97a33749e271b01c6873725322b3b29d8bc4b7f983d2935d1ef1d961ab79d",
     "packages/ui/src/components/ai-elements/diagram-preview-dialog.tsx": "dfbd462905a2d7b3ac427508bfeb16bf01299765d60e4affe693f78ddfa624e0",
@@ -1372,7 +1374,7 @@
     "packages/ui/src/components/ai-elements/markdown-list.tsx": "ecf50ad4f48cd460ddcf90db7b463671f915d8c22c7cb8e7760ff3b02282c7f1",
     "packages/ui/src/components/ai-elements/markdown-table.tsx": "3103a9730c7f5b23004c39642f63207e58e1a5d2370d69b92423734f11d5573d",
     "packages/ui/src/components/ai-elements/mermaid-block.tsx": "0035e6f32925717eb41da20c4a6e7a2bab02deddc5bb4af77eb2e13af06ca1a8",
-    "packages/ui/src/components/ai-elements/message.tsx": "fd33f14d569f22ef122a0d3218ba4add01325a22728b3e4c3e0e8d2783270f68",
+    "packages/ui/src/components/ai-elements/message.tsx": "6daf73dd72d733e25e276d9750245553168a77b3986b5fe4647dd79ca497ba1e",
     "packages/ui/src/components/ai-elements/node.tsx": "2c2987aba9947b7c1e29e8c2ae823397bcb56280da31cc44c6f5810f40eda057",
     "packages/ui/src/components/ai-elements/panel.tsx": "e4dc3d7f581a72d407aea75869b676e7126efd36ab271c97d9dde89341184fb0",
     "packages/ui/src/components/ai-elements/persona.tsx": "b8acf206e083279d6df9924b6996f507456bf2e95a16a9360dd519eeabcd895a",
@@ -1388,12 +1390,12 @@
     "packages/ui/src/components/ai-elements/sandbox.tsx": "293a5d769f842910956a256f4acc7a51fcd3cf15ccfda89833fd2abc1475f098",
     "packages/ui/src/components/ai-elements/shimmer.tsx": "8ef4b570a28864ea8d997c0ad122998c14bc0aaa6a9be3ef6a961b9df6a1bed8",
     "packages/ui/src/components/ai-elements/snippet.tsx": "3dbacb2852d540cbc25f129c76f0b96e835d9fde6b506aed90231012f0f2467a",
-    "packages/ui/src/components/ai-elements/sources.tsx": "e025a137a07a57904f600efc40d1483f1907f604a6842e54e5899ba75bf92199",
+    "packages/ui/src/components/ai-elements/sources.tsx": "578abc23e8ba5a9074751889ca8f5871ae080db2a271600395a458184caf5658",
     "packages/ui/src/components/ai-elements/streamdown-controls.ts": "13dc740d133c75a9d6eec6e23e673b29d0361a87ba4ee0e7d44a4b7ad047984a",
     "packages/ui/src/components/ai-elements/suggestion.tsx": "a8b005985943e673995fcdc7805a14a0d6d65bd4d88679b4ad7d490e5f22a3a9",
     "packages/ui/src/components/ai-elements/task.tsx": "bee73086ea7f8cca8dbf65997d294dcf5da0cd64a64e83933edcccb163b00ecd",
     "packages/ui/src/components/ai-elements/terminal.tsx": "41957d1e9f63851e275e012f80b4713d5cb702f127ae6d91f4ebb439f5eb1f04",
-    "packages/ui/src/components/ai-elements/test-results.tsx": "9bda83a02e1610108318c46c6f5ae31bd6f006cc3b8017dbf971b301ed1c427f",
+    "packages/ui/src/components/ai-elements/test-results.tsx": "a8494f8bde71f6e2d94c85e2e4c0ebae014660d22726c78f5148f588d4638ba5",
     "packages/ui/src/components/ai-elements/tool.tsx": "d8a08a97b6c9e6baa90fb9b9695ccd1d2f92d904cba4a2987aa2ea124cc8a258",
     "packages/ui/src/components/ai-elements/toolbar.tsx": "6433d10f9cda2f088ce907f7765e91d2ef5ad66bfdd634072b83c12af944dfe0",
     "packages/ui/src/components/ui/accordion.tsx": "4c04c282ba7f6a0fe77bb1c5acd9af9606f50744ec2e84e37007850215d99763",
@@ -1447,7 +1449,7 @@
     "packages/ui/src/components/ui/write-icon.tsx": "e3880f7282815e465ce0f2edf09be3de51b2475604ed6b6e1c0341e65c6b7d13",
     "packages/ui/src/lib/builtinSkillI18n.ts": "cf70ca631694572a9dac083b766fc6e92476b92445be7320532b90ed67218720",
     "packages/ui/src/mentions/nodes/mentionIconDom.ts": "d758b0d086920d6dd54ce87f824fb22651000e67c9da1c709dc8b789231e701b",
-    "packages/ui/src/styles.css": "5e76995952b35a63334a8f866511814b92a7345f28f05ba202ec02405bd79f08",
+    "packages/ui/src/styles.css": "127a9d5215511c62176094c0ff1918b9879653187d480989e7d806a503359243",
     "packages/web/package.json": "cf9ec42574aa1bc642e1910c6098690b9bf2b68558e4a55738ca73162ec4ffce",
     "packages/web/public/material-icons/3d.svg": "9527b849f0fba57ca7640e2717b3a19cb5f5e046712cbbd8b75d73af338c68fb",
     "packages/web/public/material-icons/abap.svg": "1335bd7eb9a0ed49deb622330d680c2e97731726a7a5eee8e4f46dc1e5db4de4",
@@ -2603,7 +2605,7 @@
     "scripts/license-texts/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "scripts/native-search-tools-config.mjs": "5200b9aa19bab6f16c35fcdfe12d16afda5e7af4f07dc05f8e2dc499863d866f",
     "scripts/remote-native-search-tools-config.mjs": "472322a66f84c7452f96aa9e16e9c4e0600f7c2588a03dc6bc869229161b1cb2",
-    "third-party/copied-components.json": "2783702a6d3676216485cbcda6e15b22af1a5fde6d0cc3973a7a17748dce4863",
+    "third-party/copied-components.json": "3cbe38ac0de4f5bcc893f0a05f01cf47efd0ff3ef02059f4754c4900f49398c2",
     "third-party/embedded-components.json": "3b5fd44dc4f7f4a488c4042104976013c06caca2d5b8f035e5e3418654d777b7",
     "third-party/embedded-reviews.json": "5e0f67976a2db1e6950ab3362d58c6c08cf46e10672f815b871be41eb3d9b92e",
     "third-party/native-search/licenses/00373c9bf56a894b2ed67586596bc1e8b0630cabbaf1ab46c75fc754b6bcd1ce.txt": "00373c9bf56a894b2ed67586596bc1e8b0630cabbaf1ab46c75fc754b6bcd1ce",
@@ -2750,10 +2752,12 @@
     "third-party/upstream/52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85.txt": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
     "third-party/upstream/52c49219748499a9a56e0d8d10a73a2d7741f5ecf5c88bdff30593599d6dfbb6.txt": "52c49219748499a9a56e0d8d10a73a2d7741f5ecf5c88bdff30593599d6dfbb6",
     "third-party/upstream/539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b.txt": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+    "third-party/upstream/55367b61ccd2a016a0159ad886bd66a3ee6cb5e873d0c75c803c897dd245b075.txt": "55367b61ccd2a016a0159ad886bd66a3ee6cb5e873d0c75c803c897dd245b075",
     "third-party/upstream/59c38e93a395817bc9d674d868af7c062fcea8b37468af8b3f6f075133eb1756.txt": "59c38e93a395817bc9d674d868af7c062fcea8b37468af8b3f6f075133eb1756",
     "third-party/upstream/5f745b8244890bde0a2258fe32342d60c577fad043e8601d923690a5bfe1b54f.txt": "5f745b8244890bde0a2258fe32342d60c577fad043e8601d923690a5bfe1b54f",
     "third-party/upstream/66aa9feab8bb39aceebd69f2a357015d57ceab486d3c7a19ff8d3d4110a6d101.txt": "66aa9feab8bb39aceebd69f2a357015d57ceab486d3c7a19ff8d3d4110a6d101",
     "third-party/upstream/6ae13df543a24b3fb18c25182cf4f084132f799ea9225410f7037888401b7469.txt": "6ae13df543a24b3fb18c25182cf4f084132f799ea9225410f7037888401b7469",
+    "third-party/upstream/6e4c38e1172f42fdbff13edf9a7a017679fb82b0fde415a3e8b3c31c6ed4a4e4.txt": "6e4c38e1172f42fdbff13edf9a7a017679fb82b0fde415a3e8b3c31c6ed4a4e4",
     "third-party/upstream/8a1efa755d19446b51a18e1c15f6308728da0b36283c4d38050698ad6954b69a.txt": "8a1efa755d19446b51a18e1c15f6308728da0b36283c4d38050698ad6954b69a",
     "third-party/upstream/93f24a47f95aea2be1b0dad78de98dc6d3de01ce22c0b72dc73e453c7917b955.txt": "93f24a47f95aea2be1b0dad78de98dc6d3de01ce22c0b72dc73e453c7917b955",
     "third-party/upstream/9480271317925265e806a9a196aaa33410a962fa9d4d1e248a4a5187bc8c9df9.txt": "9480271317925265e806a9a196aaa33410a962fa9d4d1e248a4a5187bc8c9df9",
@@ -18827,7 +18831,7 @@
         },
         {
           "file": "packages/ui/src/styles.css",
-          "sha256": "5e76995952b35a63334a8f866511814b92a7345f28f05ba202ec02405bd79f08"
+          "sha256": "127a9d5215511c62176094c0ff1918b9879653187d480989e7d806a503359243"
         }
       ]
     },
@@ -18993,7 +18997,7 @@
         },
         {
           "file": "packages/ui/src/components/ai-elements/artifact.tsx",
-          "sha256": "077cbad43f151d25299cea100e3e23fcdc331be487ac57ec2f5370c5a234bc7c"
+          "sha256": "91cd108939a947057c4bd7bc5a17b46e3c1147547f2a561365ffd2b8722497d5"
         },
         {
           "file": "packages/ui/src/components/ai-elements/attachments.tsx",
@@ -19013,7 +19017,7 @@
         },
         {
           "file": "packages/ui/src/components/ai-elements/code-block.tsx",
-          "sha256": "cb43f5b5c867090b389b602e7d7829c7d72a12ef9dfb1ec2ce5c5a1df1f76669"
+          "sha256": "5ec2cded59af0e641e4854a9107a30a93311d7ac54381d19fe900cff1d324093"
         },
         {
           "file": "packages/ui/src/components/ai-elements/commit.tsx",
@@ -19029,7 +19033,7 @@
         },
         {
           "file": "packages/ui/src/components/ai-elements/context.tsx",
-          "sha256": "49f11a282b371a8964f6ec75a781c015a909e02517dfe6fb77d05624b4d3fcd9"
+          "sha256": "784dbb6d6672bb1076a2c71bd9e866474719487ea0d97583569ad75521b1d6dc"
         },
         {
           "file": "packages/ui/src/components/ai-elements/controls.tsx",
@@ -19081,7 +19085,7 @@
         },
         {
           "file": "packages/ui/src/components/ai-elements/message.tsx",
-          "sha256": "fd33f14d569f22ef122a0d3218ba4add01325a22728b3e4c3e0e8d2783270f68"
+          "sha256": "6daf73dd72d733e25e276d9750245553168a77b3986b5fe4647dd79ca497ba1e"
         },
         {
           "file": "packages/ui/src/components/ai-elements/node.tsx",
@@ -19145,7 +19149,7 @@
         },
         {
           "file": "packages/ui/src/components/ai-elements/sources.tsx",
-          "sha256": "e025a137a07a57904f600efc40d1483f1907f604a6842e54e5899ba75bf92199"
+          "sha256": "578abc23e8ba5a9074751889ca8f5871ae080db2a271600395a458184caf5658"
         },
         {
           "file": "packages/ui/src/components/ai-elements/streamdown-controls.ts",
@@ -19165,7 +19169,7 @@
         },
         {
           "file": "packages/ui/src/components/ai-elements/test-results.tsx",
-          "sha256": "9bda83a02e1610108318c46c6f5ae31bd6f006cc3b8017dbf971b301ed1c427f"
+          "sha256": "a8494f8bde71f6e2d94c85e2e4c0ebae014660d22726c78f5148f588d4638ba5"
         },
         {
           "file": "packages/ui/src/components/ai-elements/tool.tsx",
@@ -29127,6 +29131,52 @@
         {
           "file": "packages/ui/src/mentions/nodes/mentionIconDom.ts",
           "sha256": "d758b0d086920d6dd54ce87f824fb22651000e67c9da1c709dc8b789231e701b"
+        }
+      ]
+    },
+    {
+      "id": "qwen-official-logo",
+      "referenceRevision": "e9789d091133d9753decfc139df64c935a1866e6",
+      "source": "https://raw.githubusercontent.com/QwenLM/qwen-code/e9789d091133d9753decfc139df64c935a1866e6/LICENSE",
+      "file": "third-party/upstream/55367b61ccd2a016a0159ad886bd66a3ee6cb5e873d0c75c803c897dd245b075.txt",
+      "sha256": "55367b61ccd2a016a0159ad886bd66a3ee6cb5e873d0c75c803c897dd245b075",
+      "importRevision": "e9789d091133d9753decfc139df64c935a1866e6",
+      "provenance": "Official SVG from QwenLM/qwen-code/packages/desktop/bootstrap/qwen-code-logo.svg. Original path unchanged; fill changed to #615CED to match the supplied reference. Upstream packages/desktop/NOTICE preserved in SVG comment. White interior silhouette added from original outer path; transparent exterior retained.",
+      "roots": [
+        "packages/ui/src/assets/model-icons/qwen.svg"
+      ],
+      "scope": "Brand identification in model selectors; no endorsement implied.",
+      "license": "Apache-2.0",
+      "modifiedFiles": [
+        "packages/ui/src/assets/model-icons/qwen.svg"
+      ],
+      "files": [
+        {
+          "file": "packages/ui/src/assets/model-icons/qwen.svg",
+          "sha256": "9d9027b03e8ea2234325ab9d19097223d7d7e4135029a2ab65966243a69418ab"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-official-logo",
+      "referenceRevision": "ec98ee3cbffc32104cd55dba8af884b3d772602a",
+      "source": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-V2/ec98ee3cbffc32104cd55dba8af884b3d772602a/LICENSE-CODE",
+      "file": "third-party/upstream/6e4c38e1172f42fdbff13edf9a7a017679fb82b0fde415a3e8b3c31c6ed4a4e4.txt",
+      "sha256": "6e4c38e1172f42fdbff13edf9a7a017679fb82b0fde415a3e8b3c31c6ed4a4e4",
+      "importRevision": "ec98ee3cbffc32104cd55dba8af884b3d772602a",
+      "provenance": "Official SVG from deepseek-ai/DeepSeek-V2/figures/logo.svg. Wordmark removed and viewport cropped to the whale; original whale path and fill unchanged. White interior silhouette added from original outer path; transparent exterior retained.",
+      "roots": [
+        "packages/ui/src/assets/model-icons/deepseek.svg"
+      ],
+      "scope": "Brand identification in model selectors; no endorsement implied.",
+      "license": "MIT",
+      "modifiedFiles": [
+        "packages/ui/src/assets/model-icons/deepseek.svg"
+      ],
+      "files": [
+        {
+          "file": "packages/ui/src/assets/model-icons/deepseek.svg",
+          "sha256": "d5567c62e9f665788852c4f5b94c8bc540a2ca378e9fba7005901b4b6e49d45e"
         }
       ]
     }

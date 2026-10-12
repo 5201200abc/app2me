@@ -3,11 +3,10 @@
   "version": "1.95.1",
   "source": "https://github.com/lobehub/lobe-icons",
   "license": "MIT",
-  "normalization": "Unmodified transparent monochrome SVG glyphs. CSS mask renders currentColor without background or border.",
+  "normalization": "Transparent monochrome LobeHub SVG glyphs rendered with CSS masks. Official assets below are rendered as native images; local adaptations are recorded per asset.",
   "files": [
     "alibabacloud.svg",
     "anthropic.svg",
-    "deepseek.svg",
     "grok.svg",
     "huggingface.svg",
     "kimi.svg",
@@ -15,7 +14,28 @@
     "openai.svg",
     "opencode.svg",
     "openrouter.svg",
-    "qwen.svg",
     "xiaomimimo.svg"
+  ],
+  "officialAssets": [
+    {
+      "file": "qwen.svg",
+      "source": "https://github.com/QwenLM/qwen-code/blob/e9789d091133d9753decfc139df64c935a1866e6/packages/desktop/bootstrap/qwen-code-logo.svg",
+      "revision": "e9789d091133d9753decfc139df64c935a1866e6",
+      "sourceSha256": "f7e324607c3f657953977d2742fbb8a3a0a354a13736671d27bfb906e9d1f3f2",
+      "sha256": "9d9027b03e8ea2234325ab9d19097223d7d7e4135029a2ab65966243a69418ab",
+      "license": "Apache-2.0",
+      "licenseFile": "third-party/upstream/55367b61ccd2a016a0159ad886bd66a3ee6cb5e873d0c75c803c897dd245b075.txt",
+      "modification": "Original interlocking-arrow path unchanged; fill changed to #615CED to match the supplied reference; upstream NOTICE preserved in the SVG comment. White interior silhouette added using the unchanged original outer path; exterior remains transparent."
+    },
+    {
+      "file": "deepseek.svg",
+      "source": "https://github.com/deepseek-ai/DeepSeek-V2/blob/ec98ee3cbffc32104cd55dba8af884b3d772602a/figures/logo.svg",
+      "revision": "ec98ee3cbffc32104cd55dba8af884b3d772602a",
+      "sourceSha256": "ac13bdc805820c46bf0faf053aa5d31f72b051794abfe1dd72a682f09de2966b",
+      "sha256": "d5567c62e9f665788852c4f5b94c8bc540a2ca378e9fba7005901b4b6e49d45e",
+      "license": "MIT",
+      "licenseFile": "third-party/upstream/6e4c38e1172f42fdbff13edf9a7a017679fb82b0fde415a3e8b3c31c6ed4a4e4.txt",
+      "modification": "Wordmark removed and viewport cropped to the whale; original whale path and fill unchanged. White interior silhouette added using the unchanged original outer path; exterior remains transparent."
+    }
   ]
 }

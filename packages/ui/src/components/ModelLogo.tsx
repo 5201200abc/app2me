@@ -15,19 +15,19 @@ import opencode from "@/assets/model-icons/opencode.svg";
 
 import huggingface from "@/assets/model-icons/huggingface.svg";
 
-const LOGOS: Readonly<Record<string, string>> = {
-  huggingface,
-  deepseek,
-  qwen,
-  openai,
-  anthropic,
-  minimax,
-  openrouter,
-  opencode,
-  "moonshot-kimi": kimi,
-  xai: grok,
-  "xiaomi-mimo": mimo,
-  "alibaba-model-studio": alibaba,
+const LOGOS: Readonly<Record<string, { src: string; color?: string; native?: boolean }>> = {
+  huggingface: { src: huggingface, color: "#d99a00" },
+  deepseek: { src: deepseek, native: true },
+  qwen: { src: qwen, native: true },
+  openai: { src: openai, color: "#10a37f" },
+  anthropic: { src: anthropic, color: "#d97757" },
+  minimax: { src: minimax, color: "#f23f77" },
+  openrouter: { src: openrouter, color: "#7c5cfc" },
+  opencode: { src: opencode, color: "#3b82f6" },
+  "moonshot-kimi": { src: kimi, color: "#4f6cff" },
+  xai: { src: grok, color: "#6366f1" },
+  "xiaomi-mimo": { src: mimo, color: "#ff6900" },
+  "alibaba-model-studio": { src: alibaba, color: "#ff6a00" },
 };
 
 export function ModelLogo({
@@ -37,18 +37,37 @@ export function ModelLogo({
   logo?: ProviderConfigObject["logo"];
   className?: string;
 }) {
-  const src = logo?.type === "builtin" ? LOGOS[logo.key] : undefined;
-  if (!src)
-    return <PackageIcon aria-hidden="true" data-model-logo className={cn("shrink-0", className)} />;
+  const artwork = logo?.type === "builtin" ? LOGOS[logo.key] : undefined;
+  if (!artwork)
+    return (
+      <PackageIcon
+        aria-hidden="true"
+        data-model-logo
+        style={{ color: "var(--color-icon-blue)" }}
+        className={cn("shrink-0", className)}
+      />
+    );
+  // 官方原始 SVG 自带形状和颜色；遮罩重染会丢失品牌图形中的分段和原色。
+  if (artwork.native)
+    return (
+      <img
+        src={artwork.src}
+        alt=""
+        aria-hidden="true"
+        data-model-logo
+        className={cn("block shrink-0 object-contain", className)}
+      />
+    );
   // Vite 会内联小 SVG，data URL 内的引号会使无引号 url() 失效并露出方块底色。
-  // 给 URL 加双引号，透明矢量遮罩只继承文字颜色，不显示品牌底色或方框。
+  // 旧 bg-current 把所有系列变成文字色；系列颜色在这里统一供 Chat / Code 使用。
   return (
     <span
       aria-hidden="true"
       data-model-logo
-      className={cn("block shrink-0 bg-current", className)}
+      className={cn("block shrink-0", className)}
       style={{
-        maskImage: `url("${src}")`,
+        backgroundColor: artwork.color,
+        maskImage: `url("${artwork.src}")`,
         maskSize: "contain",
         maskPosition: "center",
         maskRepeat: "no-repeat",

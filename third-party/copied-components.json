@@ -252,5 +252,31 @@
     "roots": ["packages/ui/src/mentions/nodes/mentionIconDom.ts"],
     "scope": "Official outline SVG paths used by native Lexical mention nodes; local DOM construction is MyCode code.",
     "license": "MIT"
+  },
+  {
+    "id": "qwen-official-logo",
+    "referenceRevision": "e9789d091133d9753decfc139df64c935a1866e6",
+    "source": "https://raw.githubusercontent.com/QwenLM/qwen-code/e9789d091133d9753decfc139df64c935a1866e6/LICENSE",
+    "file": "third-party/upstream/55367b61ccd2a016a0159ad886bd66a3ee6cb5e873d0c75c803c897dd245b075.txt",
+    "sha256": "55367b61ccd2a016a0159ad886bd66a3ee6cb5e873d0c75c803c897dd245b075",
+    "importRevision": "e9789d091133d9753decfc139df64c935a1866e6",
+    "provenance": "Official SVG from QwenLM/qwen-code/packages/desktop/bootstrap/qwen-code-logo.svg. Original path unchanged; fill changed to #615CED to match the supplied reference. Upstream packages/desktop/NOTICE preserved in SVG comment. White interior silhouette added from original outer path; transparent exterior retained.",
+    "roots": ["packages/ui/src/assets/model-icons/qwen.svg"],
+    "scope": "Brand identification in model selectors; no endorsement implied.",
+    "license": "Apache-2.0",
+    "modifiedFiles": ["packages/ui/src/assets/model-icons/qwen.svg"]
+  },
+  {
+    "id": "deepseek-official-logo",
+    "referenceRevision": "ec98ee3cbffc32104cd55dba8af884b3d772602a",
+    "source": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-V2/ec98ee3cbffc32104cd55dba8af884b3d772602a/LICENSE-CODE",
+    "file": "third-party/upstream/6e4c38e1172f42fdbff13edf9a7a017679fb82b0fde415a3e8b3c31c6ed4a4e4.txt",
+    "sha256": "6e4c38e1172f42fdbff13edf9a7a017679fb82b0fde415a3e8b3c31c6ed4a4e4",
+    "importRevision": "ec98ee3cbffc32104cd55dba8af884b3d772602a",
+    "provenance": "Official SVG from deepseek-ai/DeepSeek-V2/figures/logo.svg. Wordmark removed and viewport cropped to the whale; original whale path and fill unchanged. White interior silhouette added from original outer path; transparent exterior retained.",
+    "roots": ["packages/ui/src/assets/model-icons/deepseek.svg"],
+    "scope": "Brand identification in model selectors; no endorsement implied.",
+    "license": "MIT",
+    "modifiedFiles": ["packages/ui/src/assets/model-icons/deepseek.svg"]
   }
 ]
