@@ -64,7 +64,7 @@ export function ShortcutBindingRow({
     return (
       <span key={bindingKey} className="flex min-w-0 flex-col gap-1">
         <span className="flex items-center gap-2">
-          <Keyboard className="size-3.5 text-foreground-subtle" strokeWidth={1.5} />
+          <Keyboard className="size-4.5 text-foreground-subtle" strokeWidth={1.5} />
           <kbd
             ref={(el) => {
               // 录制开始即抢占焦点：把焦点从可编辑元素（如上方搜索框）里拉出来，
@@ -73,20 +73,20 @@ export function ShortcutBindingRow({
               el?.focus();
             }}
             tabIndex={-1}
-            className="w-fit rounded-md bg-surface px-2 py-1 font-mono text-ui-sm outline-none"
+            className="w-fit rounded-md bg-surface px-2 py-1 font-mono text-ui-base outline-none"
           >
             {recording?.preview ?? intl.formatMessage({ id: "settings.shortcuts.recording" })}
           </kbd>
         </span>
         {recording?.error ? (
           <span
-            className="text-ui-sm text-destructive"
+            className="text-ui-caption text-destructive"
             data-testid={`settings-shortcut-error-${entry.id}`}
           >
             {recording.error}
           </span>
         ) : (
-          <span className="text-ui-xs text-foreground-subtlest">
+          <span className="text-ui-sm text-foreground-subtlest">
             {intl.formatMessage({ id: "settings.shortcuts.recordingHint" })}
           </span>
         )}
@@ -94,7 +94,7 @@ export function ShortcutBindingRow({
           <Button
             variant="outline"
             size="xs"
-            className="w-fit"
+            className="w-fit text-ui-caption"
             data-testid={`settings-shortcut-steal-${entry.id}`}
             onClick={() => onSteal(conflictBinding)}
           >
@@ -129,7 +129,7 @@ export function ShortcutBindingRow({
             {formatShortcutBindingLabelParts(binding).map((part, partIndex) => (
               <Kbd
                 key={`${part}-${partIndex}`}
-                className={`h-4 min-w-4 px-0.5 font-normal ${isOverridden ? "text-brand" : ""}`}
+                className={`h-6 min-w-5 px-1 text-ui-base font-normal ${isOverridden ? "text-brand" : ""}`}
               >
                 {part}
               </Kbd>
@@ -139,6 +139,7 @@ export function ShortcutBindingRow({
         <Button
           variant="ghost"
           size="icon-sm"
+          className="size-7"
           disabled={menuChannelUnavailable}
           aria-label={intl.formatMessage(
             { id: "settings.shortcuts.rebindAria" },
@@ -147,7 +148,7 @@ export function ShortcutBindingRow({
           data-testid={`settings-shortcut-edit-${entry.id}-${index}`}
           onClick={() => onRecord(index)}
         >
-          <WriteIcon className="size-3" strokeWidth={1.5} />
+          <WriteIcon className="size-4.5" strokeWidth={1.5} />
         </Button>
       </span>
     );
@@ -155,7 +156,7 @@ export function ShortcutBindingRow({
 
   return (
     <div
-      className="grid grid-cols-[minmax(0,1fr)_minmax(100px,1fr)_24px_24px] items-center gap-x-2 border-t border-border/50 px-2.5 py-1 text-ui-caption sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_56px_40px]"
+      className="grid grid-cols-[minmax(0,1fr)_minmax(100px,1fr)_72px_48px] items-center gap-x-2 border-t border-border/50 px-2.5 py-2 text-ui-caption sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_72px_48px]"
       data-testid={`settings-shortcut-row-${entry.id}`}
     >
       <span className="flex min-w-0 items-center">
@@ -183,13 +184,15 @@ export function ShortcutBindingRow({
             data-testid={`settings-shortcut-bind-${entry.id}-unassigned`}
             onClick={() => onRecord(null)}
           >
-            <Kbd>{intl.formatMessage({ id: "settings.shortcuts.notSet" })}</Kbd>
+            <Kbd className="h-6 text-ui-base">
+              {intl.formatMessage({ id: "settings.shortcuts.notSet" })}
+            </Kbd>
           </button>
         ) : null}
       </span>
       {/* 作用域独立成列：global = 全局生效；composer = 仅聊天输入框内生效 */}
       <span
-        className="text-ui-xs text-foreground-subtle"
+        className="text-ui-caption text-foreground-subtle"
         data-testid={`settings-shortcut-scope-${entry.id}`}
       >
         {entry.scope === "composer"
@@ -209,7 +212,7 @@ export function ShortcutBindingRow({
         onClick={onClearAll}
         data-testid={`settings-shortcut-clear-${entry.id}`}
       >
-        <Trash2 className="size-3" strokeWidth={1.5} />
+        <Trash2 className="size-4.5" strokeWidth={1.5} />
       </Button>
     </div>
   );

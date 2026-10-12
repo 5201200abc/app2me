@@ -1,0 +1,10 @@
+/* 设置公共控件规则强制 caption / 固定高度；快捷键辅助控件按放大后的 token 展示。 */
+.settings-compact
+  .shortcut-settings
+  :is([data-testid="settings-shortcut-search-input"], [data-testid="settings-shortcut-reset-all"]) {
+  font-size: var(--text-ui-base);
+  height: calc(var(--ui-space) * 9);
+}
+.settings-compact[data-settings-section="shortcuts"] h2[class] {
+  font-size: var(--text-ui-xl);
+}

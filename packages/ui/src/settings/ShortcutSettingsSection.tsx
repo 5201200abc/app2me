@@ -28,6 +28,7 @@ import { ShortcutBindingRow, type RecordingState } from "./ShortcutBindingRow.js
 import { ShortcutSearchBar } from "./ShortcutSearchBar.js";
 import { useShortcutKeySearch } from "./useShortcutKeySearch.js";
 import { useShortcutRecording } from "./useShortcutRecording.js";
+import "./shortcut-settings.css";
 
 /**
  * 快捷键设置分区：命令表只读展示 + 键盘录入 + 冲突处理。
@@ -221,21 +222,23 @@ export function ShortcutSettingsSection({ isDesktop = false }: { isDesktop?: boo
         actions={
           <Button
             variant="outline"
-            size="sm"
-            className="shrink-0 gap-1.5 px-2 text-ui-caption"
+            size="default"
+            className="shrink-0 gap-2 px-3 text-ui-base"
             onClick={resetAll}
             disabled={!overrides || Object.keys(overrides).length === 0}
             data-testid="settings-shortcut-reset-all"
           >
-            <RotateCcw className="size-3.5" strokeWidth={1.5} />
+            <RotateCcw className="size-4.5" strokeWidth={1.5} />
             {intl.formatMessage({ id: "settings.shortcuts.resetAll" })}
           </Button>
         }
       />
 
       <div className="overflow-hidden rounded-lg border border-border/60">
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(100px,1fr)_24px_24px] gap-x-2 bg-surface/60 px-2.5 py-2 text-ui-xs text-foreground-subtle sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_56px_40px]">
-          <span>{intl.formatMessage({ id: "settings.shortcuts.columnHeaderCommand" })}</span>
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(100px,1fr)_72px_48px] gap-x-2 bg-surface/60 px-2.5 py-2 text-ui-caption text-foreground-subtle sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_72px_48px]">
+          <span className="text-ui-xs">
+            {intl.formatMessage({ id: "settings.shortcuts.columnHeaderCommand" })}
+          </span>
           <span>{intl.formatMessage({ id: "settings.shortcuts.columnHeaderBinding" })}</span>
           <span>{intl.formatMessage({ id: "settings.shortcuts.columnHeaderScope" })}</span>
           <span>{intl.formatMessage({ id: "settings.shortcuts.columnHeaderActions" })}</span>
@@ -271,7 +274,7 @@ export function ShortcutSettingsSection({ isDesktop = false }: { isDesktop?: boo
         ))}
         {visibleCommands.length === 0 ? (
           <div
-            className="border-t border-border px-4 py-8 text-center text-ui-sm text-foreground-subtle"
+            className="border-t border-border px-4 py-8 text-center text-ui-caption text-foreground-subtle"
             data-testid="settings-shortcut-search-empty"
           >
             {keySearch.binding !== null

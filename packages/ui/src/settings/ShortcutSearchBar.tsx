@@ -33,11 +33,11 @@ export function ShortcutSearchBar({
     <div className="flex flex-wrap items-center gap-2">
       <div className="relative min-w-0 flex-1">
         <Search
-          className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-foreground-subtle"
+          className="absolute left-2.5 top-1/2 size-4.5 -translate-y-1/2 text-foreground-subtle"
           strokeWidth={1.5}
         />
         <Input
-          className={`h-7 rounded-md border-input-border/60 pl-8 text-ui-caption ${keyLabel !== null ? "pr-14 font-mono text-brand" : "pr-8"}`}
+          className={`h-9 rounded-md border-input-border/60 pl-9 text-ui-base ${keyLabel !== null ? "pr-16 font-mono text-brand" : "pr-9"}`}
           placeholder={
             keySearch.armed
               ? intl.formatMessage({ id: "settings.shortcuts.keySearchPlaceholder" })
@@ -58,7 +58,7 @@ export function ShortcutSearchBar({
             className="absolute right-9 top-1/2 -translate-y-1/2 rounded-sm p-0.5 text-foreground-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
             onClick={keySearch.clear}
           >
-            <X className="size-3.5" />
+            <X className="size-4.5" />
           </button>
         ) : null}
         <button
@@ -76,7 +76,7 @@ export function ShortcutSearchBar({
             keySearch.toggle();
           }}
         >
-          <Keyboard className="size-3.5" strokeWidth={1.5} />
+          <Keyboard className="size-4.5" strokeWidth={1.5} />
         </button>
       </div>
       {actions}
