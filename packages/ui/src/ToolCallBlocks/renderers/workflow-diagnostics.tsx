@@ -90,7 +90,7 @@ export function WorkflowDiagnosticsSection({
         </span>
       </div>
       <p
-        className="text-ui-sm text-foreground-subtle"
+        className="[font-size:inherit] text-foreground-subtle"
         data-testid="workflow-compiler-feedback-lede"
       >
         {intl.formatMessage({ id: workflowFeedbackLedeMessageId(saved) })}
@@ -101,19 +101,19 @@ export function WorkflowDiagnosticsSection({
           className="flex items-start gap-2 text-ui-base"
           data-testid="workflow-compiler-feedback-line"
         >
-          <code className="shrink-0 rounded-sm bg-surface px-1.5 py-0.5 font-mono text-ui-xs text-foreground-subtle">
+          <code className="shrink-0 rounded-sm bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-foreground-subtle">
             L{diagnostic.line}:C{diagnostic.column}
           </code>
           <span className="min-w-0 flex-1 whitespace-pre-wrap break-words text-foreground">
             {diagnostic.message}
           </span>
-          <code className="shrink-0 font-mono text-ui-xs text-foreground-subtlest">
+          <code className="shrink-0 font-mono text-[0.9em] text-foreground-subtlest">
             {codeLabel(diagnostic.code)}
           </code>
         </div>
       ))}
       {truncated ? (
-        <p className="text-ui-xs text-foreground-subtle">
+        <p className="[font-size:inherit] text-foreground-subtle">
           {intl.formatMessage({ id: "chat.toolCall.workflow.truncated" })}
         </p>
       ) : null}

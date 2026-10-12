@@ -169,7 +169,7 @@ function GetWorkflowRunBody({
       */}
       {display.health?.pendingQuestionsKnown === false ? (
         <p
-          className="break-words text-ui-sm text-warning"
+          className="break-words [font-size:inherit] text-warning"
           data-testid="workflow-run-questions-unknown"
         >
           {intl.formatMessage({ id: "chat.toolCall.workflow.getRun.questionsUnknown" })}
@@ -257,12 +257,12 @@ function GetWorkflowRunBody({
         </pre>
       ) : null}
       {display.possiblyInterrupted ? (
-        <p className="text-ui-sm text-warning">
+        <p className="[font-size:inherit] text-warning">
           {intl.formatMessage({ id: "chat.toolCall.workflow.getRun.interruptedHint" })}
         </p>
       ) : null}
       {display.truncated ? (
-        <p className="text-ui-xs text-foreground-subtle">
+        <p className="[font-size:inherit] text-foreground-subtle">
           {/* 这张卡被裁掉的是花名册 / 阶段 / 日志的行，不是诊断——共用 create_workflow 的
               「省略了部分诊断」会说错是什么被省略了。 */}
           {intl.formatMessage({ id: "chat.toolCall.workflow.getRun.truncated" })}

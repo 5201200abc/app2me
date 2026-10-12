@@ -695,7 +695,7 @@ export function PermissionDialog({
         <div className="flex flex-col gap-3 p-3">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-ui-base font-medium leading-tight text-foreground-subtle">
+              <p className="text-ui-base [font-weight:inherit] leading-tight text-foreground-subtle">
                 {intl.formatMessage({ id: "chat.permission.title" })}
               </p>
               <InteractionRequestOriginBadge origin={request.origin} />

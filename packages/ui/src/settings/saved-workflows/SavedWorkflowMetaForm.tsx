@@ -74,7 +74,7 @@ export function SavedWorkflowMetaForm({
           onChange={(event) => onDescriptionChange(event.target.value)}
         />
         {descriptionError ? (
-          <p className="text-ui-sm text-destructive">
+          <p className="[font-size:inherit] text-destructive">
             {intl.formatMessage({ id: "workflows.hub.detail.meta.descriptionRequired" })}
           </p>
         ) : null}
@@ -90,7 +90,7 @@ export function SavedWorkflowMetaForm({
           value={draft.whenToUse}
           onChange={(event) => onWhenToUseChange(event.target.value)}
         />
-        <p className="text-ui-sm text-foreground-subtle">
+        <p className="[font-size:inherit] text-foreground-subtle">
           {intl.formatMessage({ id: "workflows.hub.detail.whenToUse.help" })}
         </p>
       </div>
@@ -107,7 +107,7 @@ export function SavedWorkflowMetaForm({
         />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-ui-sm text-foreground-subtle">
+        <p className="[font-size:inherit] text-foreground-subtle">
           {intl.formatMessage({ id: "workflows.hub.detail.meta.note" })}
         </p>
         {dirty ? (

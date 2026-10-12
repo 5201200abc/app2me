@@ -214,7 +214,7 @@ function ScopedErrorFallback({
       >
         <AlertTriangleIcon className="size-4 shrink-0 text-destructive" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-ui-base font-medium text-foreground">
+          <p className="truncate text-ui-base [font-weight:inherit] text-foreground">
             {formatBoundaryMessage("appError.sectionTitle")}
           </p>
           <p className="truncate font-mono text-ui-base text-foreground-subtle">{errorSummary}</p>

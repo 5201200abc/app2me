@@ -29,7 +29,7 @@ export function WorkflowTruncatedNotice({
   if (shown >= total) return null;
   return (
     <p
-      className={cn("min-w-0 text-ui-xs text-foreground-subtlest", className)}
+      className={cn("min-w-0 [font-size:inherit] text-foreground-subtlest", className)}
       data-testid={testId}
     >
       {/* 两个数不加千分位：紧挨着的摘要行那一段（`{done}/{total} steps`）就是裸数字，

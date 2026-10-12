@@ -551,7 +551,7 @@ function AgentListRow({
           {showModelBadge ? <AgentBadge>{modelLabel}</AgentBadge> : null}
           <AgentBadge>{toolsLabel}</AgentBadge>
         </div>
-        <p className="mt-0.5 line-clamp-2 text-ui-sm text-foreground-subtle">
+        <p className="mt-0.5 line-clamp-2 [font-size:inherit] text-foreground-subtle">
           {getAgentDescription(agent, intl.formatMessage)}
         </p>
       </div>
@@ -1235,7 +1235,7 @@ function SubagentForm({
       </div>
 
       <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-card px-3 py-2.5">
-        <p className="min-w-0 text-ui-base font-medium text-foreground">
+        <p className="min-w-0 text-ui-base [font-weight:inherit] text-foreground">
           {intl.formatMessage({
             id: "settings.subagents.form.injectAgentsMd.label",
           })}

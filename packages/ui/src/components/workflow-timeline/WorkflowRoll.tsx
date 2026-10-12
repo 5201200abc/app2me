@@ -90,7 +90,7 @@ export function WorkflowRoll({
       })}
       {unlisted <= 0 ? null : (
         <p
-          className="col-span-2 mt-1.5 min-w-0 text-ui-xs text-foreground-subtlest"
+          className="col-span-2 mt-1.5 min-w-0 [font-size:inherit] text-foreground-subtlest"
           data-testid="workflow-roll-unlisted"
         >
           {intl.formatMessage(

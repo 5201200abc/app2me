@@ -56,7 +56,7 @@ export function ArtifactMetadataCard({
           )}
         </div>
         {note === undefined ? null : (
-          <p className="text-ui-sm text-foreground-subtle" data-testid="workflow-artifact-note">
+          <p className="[font-size:inherit] text-foreground-subtle" data-testid="workflow-artifact-note">
             {note}
           </p>
         )}
@@ -167,7 +167,7 @@ export function ArtifactNotice({
       </p>
       {detail === undefined ? null : (
         <p
-          className="max-w-full truncate font-mono text-ui-xs text-foreground-subtlest"
+          className="max-w-full truncate font-mono [font-size:inherit] text-foreground-subtlest"
           title={detail}
         >
           {detail}

@@ -53,7 +53,7 @@ export function WorkflowRunQuestionRow({
         <span className="whitespace-pre-wrap break-words">{question.question}</span>
         {question.context === undefined ? null : (
           <p
-            className="mt-0.5 whitespace-pre-wrap break-words text-ui-xs opacity-80"
+            className="mt-0.5 whitespace-pre-wrap break-words [font-size:inherit] opacity-80"
             data-testid="workflow-run-question-context"
           >
             {question.context}

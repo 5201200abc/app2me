@@ -273,7 +273,7 @@ function WorkflowArtifactView({
         </div>
         {/* 作者写的说明（用户语言）；缺席即整行不渲染。 */}
         {artifact.description === undefined ? null : (
-          <p className="mt-1.5 text-ui-sm text-foreground-subtle">{artifact.description}</p>
+          <p className="mt-1.5 [font-size:inherit] text-foreground-subtle">{artifact.description}</p>
         )}
       </header>
 

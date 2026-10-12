@@ -138,7 +138,7 @@ export function ResumeWorkflowRunToolCallBlock(context: ToolCallBlockRenderConte
       );
     }
     return (
-      <p className="mb-2 rounded-lg border border-border bg-panel px-4 py-3 text-ui-sm leading-5 text-foreground-subtle">
+      <p className="mb-2 rounded-lg border border-border bg-panel px-4 py-3 [font-size:inherit] leading-5 text-foreground-subtle">
         {hintLabel}
       </p>
     );

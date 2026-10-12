@@ -314,7 +314,7 @@ function WorkflowRunSettingsForm({
         onChange={(bound) => updateDraft({ ...draft, bound })}
       />
       <p
-        className="text-ui-sm text-foreground-subtle"
+        className="[font-size:inherit] text-foreground-subtle"
         data-testid="workflow-run-settings-consequence"
       >
         {format(workflowRunSettingsConsequenceId(run.status, change))}

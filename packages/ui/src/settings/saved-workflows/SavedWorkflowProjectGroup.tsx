@@ -404,7 +404,7 @@ export function SavedWorkflowProjectGroup({
       ) : null}
 
       {state.error ? (
-        <p className="mt-4 text-ui-sm text-destructive">
+        <p className="mt-4 [font-size:inherit] text-destructive">
           {intl.formatMessage({ id: "workflows.hub.loadError" }, { error: state.error })}
         </p>
       ) : null}
@@ -414,7 +414,7 @@ export function SavedWorkflowProjectGroup({
           data-workflows-invalid="true"
           className="mt-4 space-y-0.5 rounded-lg border border-warning/40 px-2.5 py-2"
         >
-          <p className="text-ui-sm text-warning">
+          <p className="[font-size:inherit] text-warning">
             {intl.formatMessage(
               { id: invalidCount === 1 ? "workflows.hub.invalidOne" : "workflows.hub.invalid" },
               { count: String(invalidCount) },
@@ -423,7 +423,7 @@ export function SavedWorkflowProjectGroup({
           {state.invalid.map((entry) => (
             <p
               key={entry.path}
-              className="min-w-0 truncate font-mono text-ui-xs text-foreground-subtlest"
+              className="min-w-0 truncate font-mono [font-size:inherit] text-foreground-subtlest"
               title={entry.reason}
             >
               {entry.path} — {entry.reason}

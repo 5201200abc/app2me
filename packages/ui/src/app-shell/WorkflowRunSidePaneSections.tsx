@@ -372,7 +372,7 @@ export const WorkflowRunResultSections = memo(function WorkflowRunResultSections
           <div className="text-ui-base text-foreground">
             {intl.formatMessage({ id: "chat.toolCall.workflow.run.untracked.title" })}
           </div>
-          <p className="mt-1 text-ui-xs text-foreground-subtle">
+          <p className="mt-1 [font-size:inherit] text-foreground-subtle">
             {intl.formatMessage({ id: "chat.toolCall.workflow.run.untracked.body" })}
           </p>
         </div>

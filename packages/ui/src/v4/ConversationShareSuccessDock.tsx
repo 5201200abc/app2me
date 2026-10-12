@@ -52,10 +52,10 @@ export function ConversationShareSuccessDock({
         >
           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
           <div className="min-w-0">
-            <p className="text-ui-base font-medium text-foreground">
+            <p className="text-ui-base [font-weight:inherit] text-foreground">
               {intl.formatMessage({ id: "conversationShare.result.title" })}
             </p>
-            <p className="mt-1 text-ui-sm leading-4 text-foreground-subtle">
+            <p className="mt-1 [font-size:inherit] leading-4 text-foreground-subtle">
               {intl.formatMessage({ id: "conversationShare.result.description" })}
             </p>
           </div>
@@ -95,7 +95,7 @@ export function ConversationShareSuccessDock({
               { count: warnings.issueCount },
             )}
           </summary>
-          <ul className="mt-2 grid gap-1.5 text-ui-sm leading-4">
+          <ul className="mt-2 grid gap-1.5 [font-size:inherit] leading-4">
             {warnings.issues.map((issue, index) => (
               <li key={`${issue.code}-${issue.rowId ?? "global"}-${index}`}>
                 {intl.formatMessage(
@@ -116,7 +116,7 @@ export function ConversationShareSuccessDock({
             ))}
           </ul>
           {warnings.omittedIssueCount ? (
-            <p className="mt-2 text-ui-xs text-foreground-subtle">
+            <p className="mt-2 [font-size:inherit] text-foreground-subtle">
               {intl.formatMessage(
                 { id: "conversationShare.issue.more" },
                 { count: warnings.omittedIssueCount },

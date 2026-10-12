@@ -214,7 +214,7 @@ export function WorkflowRunHealthLine({
         </div>
       )}
       {leftover === undefined ? null : (
-        <p className="break-words text-ui-sm text-warning" data-testid="workflow-run-leftover">
+        <p className="break-words [font-size:inherit] text-warning" data-testid="workflow-run-leftover">
           {intl.formatMessage(
             { id: `${I18N_PREFIX}health.${leftover === 1 ? "leftoverOne" : "leftover"}` },
             { count: leftover },

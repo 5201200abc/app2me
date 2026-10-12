@@ -393,7 +393,7 @@ export function SavedWorkflowDetailView({
               <h2 className="text-ui-base font-medium leading-5 text-foreground-subtle">
                 {intl.formatMessage({ id: "workflows.hub.detail.script" })}
               </h2>
-              <p className="text-ui-sm text-foreground-subtle">
+              <p className="[font-size:inherit] text-foreground-subtle">
                 {intl.formatMessage({ id: "workflows.hub.detail.script.note" })}
               </p>
             </div>

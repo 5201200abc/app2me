@@ -59,7 +59,7 @@ const STALL_ICON = <Hourglass className="size-4 shrink-0 text-foreground-subtle"
 /** 展开体里的一个 `label: value` 事实行（stall 的等待时长 / 原因 / 并发数）。 */
 function factLine(label: string, value: string, key: string) {
   return (
-    <p key={key} className="text-ui-sm text-foreground-subtle">
+    <p key={key} className="[font-size:inherit] text-foreground-subtle">
       <span className="text-foreground-subtlest">{label}</span> {value}
     </p>
   );
@@ -210,7 +210,7 @@ export function WorkflowNotificationToolRow({
               <p className={`${PANEL_CLASS} text-foreground-subtle`}>{notification.context}</p>
             </section>
           ) : null}
-          {waited ? <p className="text-ui-sm text-foreground-subtle">{waited}</p> : null}
+          {waited ? <p className="[font-size:inherit] text-foreground-subtle">{waited}</p> : null}
           {openRunLink}
         </div>
       );

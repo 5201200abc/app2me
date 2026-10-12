@@ -183,7 +183,7 @@ export function SavedWorkflowRunHistory({
           );
         })}
       </div>
-      <p className="text-ui-sm text-foreground-subtle">
+      <p className="[font-size:inherit] text-foreground-subtle">
         {intl.formatMessage({ id: "workflows.hub.history.note" })}
       </p>
     </div>

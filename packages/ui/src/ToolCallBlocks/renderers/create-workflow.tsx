@@ -385,7 +385,7 @@ export function CreateWorkflowToolCallBlock(context: ToolCallBlockRenderContext)
             ) : null}
 
             {graph?.truncated === true ? (
-              <p className="text-ui-xs text-foreground-subtlest">
+              <p className="[font-size:inherit] text-foreground-subtlest">
                 {intl.formatMessage({ id: "chat.toolCall.workflow.graph.truncated" })}
               </p>
             ) : null}

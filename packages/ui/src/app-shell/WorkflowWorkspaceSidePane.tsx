@@ -61,10 +61,10 @@ function WorkspaceNotStarted() {
       <span className="mb-2.5 flex size-14 items-center justify-center rounded-full bg-surface text-foreground-subtlest">
         <HourglassIcon className="size-6" />
       </span>
-      <p className="text-ui-base font-medium text-foreground">
+      <p className="text-ui-base [font-weight:inherit] text-foreground">
         {intl.formatMessage({ id: "chat.toolCall.workflow.script.notStarted.title" })}
       </p>
-      <p className="max-w-[260px] text-ui-sm leading-normal text-foreground-subtle">
+      <p className="max-w-[260px] [font-size:inherit] leading-normal text-foreground-subtle">
         {intl.formatMessage({ id: "chat.toolCall.workflow.script.notStarted.body" })}
       </p>
     </div>
@@ -261,7 +261,7 @@ const WorkflowWorkspaceContent = memo(function WorkflowWorkspaceContent({
         ))}
         {workspace.truncated ? (
           <p
-            className="px-2 pt-3 text-center text-ui-xs text-foreground-subtlest"
+            className="px-2 pt-3 text-center [font-size:inherit] text-foreground-subtlest"
             data-testid="workflow-workspace-truncated"
           >
             {format(

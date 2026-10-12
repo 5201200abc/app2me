@@ -226,7 +226,7 @@ export function ListSavedWorkflowsToolCallBlock(context: ToolCallBlockRenderCont
               )}
             </div>
             {workflow.description === undefined ? null : (
-              <p className="min-w-0 whitespace-pre-wrap break-words text-ui-sm text-foreground-subtlest">
+              <p className="min-w-0 whitespace-pre-wrap break-words [font-size:inherit] text-foreground-subtlest">
                 {workflow.description}
               </p>
             )}
@@ -246,16 +246,16 @@ export function ListSavedWorkflowsToolCallBlock(context: ToolCallBlockRenderCont
         ))}
 
         {result.workflows.length === 0 ? (
-          <p className="text-ui-sm text-foreground-subtlest">{emptyLabel}</p>
+          <p className="[font-size:inherit] text-foreground-subtlest">{emptyLabel}</p>
         ) : null}
 
         {result.invalid.length === 0 ? null : (
           <div className="space-y-0.5 rounded-lg border border-warning/40 px-2.5 py-2">
-            <p className="text-ui-sm text-warning">{invalidLabel}</p>
+            <p className="[font-size:inherit] text-warning">{invalidLabel}</p>
             {result.invalid.map((entry) => (
               <p
                 key={entry.path}
-                className="min-w-0 truncate font-mono text-ui-xs text-foreground-subtlest"
+                className="min-w-0 truncate font-mono [font-size:inherit] text-foreground-subtlest"
                 title={entry.reason ?? entry.path}
               >
                 {entry.path}

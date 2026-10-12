@@ -402,7 +402,7 @@ const WorkflowRunContent = memo(function WorkflowRunContent({
         />
       ) : (
         <p
-          className="flex-1 px-4 py-3 text-ui-xs text-foreground-subtle"
+          className="flex-1 px-4 py-3 [font-size:inherit] text-foreground-subtle"
           data-testid="workflow-run-graph-unavailable"
         >
           {intl.formatMessage({ id: "chat.toolCall.workflow.run.graph.unavailable" })}

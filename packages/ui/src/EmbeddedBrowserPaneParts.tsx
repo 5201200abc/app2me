@@ -260,7 +260,7 @@ export function BrowserLoadErrorState({
             id: isCertificateError ? "browser.loadError.certTitle" : "browser.loadError.title",
           })}
         </h3>
-        <p className="mt-2 font-mono text-ui-sm break-all text-foreground-subtlest">
+        <p className="mt-2 font-mono [font-size:inherit] break-all text-foreground-subtlest">
           {errorMessage}
         </p>
         {isCertificateError ? (
@@ -300,7 +300,7 @@ export function BrowserGuestFailureState({
         <p className="mt-2 text-ui-base text-foreground-subtle">
           {formatMessage({ id: "browser.guestFailed.description" })}
         </p>
-        <p className="mt-2 font-mono text-ui-sm text-foreground-subtlest">
+        <p className="mt-2 font-mono [font-size:inherit] text-foreground-subtlest">
           {formatMessage(
             { id: "browser.guestFailed.detail" },
             { exitCode: guestFailure.exitCode, reason: guestFailure.reason },

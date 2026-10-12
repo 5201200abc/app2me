@@ -106,7 +106,7 @@ export function ResolveWorkflowQuestionToolCallBlock(context: ToolCallBlockRende
           <section className="space-y-1.5">
             <h4 className="text-ui-sm font-medium text-foreground-subtlest">{questionIdHeading}</h4>
             {/* qid 是不透明标识键 → mono。 */}
-            <code className="block break-all rounded-lg border border-border bg-panel px-4 py-2 font-mono text-ui-sm text-foreground-subtle">
+            <code className="block break-all rounded-lg border border-border bg-panel px-4 py-2 font-mono text-[0.9em] text-foreground-subtle">
               {questionId}
             </code>
           </section>

@@ -86,7 +86,7 @@ export function SwitchModeToolCallBlock(context: ToolCallBlockRenderContext) {
             </div>
             {planFilePath ? (
               <code
-                className="min-w-0 truncate text-ui-sm text-foreground-subtlest"
+                className="min-w-0 truncate text-[0.9em] text-foreground-subtlest"
                 title={planFilePath}
               >
                 {getPlanFileLabel(planFilePath)}

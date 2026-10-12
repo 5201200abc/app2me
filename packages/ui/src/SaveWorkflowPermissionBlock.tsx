@@ -142,7 +142,7 @@ export function SaveWorkflowPermissionBlock({ request }: { request: MyCodePermis
 
   return (
     <div className="space-y-3" data-save-workflow-permission-block="true">
-      <p className="text-ui-base font-medium leading-5 text-foreground">{title}</p>
+      <p className="text-ui-base [font-weight:inherit] leading-5 text-foreground">{title}</p>
 
       <div className="flex min-w-0 items-center gap-2">
         <Save className="size-4 shrink-0 text-foreground-subtle" />
@@ -154,7 +154,7 @@ export function SaveWorkflowPermissionBlock({ request }: { request: MyCodePermis
 
       {input.overwrite ? (
         <p
-          className="rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-2 text-ui-sm text-foreground-subtle"
+          className="rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-2 [font-size:inherit] text-foreground-subtle"
           data-workflow-overwrite-hint="true"
         >
           {overwriteHint}
@@ -185,7 +185,7 @@ export function SaveWorkflowPermissionBlock({ request }: { request: MyCodePermis
 
       {input.args.length === 0 ? null : (
         <div className="space-y-1.5">
-          <p className="text-ui-sm font-medium text-foreground-subtle">
+          <p className="[font-size:inherit] [font-weight:inherit] text-foreground-subtle">
             {intl.formatMessage({ id: "chat.permission.workflow.save.args" })}
           </p>
           <WorkflowArgsTable args={input.args} />

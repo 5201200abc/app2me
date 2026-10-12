@@ -119,7 +119,7 @@ export function ConversationSharePermissionPicker({
           <span className="flex size-5 shrink-0 items-center justify-center">
             <Info className="size-4" aria-hidden="true" />
           </span>
-          <p className="min-w-0 flex-1 text-ui-sm leading-4">
+          <p className="min-w-0 flex-1 [font-size:inherit] leading-4">
             {intl.formatMessage({ id: "conversationShare.publicWarning" })}
           </p>
         </div>

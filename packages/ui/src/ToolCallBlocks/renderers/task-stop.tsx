@@ -174,7 +174,7 @@ export function TaskStopToolCallBlock(context: ToolCallBlockRenderContext) {
           ) : null}
         </dl>
         {detailsTruncated ? (
-          <p className="mt-3 text-ui-xs text-foreground-subtle">
+          <p className="mt-3 [font-size:inherit] text-foreground-subtle">
             {intl.formatMessage({ id: "chat.toolCall.taskStop.truncated" })}
           </p>
         ) : null}

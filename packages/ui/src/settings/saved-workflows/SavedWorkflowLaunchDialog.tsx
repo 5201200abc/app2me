@@ -164,7 +164,7 @@ export function SavedWorkflowLaunchDialog({
             </span>
           </DialogTitle>
           {entry?.description ? (
-            <p className="text-ui-sm text-foreground-subtle">{entry.description}</p>
+            <p className="[font-size:inherit] text-foreground-subtle">{entry.description}</p>
           ) : null}
         </DialogHeader>
         <form
@@ -180,7 +180,7 @@ export function SavedWorkflowLaunchDialog({
                 {intl.formatMessage({ id: "workflows.hub.launch.target" })}
               </span>
               {noLocalProject ? (
-                <p className="text-ui-sm text-foreground-subtle">
+                <p className="[font-size:inherit] text-foreground-subtle">
                   {intl.formatMessage({ id: "workflows.hub.launch.noLocalProject" })}
                 </p>
               ) : (
@@ -226,7 +226,7 @@ export function SavedWorkflowLaunchDialog({
                       ) : null}
                     </div>
                     {field.description ? (
-                      <p className="text-ui-sm text-foreground-subtle">{field.description}</p>
+                      <p className="[font-size:inherit] text-foreground-subtle">{field.description}</p>
                     ) : null}
                   </div>
                   {field.type === "boolean" ? (
@@ -261,7 +261,7 @@ export function SavedWorkflowLaunchDialog({
                     onChange={(event) => updateField(field.name, event.target.value)}
                   />
                 )}
-                {errorText ? <p className="text-ui-sm text-destructive">{errorText}</p> : null}
+                {errorText ? <p className="[font-size:inherit] text-destructive">{errorText}</p> : null}
               </div>
             );
           })}
@@ -278,7 +278,7 @@ export function SavedWorkflowLaunchDialog({
               data-testid={TID_WORKFLOW_LAUNCH_ERROR}
               className="flex flex-col gap-1.5 rounded-lg border border-destructive/40 px-3 py-2.5"
             >
-              <p className="text-ui-sm font-medium text-destructive">
+              <p className="[font-size:inherit] [font-weight:inherit] text-destructive">
                 {intl.formatMessage({ id: `workflows.hub.launch.error.${error.reason}` })}
               </p>
               {error.message ? (

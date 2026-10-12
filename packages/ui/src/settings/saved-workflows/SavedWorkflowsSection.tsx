@@ -304,7 +304,7 @@ export function SavedWorkflowsSection({
           >
             <div className="flex translate-y-2 flex-col items-center gap-5">
               <div className="flex flex-col items-center gap-1.5 text-center">
-                <p className="text-ui-base font-medium leading-5 text-foreground-subtlest">
+                <p className="text-ui-base [font-weight:inherit] leading-5 text-foreground-subtlest">
                   {intl.formatMessage({ id: "workflows.hub.empty.title" })}
                 </p>
                 <p className="max-w-[420px] text-ui-base leading-5 text-foreground-subtlest">

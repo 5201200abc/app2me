@@ -138,7 +138,7 @@ export function SavedWorkflowArgsTable({
               </Button>
             </div>
             {error ? (
-              <p className="mt-1 text-ui-sm text-destructive">
+              <p className="mt-1 [font-size:inherit] text-destructive">
                 {intl.formatMessage({ id: `workflows.hub.detail.args.error.${error}` })}
               </p>
             ) : null}

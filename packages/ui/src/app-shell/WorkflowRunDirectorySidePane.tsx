@@ -231,7 +231,7 @@ const WorkflowRunDirectoryContents = memo(function WorkflowRunDirectoryContents(
             {directory.truncated ? (
               <p
                 data-testid="workflow-run-directory-truncated"
-                className="px-3 pt-4 text-ui-sm text-foreground-subtlest"
+                className="px-3 pt-4 [font-size:inherit] text-foreground-subtlest"
               >
                 {intl.formatMessage(
                   { id: "workflowDirectory.truncated" },

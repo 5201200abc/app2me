@@ -56,7 +56,7 @@ export function ArtifactPresetBody({
   if (artifact.spec === undefined) {
     return missingLabel === undefined ? null : (
       <p
-        className="text-ui-sm text-foreground-subtlest"
+        className="[font-size:inherit] text-foreground-subtlest"
         data-testid="workflow-run-artifact-preset-missing"
       >
         {missingLabel}
@@ -67,7 +67,7 @@ export function ArtifactPresetBody({
   if (spec === undefined) {
     return invalidLabel === undefined ? null : (
       <p
-        className="text-ui-sm text-foreground-subtlest"
+        className="[font-size:inherit] text-foreground-subtlest"
         data-testid="workflow-run-artifact-preset-invalid"
       >
         {invalidLabel}

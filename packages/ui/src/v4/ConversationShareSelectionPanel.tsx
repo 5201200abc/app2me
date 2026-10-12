@@ -207,7 +207,7 @@ function ConversationShareSelectionPanelImpl({
                     );
                   })
                 ) : (
-                  <p className="px-2 py-4 text-ui-sm text-foreground-subtle">
+                  <p className="px-2 py-4 [font-size:inherit] text-foreground-subtle">
                     {intl.formatMessage({ id: "conversationShare.partial.empty" })}
                   </p>
                 )}

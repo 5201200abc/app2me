@@ -223,7 +223,7 @@ export const WorkspaceCardBody = memo(function WorkspaceCardBody({
             {format({ id: "chat.toolCall.workflow.script.result.empty" })}
           </p>
         ) : (
-          <ul className="max-h-[300px] overflow-auto py-1.5 font-mono text-ui-sm leading-[18px] text-foreground">
+          <ul className="max-h-[300px] overflow-auto py-1.5 font-mono [font-size:inherit] leading-[18px] text-foreground">
             {items.map((item, index) => (
               <li
                 className="flex gap-2.5 px-3 py-px"
@@ -244,7 +244,7 @@ export const WorkspaceCardBody = memo(function WorkspaceCardBody({
               </li>
             ))}
             {value.length > items.length ? (
-              <li className="px-3 pl-[46px] pt-1 text-ui-xs text-foreground-subtlest">
+              <li className="px-3 pl-[46px] pt-1 [font-size:inherit] text-foreground-subtlest">
                 {format(
                   { id: "chat.toolCall.workflow.script.result.more" },
                   { count: String(value.length - items.length) },

@@ -160,7 +160,7 @@ export function DeleteAllArchivedTasksButton({
       {resultMessage ? (
         <p
           role="status"
-          className="min-w-0 whitespace-pre-line break-words px-2 py-1 text-ui-sm text-foreground-subtle"
+          className="min-w-0 whitespace-pre-line break-words px-2 py-1 [font-size:inherit] text-foreground-subtle"
         >
           {resultMessage}
         </p>

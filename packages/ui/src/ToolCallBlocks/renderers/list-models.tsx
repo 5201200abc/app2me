@@ -350,7 +350,7 @@ export function ListModelsToolCallBlock(context: ToolCallBlockRenderContext) {
         ))}
 
         {result.truncated ? (
-          <p className="text-ui-sm text-foreground-subtlest">{truncatedLabel}</p>
+          <p className="[font-size:inherit] text-foreground-subtlest">{truncatedLabel}</p>
         ) : null}
       </div>
     );

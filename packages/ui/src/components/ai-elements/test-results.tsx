@@ -367,7 +367,7 @@ export type TestErrorMessageProps = HTMLAttributes<HTMLParagraphElement>;
 
 export const TestErrorMessage = ({ className, children, ...props }: TestErrorMessageProps) => (
   <p
-    className={cn("font-medium text-red-700 text-ui-base dark:text-red-400", className)}
+    className={cn("[font-weight:inherit] text-red-700 text-ui-base dark:text-red-400", className)}
     {...props}
   >
     {children}

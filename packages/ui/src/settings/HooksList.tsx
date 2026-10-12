@@ -208,7 +208,7 @@ function HookContent({
         <span className="truncate text-ui-base font-medium text-foreground">{event}</span>
         {trailingBadges}
       </div>
-      <p className="mt-1 truncate font-mono text-ui-sm text-foreground-subtle">{command}</p>
+      <p className="mt-1 truncate font-mono [font-size:inherit] text-foreground-subtle">{command}</p>
     </>
   );
 }

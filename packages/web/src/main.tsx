@@ -301,7 +301,7 @@ function WebBootstrapErrorScreen({ message }: { message: string }) {
               {/^zh\b/i.test(navigator.language) ? "Web 启动失败" : "Web bootstrap failed"}
             </h1>
           </div>
-          <p className="mt-2 break-all text-ui-xs/relaxed text-foreground-subtle">{message}</p>
+          <p className="mt-2 break-all [font-size:inherit]/relaxed text-foreground-subtle">{message}</p>
           <button
             type="button"
             className="mt-4 rounded-lg border border-border bg-surface px-3 py-2 text-ui-xs text-foreground-subtle hover:bg-surface-hover"

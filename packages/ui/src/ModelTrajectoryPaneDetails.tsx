@@ -22,7 +22,7 @@ export function ContentPartView({
       return null;
     }
     const content = (
-      <p className="whitespace-pre-wrap break-words text-ui-sm leading-relaxed text-foreground">
+      <p className="whitespace-pre-wrap break-words [font-size:inherit] leading-relaxed text-foreground">
         {part.text}
       </p>
     );
@@ -35,7 +35,7 @@ export function ContentPartView({
     }
     return (
       <DetailSection label={intl.formatMessage({ id: "modelTrajectory.reasoning" })}>
-        <p className="whitespace-pre-wrap break-words font-mono text-ui-sm leading-relaxed text-foreground-subtle">
+        <p className="whitespace-pre-wrap break-words font-mono [font-size:inherit] leading-relaxed text-foreground-subtle">
           {part.text}
         </p>
       </DetailSection>

@@ -39,7 +39,7 @@ export function AskQuestionToolCallBlock(context: ToolCallBlockRenderContext) {
         <div className="ml-2 space-y-2 border-l border-border pl-3.5">
           {data.questions.map((question) => (
             <div key={question.id} className="space-y-1">
-              <p className="text-ui-base font-medium leading-5 text-foreground">
+              <p className="text-ui-base [font-weight:inherit] leading-5 text-foreground">
                 {question.question}
               </p>
               <p className="text-ui-base leading-5 text-foreground-subtle">

@@ -183,12 +183,12 @@ export const ContextContentHeader = ({
       {children ?? (
         <>
           <div className="flex items-center justify-between gap-3">
-            <p className="text-ui-base font-medium text-foreground-subtle">Context</p>
+            <p className="text-ui-base [font-weight:inherit] text-foreground-subtle">Context</p>
             {action}
           </div>
           <div className="border-t border-border" />
           <div className="flex items-center justify-between gap-3 text-ui-base text-foreground-subtle">
-            <p className="text-ui-lg font-medium text-foreground">{displayPct}</p>
+            <p className="text-ui-lg [font-weight:inherit] text-foreground">{displayPct}</p>
             <p>
               {used} / {total}
             </p>

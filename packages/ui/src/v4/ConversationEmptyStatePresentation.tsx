@@ -24,7 +24,7 @@ export function ConversationEmptyStatePresentation({
       <p
         data-v4-draft-greeting={greetingTestId === "v4-draft-greeting" ? "true" : undefined}
         data-testid={greetingTestId}
-        className="draft-welcome-title w-full px-4 text-center text-ui-xl font-semibold leading-snug text-foreground-subtle"
+        className="draft-welcome-title w-full px-4 text-center text-ui-xl [font-weight:inherit] leading-snug text-foreground-subtle"
       >
         {greeting}
       </p>

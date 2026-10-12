@@ -76,7 +76,7 @@ export function ListWorkflowRunsToolCallBlock(context: ToolCallBlockRenderContex
         <div className="mb-2 space-y-2">
           {rows}
           {listDisplay.truncated ? (
-            <p className="text-ui-xs text-foreground-subtle">
+            <p className="[font-size:inherit] text-foreground-subtle">
               {intl.formatMessage({ id: "chat.toolCall.workflow.listRuns.truncated" })}
             </p>
           ) : null}
@@ -134,7 +134,7 @@ function ListWorkflowRunsBody({ runs }: { runs: ToolCallListWorkflowRunsDisplay[
 
   if (runs.length === 0) {
     const emptyLabel = intl.formatMessage({ id: "chat.toolCall.workflow.listRuns.empty" });
-    return <p className="text-ui-sm text-foreground-subtlest">{emptyLabel}</p>;
+    return <p className="[font-size:inherit] text-foreground-subtlest">{emptyLabel}</p>;
   }
 
   return (

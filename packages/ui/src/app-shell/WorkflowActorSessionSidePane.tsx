@@ -32,7 +32,7 @@ function WorkflowActorNotStarted() {
       data-testid="workflow-actor-not-started"
     >
       <HourglassIcon className="size-8 text-foreground-subtlest" />
-      <p className="mt-3 text-ui-base font-medium text-foreground">
+      <p className="mt-3 text-ui-base [font-weight:inherit] text-foreground">
         {intl.formatMessage({ id: "chat.toolCall.workflow.run.actor.notStarted.title" })}
       </p>
       <p className="mt-1 text-ui-base text-foreground-subtle">

@@ -16,7 +16,7 @@ export function ModelTrajectoryErrorBlock({
         className="mt-0.5 size-4 shrink-0 text-destructive"
       />
       <div className="min-w-0 flex-1">
-        <p className="text-ui-base font-medium text-destructive">
+        <p className="text-ui-base [font-weight:inherit] text-destructive">
           {error.name}: {error.message}
         </p>
         {error.stack ? (

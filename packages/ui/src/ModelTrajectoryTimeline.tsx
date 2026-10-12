@@ -105,7 +105,7 @@ export function ModelTrajectoryTimeline({
         <li
           key={label}
           aria-hidden="true"
-          className="invisible col-start-1 row-start-1 h-0 overflow-hidden whitespace-nowrap font-mono text-ui-sm"
+          className="invisible col-start-1 row-start-1 h-0 overflow-hidden whitespace-nowrap font-mono [font-size:inherit]"
         >
           {label}
         </li>

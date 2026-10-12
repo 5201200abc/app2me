@@ -57,7 +57,7 @@ export function CommandCard({
             <span className="text-ui-base text-foreground-subtlest">{command.argumentHint}</span>
           ) : null}
         </div>
-        <p className="mt-0.5 line-clamp-2 text-ui-sm text-foreground-subtle">
+        <p className="mt-0.5 line-clamp-2 [font-size:inherit] text-foreground-subtle">
           {command.description || intl.formatMessage({ id: "settings.commands.noDescription" })}
         </p>
       </div>

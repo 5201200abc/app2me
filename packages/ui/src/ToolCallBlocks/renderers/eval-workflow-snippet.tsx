@@ -219,7 +219,7 @@ function SnippetBody({
         </details>
       ) : null}
       {display?.truncated ? (
-        <p className="text-ui-xs text-foreground-subtle">
+        <p className="[font-size:inherit] text-foreground-subtle">
           {intl.formatMessage({ id: "chat.toolCall.workflow.truncated" })}
         </p>
       ) : null}
@@ -255,7 +255,7 @@ function SnippetTextPanel({
         </CodeBlock>
       </div>
       {truncated ? (
-        <p className="mt-1 text-ui-xs text-foreground-subtle">
+        <p className="mt-1 [font-size:inherit] text-foreground-subtle">
           {intl.formatMessage({ id: "chat.toolCall.workflow.truncated" })}
         </p>
       ) : null}

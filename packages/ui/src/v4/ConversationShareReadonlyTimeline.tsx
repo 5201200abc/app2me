@@ -491,7 +491,7 @@ const ArtifactPresentation = memo(function ArtifactPresentation({
           )}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="truncate text-ui-base font-medium leading-5">{row.displayName}</p>
+          <p className="truncate text-ui-base [font-weight:inherit] leading-5">{row.displayName}</p>
           <p className="truncate text-ui-base leading-5 text-foreground-subtlest">
             {typeLabel} · {formatAttachmentSize(row.sizeBytes)}
           </p>

@@ -1686,7 +1686,7 @@ export function AutomationsSection({
                   className="flex h-[226px] w-full items-center justify-center rounded-2xl border border-card-border bg-background px-4"
                 >
                   <div className="flex translate-y-2 flex-col items-center gap-5">
-                    <p className="text-ui-base font-medium leading-5 text-foreground-subtlest">
+                    <p className="text-ui-base [font-weight:inherit] leading-5 text-foreground-subtlest">
                       {intl.formatMessage({ id: "automations.empty.title" })}
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-3">

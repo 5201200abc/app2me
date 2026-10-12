@@ -195,18 +195,18 @@ export function SaveWorkflowToolCallBlock(context: ToolCallBlockRenderContext) {
         )}
         {scopeValue === null ? null : (
           // 作用域行在落点之上。
-          <p className="flex min-w-0 items-baseline gap-2 text-ui-sm">
+          <p className="flex min-w-0 items-baseline gap-2 [font-size:inherit]">
             <span className="shrink-0 text-foreground-subtlest">{scopeLabel}</span>
             <span className="min-w-0 text-foreground-subtle">{scopeValue}</span>
           </p>
         )}
         {shadowingLabel === null ? null : (
-          <p className="min-w-0 whitespace-pre-wrap break-words text-ui-sm text-foreground-subtle">
+          <p className="min-w-0 whitespace-pre-wrap break-words [font-size:inherit] text-foreground-subtle">
             {shadowingLabel}
           </p>
         )}
         {saved.path === undefined ? null : (
-          <p className="flex min-w-0 items-baseline gap-2 text-ui-sm">
+          <p className="flex min-w-0 items-baseline gap-2 [font-size:inherit]">
             <span className="shrink-0 text-foreground-subtlest">{pathLabel}</span>
             <span className="min-w-0 truncate font-mono text-foreground-subtle" title={saved.path}>
               {saved.path}
@@ -214,7 +214,7 @@ export function SaveWorkflowToolCallBlock(context: ToolCallBlockRenderContext) {
           </p>
         )}
         {saved.whenToUse === undefined ? null : (
-          <p className="flex min-w-0 items-baseline gap-2 text-ui-sm">
+          <p className="flex min-w-0 items-baseline gap-2 [font-size:inherit]">
             <span className="shrink-0 text-foreground-subtlest">{whenToUseLabel}</span>
             <span className="min-w-0 whitespace-pre-wrap break-words text-foreground-subtle">
               {saved.whenToUse}

@@ -98,7 +98,7 @@ export function SavedWorkflowMoveDialog({
               {intl.formatMessage({ id: "workflows.hub.detail.projectColumn" })}
             </span>
             {noTargets ? (
-              <p className="text-ui-sm text-foreground-subtle">
+              <p className="[font-size:inherit] text-foreground-subtle">
                 {intl.formatMessage({ id: "workflows.hub.moveDialog.noLocalProject" })}
               </p>
             ) : (

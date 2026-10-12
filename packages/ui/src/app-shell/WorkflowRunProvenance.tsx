@@ -80,7 +80,7 @@ export const WorkflowRunProvenance = memo(function WorkflowRunProvenance({
         )}
       </div>
       {amend === undefined && meta.description ? (
-        <p className="mt-1 min-w-0 text-ui-sm leading-5 text-foreground-subtle">
+        <p className="mt-1 min-w-0 [font-size:inherit] leading-5 text-foreground-subtle">
           {meta.description}
         </p>
       ) : null}

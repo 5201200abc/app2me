@@ -71,7 +71,7 @@ function WorkflowSavedSourceBadge({ saved }: { saved: WorkflowSavedSource }) {
 
       {saved.path === undefined ? null : (
         <p
-          className="min-w-0 truncate font-mono text-ui-xs text-foreground-subtlest"
+          className="min-w-0 truncate font-mono [font-size:inherit] text-foreground-subtlest"
           data-workflow-saved-path="true"
           title={saved.path}
         >
@@ -237,7 +237,7 @@ export function WorkflowPermissionBlock({
           与 lineage 行同族的一句次要事实，紧随其后、排在来源徽标之前。缺席即不留位置。 */}
       {maxConcurrency === undefined ? null : (
         <p
-          className="min-w-0 text-ui-xs text-foreground-subtlest"
+          className="min-w-0 [font-size:inherit] text-foreground-subtlest"
           data-testid="workflow-permission-max-concurrency"
         >
           {intl.formatMessage(
@@ -251,7 +251,7 @@ export function WorkflowPermissionBlock({
           而这一条更该说出口：批准的是让这些子代理跑在另一个模型上。主代理不受影响。 */}
       {describedSubagentModel === undefined ? null : (
         <p
-          className="min-w-0 text-ui-xs text-foreground-subtlest"
+          className="min-w-0 [font-size:inherit] text-foreground-subtlest"
           data-testid="workflow-permission-subagent-model"
           title={workflowSubagentModelTooltip(
             intl.formatMessage.bind(intl),

@@ -470,7 +470,7 @@ export function PluginStorePage({
                 {detailUpdatePending ? (
                   <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 py-2">
                     <div className="min-w-0">
-                      <p className="text-ui-base font-medium text-foreground">
+                      <p className="text-ui-base [font-weight:inherit] text-foreground">
                         {detailItem.installedMeta?.updateStatus === "update-available"
                           ? intl.formatMessage(
                               { id: "settings.plugins.detail.updateAvailable" },
@@ -478,7 +478,7 @@ export function PluginStorePage({
                             )
                           : intl.formatMessage({ id: "settings.plugins.detail.versionChanged" })}
                       </p>
-                      <p className="text-ui-xs text-foreground-subtle">
+                      <p className="[font-size:inherit] text-foreground-subtle">
                         {intl.formatMessage({
                           id: "settings.plugins.detail.updateNewSessionsNote",
                         })}

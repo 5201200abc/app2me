@@ -110,7 +110,7 @@ function ConversationShareSelectionDockImpl({
     >
       <p
         data-testid="conversation-share-selection-stage-hint"
-        className="p-3.5 text-ui-base font-medium leading-5"
+        className="p-3.5 text-ui-base [font-weight:inherit] leading-5"
       >
         {intl.formatMessage({ id: "conversationShare.partial.selectionStageHint" })}
       </p>
@@ -147,7 +147,7 @@ function ConversationShareSelectionDockImpl({
               {intl.formatMessage({ id: bulkActionMessageId })}
             </span>
           </div>
-          <p role="status" className="shrink-0 text-ui-sm leading-4 tabular-nums">
+          <p role="status" className="shrink-0 [font-size:inherit] leading-4 tabular-nums">
             {intl.formatMessage(
               { id: "conversationShare.partial.selectionCount" },
               { selected: selectedCount, total: totalCount },
@@ -186,7 +186,7 @@ function ConversationShareSelectionDockImpl({
                 >
                   <PopoverTitle className="text-ui-sm font-medium">{statusLabel}</PopoverTitle>
                   {!checking ? (
-                    <ul className="grid max-h-56 gap-2 overflow-y-auto text-ui-sm">
+                    <ul className="grid max-h-56 gap-2 overflow-y-auto [font-size:inherit]">
                       {[...blockingIssues, ...skippableWarnings, ...deferredIssues]
                         .slice(0, 5)
                         .map((issue, index) => (

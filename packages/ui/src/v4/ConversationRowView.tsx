@@ -155,7 +155,7 @@ const ArtifactRowView = memo(function ArtifactRowView({ row }: { row: ArtifactRo
         <FileIcon className="size-4 shrink-0 text-foreground-subtle" aria-hidden="true" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-ui-base text-foreground">{row.displayName}</p>
-          <p className="text-ui-sm text-foreground-subtle">
+          <p className="[font-size:inherit] text-foreground-subtle">
             {row.artifactType.toUpperCase()} · {row.sizeBytes} bytes
           </p>
         </div>

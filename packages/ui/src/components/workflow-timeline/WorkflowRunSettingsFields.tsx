@@ -71,7 +71,7 @@ export function WorkflowRunSettingsModelField({
     return (
       <div className="flex flex-col gap-1" data-testid="workflow-run-settings-model">
         <FieldLabel>{label}</FieldLabel>
-        <p className="text-ui-sm text-foreground-subtle">
+        <p className="[font-size:inherit] text-foreground-subtle">
           {intl.formatMessage({ id: "chat.toolCall.workflow.run.settings.model.noCatalog" })}
         </p>
       </div>

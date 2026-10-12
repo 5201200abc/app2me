@@ -536,7 +536,7 @@ export function GitPane({
         ) : (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
             <FileTextIcon className="size-8 text-foreground-subtlest" />
-            <p className="mt-3 text-ui-base font-medium text-foreground">{emptyStateCopy.title}</p>
+            <p className="mt-3 text-ui-base [font-weight:inherit] text-foreground">{emptyStateCopy.title}</p>
             <p className="mt-1 text-ui-base text-foreground-subtle">{emptyStateCopy.description}</p>
           </div>
         )}

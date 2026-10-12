@@ -22,7 +22,7 @@ export function WorkflowCardMetaLine({
 }) {
   return (
     <p
-      className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 text-ui-sm"
+      className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 [font-size:inherit]"
       {...{ [`data-workflow-card-${marker}`]: "true" }}
       {...(flag === undefined ? {} : { [`data-workflow-card-${marker}-${flag}`]: "true" })}
     >

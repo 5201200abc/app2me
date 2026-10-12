@@ -227,7 +227,7 @@ function ConversationTurnNavigatorImpl({
                     className="w-80 max-w-[calc(100vw-2rem)] border border-popover-border bg-popover p-3 text-popover-foreground shadow-lg"
                   >
                     <div className="space-y-2">
-                      <p className="line-clamp-2 whitespace-pre-line text-ui-base font-medium leading-5">
+                      <p className="line-clamp-2 whitespace-pre-line text-ui-base [font-weight:inherit] leading-5">
                         {item.userPreview}
                       </p>
                       <p
