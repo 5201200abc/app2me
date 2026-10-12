@@ -96,7 +96,17 @@ export const projectionRewind = {
         this.hookRowIdByInvocationId.delete(hookInvocationId);
       }
     }
-    return [{ op: "row.removed", fromRowId }];
+    return [
+      { op: "row.removed", fromRowId },
+      ...(this.snapshot.usage.generation
+        ? [
+            {
+              op: "state.updated" as const,
+              patch: { usage: { ...this.snapshot.usage, generation: null } },
+            },
+          ]
+        : []),
+    ];
   },
   /** messageId → rowId 反查（messageIdByRowId 的逆向线性扫描；行数有界，无需额外索引）。 */
   rowIdForMessageId(this: ProjectionEngine, messageId: string): number | null {

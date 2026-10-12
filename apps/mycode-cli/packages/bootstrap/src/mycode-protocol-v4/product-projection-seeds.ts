@@ -184,6 +184,7 @@ export const projectionSeeds = {
       this.snapshot = {
         ...this.snapshot,
         usage: {
+          ...current,
           contextWindow: currentContextWindow
             ? {
                 ...currentContextWindow,
@@ -216,6 +217,7 @@ export const projectionSeeds = {
     this.snapshot = {
       ...this.snapshot,
       usage: {
+        ...current,
         contextWindow:
           seededContextWindow.maxTokens === null
             ? null

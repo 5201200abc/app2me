@@ -1,5 +1,11 @@
 /** English translations */
 const enUS: Record<string, string> = {
+  "chat.toolbar.tps.unavailable":
+    "Waiting for output and timing; t/s updates as streamed content arrives.",
+  "chat.toolbar.tps.estimated":
+    "Live request average: token counts estimated from text, reasoning and tool arguments; corrected with provider counts at completion.",
+  "chat.toolbar.tps.measured":
+    "Current request average output tokens per second, including reasoning; excludes time to first content and tool execution.",
   "chat.toolbar.strength.choose": "Effort Level",
   "chat.toolbar.strength.reset": "Reset to default strength",
 

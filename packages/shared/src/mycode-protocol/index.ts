@@ -30,6 +30,10 @@ export {
 import { executionOutputPreviewSchema } from "../execution-output-preview.js";
 import { z } from "zod";
 export * from "../process-diagnostic.js";
+export {
+  generationMeasurementSchema,
+  type GenerationMeasurement,
+} from "../mycode-protocol-v4/generation-speed.js";
 import { errorAttributionSchema } from "../mycode-protocol-v4/snapshot.js";
 import { modelSelectionSchema } from "../model-selection.js";
 import { completeModelPropertiesDataSchema } from "../model-config.js";

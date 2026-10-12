@@ -2,6 +2,7 @@ import { SessionEventType } from "@mycode/contracts";
 
 import { isMyCodeModelRetryRecoveryProgressPayload } from "@mycode/shared";
 import type { ConversationDelta } from "@mycode/shared/mycode-protocol-v4";
+import { projectStreamingGenerationSpeed } from "./generation-speed.js";
 
 import { type CanonicalConversationFact } from "./event-normalizer.js";
 
@@ -33,7 +34,22 @@ export const projectionDispatch = {
           isMyCodeModelRetryRecoveryProgressPayload(
             event.payload as unknown as Record<string, unknown>,
           );
-        const streamingDeltas = this.onModelStreaming(fact);
+        const speedDeltas: ConversationDelta[] = [];
+        if (this.acceptsActiveModelEvent(event)) {
+          const previous = this.snapshot.usage.generation ?? null;
+          const generation = projectStreamingGenerationSpeed(
+            previous,
+            fact.stream,
+            this.ms(event),
+            event.sequenceNumber,
+          );
+          if (generation !== previous) {
+            const usage = { ...this.snapshot.usage, generation };
+            this.snapshot = { ...this.snapshot, usage };
+            speedDeltas.push({ op: "state.updated", patch: { usage } });
+          }
+        }
+        const streamingDeltas = [...speedDeltas, ...this.onModelStreaming(fact)];
         return shouldClearApiRetry
           ? [...streamingDeltas, ...this.setApiRetry(null)]
           : streamingDeltas;
@@ -102,9 +118,33 @@ export const projectionDispatch = {
       case SessionEventType.SessionModeChanged:
         return this.onSessionModeChanged(event);
       case SessionEventType.TurnComplete:
-        return this.onTurnComplete(event);
-      case SessionEventType.TurnError:
-        return this.onTurnError(event);
+      case SessionEventType.TurnError: {
+        const deltas: ConversationDelta[] = [];
+        const current = this.snapshot.usage.generation;
+        if (
+          this.acceptsActiveModelEvent(event) &&
+          (current?.phase === "waiting" || current?.phase === "generating")
+        ) {
+          // stop/error 可能没有模型 completion；终态清除在飞速度，避免残留“运行中”数值。
+          const usage = {
+            ...this.snapshot.usage,
+            generation: {
+              ...current,
+              phase: "failed" as const,
+              outputTokens: null,
+              generationDurationMs: null,
+            },
+          };
+          this.snapshot = { ...this.snapshot, usage };
+          deltas.push({ op: "state.updated", patch: { usage } });
+        }
+        return [
+          ...deltas,
+          ...(event.type === SessionEventType.TurnComplete
+            ? this.onTurnComplete(event)
+            : this.onTurnError(event)),
+        ];
+      }
       case SessionEventType.CompactStarted:
       case SessionEventType.CompactCompleted:
       case SessionEventType.CompactFailed:

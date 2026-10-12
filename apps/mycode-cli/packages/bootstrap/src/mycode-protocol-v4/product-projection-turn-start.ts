@@ -28,6 +28,11 @@ export const projectionTurnStart = {
     // success；子 Agent 的真实终态随后只作为 model-only task-notification 开新轮。
     // V4 过去没有按 tool-use-id 消费这条权威事实，因此 429 后卡片会永久停在 completed。
     const deltas: ConversationDelta[] = this.applyBackgroundTaskNotification(fact);
+    if (this.snapshot.usage.generation) {
+      const usage = { ...this.snapshot.usage, generation: null };
+      this.snapshot = { ...this.snapshot, usage };
+      deltas.push({ op: "state.updated", patch: { usage } });
+    }
     const sharedContextRef = fact.sharedContextRefs?.[0];
     if (
       sharedContextRef &&

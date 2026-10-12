@@ -12,6 +12,7 @@ import {
   mycodeSessionContextCacheUsageSchema,
 } from "../mycode-protocol-legacy-types.js";
 import { timestampSchema } from "./core.js";
+import { generationMeasurementSchema } from "./generation-speed.js";
 import { conversationRowSchema } from "./rows.js";
 import { toolCallDisplaySchema } from "./toolDisplay.js";
 
@@ -187,6 +188,7 @@ export type { SharedContextImportState } from "./shared-context-import.js";
 
 // ── usage。conflation：值未变不下发──
 export const sessionUsageStateSchema = z.object({
+  generation: generationMeasurementSchema.nullable().optional(),
   contextWindow: z
     .object({
       usedTokens: z.number(),

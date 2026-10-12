@@ -246,7 +246,8 @@ export class ConversationTopicPublisher {
         : PROTOCOL_V4_LIMITS.logicalFrameAssemblyMaxBytes - PROJECTION_TERMINAL_RESERVE_BYTES;
     const streamingAppend = this.projection.establishedStreamingAppend(event);
     const streamingUpperBound =
-      streamingAppend === null ? null : utf8JsonByteLength(streamingAppend) + 64;
+      // 流事件现在同时推进有界速度字段，旧的 64 字节余量不足以覆盖首次测量字段。
+      streamingAppend === null ? null : utf8JsonByteLength(streamingAppend) + 512;
     let deltas: ConversationDelta[] | null;
     if (
       streamingUpperBound !== null &&

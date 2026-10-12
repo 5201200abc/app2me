@@ -15,11 +15,29 @@ import {
 } from "./product-projection-session-config-seed.js";
 
 import type { ProjectionEngine } from "./product-projection-engine.js";
+import { projectGenerationSpeed } from "./generation-speed.js";
 export const projectionNetworkStatus = {
   // ── 流式输出 ──
 
   onModelNetworkStatus(this: ProjectionEngine, event: SessionEvent): ConversationDelta[] {
     if (!this.acceptsActiveModelEvent(event)) return [];
+    const previous = this.snapshot.usage.generation ?? null;
+    const generation = projectGenerationSpeed(
+      previous,
+      event.payload as ModelNetworkStatusPayload,
+      this.ms(event),
+      event.sequenceNumber,
+    );
+    const deltas: ConversationDelta[] = [];
+    if (generation !== previous) {
+      // 同一 CLI 请求拥有计数和计时，renderer 只消费已标明来源的测量结果。
+      const usage = { ...this.snapshot.usage, generation };
+      this.snapshot = { ...this.snapshot, usage };
+      deltas.push({ op: "state.updated", patch: { usage } });
+    }
+    return [...deltas, ...this.onModelRetryNetworkStatus(event)];
+  },
+  onModelRetryNetworkStatus(this: ProjectionEngine, event: SessionEvent): ConversationDelta[] {
     const payload = event.payload as ModelNetworkStatusPayload;
     switch (payload.type) {
       case "model_retry_scheduled": {

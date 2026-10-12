@@ -1,5 +1,10 @@
 /** 中文翻译 */
 const zhCN: Record<string, string> = {
+  "chat.toolbar.tps.unavailable": "等待输出和有效计时，收到流式内容后实时更新 t/s。",
+  "chat.toolbar.tps.estimated":
+    "当前请求的实时平均输出速度：按正文、思考和工具参数估算 token 数；结束后以服务端计数校正。",
+  "chat.toolbar.tps.measured":
+    "当前模型请求的平均输出 token/秒，含思考输出；不含首内容等待和工具执行时间。",
   "chat.toolbar.strength.choose": "Effort Level",
   "chat.toolbar.strength.reset": "恢复默认强度",
 
