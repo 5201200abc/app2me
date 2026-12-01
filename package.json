@@ -1,6 +1,6 @@
 {
   "name": "app2me",
-  "version": "2026.1008.74946",
+  "version": "2026.1201.71140",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -90,8 +90,8 @@
     }
   },
   "app2meRelease": {
-    "prepared": true,
-    "date": "2026-10-08",
-    "windowsBuildVersion": "2026.10.8.1249"
+    "sourceCommit": "014a2b16cfc5f35f00cc77885c8d1f52c6e335da",
+    "date": "2026-12-01",
+    "windowsBuildVersion": "2026.12.1.1185"
   }
 }
