@@ -54,7 +54,7 @@ import { OFFICIAL_MCP_AUTH_PORT_FAILURE_REASONS } from "../official-mcp-auth.js"
 import {
   mycodeDeliveryKindSchema,
   mycodeMessageVisibilitySchema,
-  mycodeSyntheticUserMessageSourceSchema as legacyZcodeSyntheticUserMessageSourceSchema,
+  mycodeSyntheticUserMessageSourceSchema,
   mycodeWorkspaceRefSchema,
   mycodePermissionDecisionSchema,
   mycodePermissionResponseSchema,
@@ -595,7 +595,7 @@ export type MyCodeProcessChildProcessesResult = z.infer<
 export type MyCodeDeliveryKind = z.infer<typeof mycodeDeliveryKindSchema>;
 // TurnStarted 与持久 message 必须共用同一来源词表；否则 live event 能通过而 cold
 // message 在 app/agent 边界被拒绝，造成 continuous/replayable 语义分叉。
-const mycodeTurnInputSourceSchema = legacyZcodeSyntheticUserMessageSourceSchema;
+const mycodeTurnInputSourceSchema = mycodeSyntheticUserMessageSourceSchema;
 export const mycodeSessionPersistenceSchema = z.enum(["immediate", "deferred"]);
 export type MyCodeSessionPersistence = z.infer<typeof mycodeSessionPersistenceSchema>;
 export type MyCodeWorkspaceRef = z.infer<typeof mycodeWorkspaceRefSchema>;

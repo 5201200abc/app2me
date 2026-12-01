@@ -14,8 +14,8 @@ const log = createServiceLogger("node-api-client");
 
 interface NodeApiClientOptions {
   fetchImpl?: typeof fetch;
-  onZcodeJwtInvalid?: (input: string | URL, headers: Headers) => void;
-  isZcodeJwtRequest?: (input: string | URL, headers: Headers) => boolean | Promise<boolean>;
+  onMycodeJwtInvalid?: (input: string | URL, headers: Headers) => void;
+  isMycodeJwtRequest?: (input: string | URL, headers: Headers) => boolean | Promise<boolean>;
   resolveMyCodeEndpointOrigin?: () => Promise<string> | string;
 }
 
@@ -76,13 +76,13 @@ function resolveRequestHeaders(
 export class NodeApiClient implements ApiClient {
   private readonly fetchImpl?: typeof fetch;
   private readonly resolveMyCodeEndpointOrigin?: () => Promise<string> | string;
-  private readonly onZcodeJwtInvalid?: (input: string | URL, headers: Headers) => void;
-  private readonly isZcodeJwtRequest?: NodeApiClientOptions["isZcodeJwtRequest"];
+  private readonly onMycodeJwtInvalid?: (input: string | URL, headers: Headers) => void;
+  private readonly isMycodeJwtRequest?: NodeApiClientOptions["isMycodeJwtRequest"];
 
   constructor(options: NodeApiClientOptions = {}) {
     this.fetchImpl = options.fetchImpl;
-    this.onZcodeJwtInvalid = options.onZcodeJwtInvalid;
-    this.isZcodeJwtRequest = options.isZcodeJwtRequest;
+    this.onMycodeJwtInvalid = options.onMycodeJwtInvalid;
+    this.isMycodeJwtRequest = options.isMycodeJwtRequest;
     this.resolveMyCodeEndpointOrigin = options.resolveMyCodeEndpointOrigin;
   }
 
@@ -133,8 +133,8 @@ export class NodeApiClient implements ApiClient {
       });
       if (response.status === 401) {
         try {
-          if (await this.isZcodeJwtRequest?.(requestInput, new Headers(requestHeaders))) {
-            this.onZcodeJwtInvalid?.(requestInput, new Headers(requestHeaders));
+          if (await this.isMycodeJwtRequest?.(requestInput, new Headers(requestHeaders))) {
+            this.onMycodeJwtInvalid?.(requestInput, new Headers(requestHeaders));
           }
         } catch (error) {
           log.warn("mycode jwt invalid response observation failed", { error });
